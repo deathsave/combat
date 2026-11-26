@@ -1,0 +1,115 @@
+# Migrating COMBAT from MPF to vukery
+
+COMBAT ran on the [Mission Pinball Framework](https://missionpinball.org)
+0.57. This branch moves it to [vukery](https://github.com/vukery/vukery),
+**only as far as vukery can do things today with confidence**. Anything
+vukery can't do yet is left out and listed below, so nothing is lost
+quietly.
+
+The MPF version is still in git history (before this branch's first
+commit) and in the original `deathsave/combat` repo.
+
+## What's migrated
+
+| MPF | vukery | Notes |
+|---|---|---|
+| `config/common/devices/switches.yaml` | `config/machine.yaml` `switches:` | all 36, numbers and NC types unchanged |
+| `config/common/devices/coils.yaml` | `coils:` | all 14, pulse times and hold powers unchanged |
+| `config/common/devices/lights.yaml` | `lights:` | all 109, numbers and `grb` types unchanged; tags dropped (below) |
+| `bd_trough` | `ball_devices: bd_trough` | 2 balls, the eject coil, `trough, home, drain` |
+| `config/common/devices/autofire_coils.yaml` | `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset |
+| `game.yaml` | `game:` | 4 players, 3 balls |
+| `variables.yaml` | `player_vars:` | `score_level`, `hole_score_count` |
+| `displays.yaml` (`dmd`, 1920×720) | `displays: dmd` | text only (below) |
+| `production/{hardware,fast}.yaml` | `config/environments/production.yaml` | the Nano's NET loop (pf3208, pf0804, bb0804) and RGB port |
+| `monitor/monitor.yaml` | `config/dashboard.yaml` `playfield:` | 140 positions for `vuk me`; `y` flipped (vukery measures from the bottom) |
+| `monitor/playfield.jpg`, `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | kept for later: vukery doesn't play sounds or show images yet |
+| attract slide | mode `start_screen` | "COMBAT!" and "PRESS START" |
+| `base` mode: `variable_player`, `event_player`, `bombs` counter | mode `base` | every base score; 5 drop target hits (or the reset switch) post `bombs_complete` |
+| `initialize`: drop target reset at ball start | mode `base` | pulses `c_drop_target` as each ball starts |
+| `initialize`: `spins` and `hole_score` counters, lane `light_player`; `hole_score` mode | mode `hole_score` | advance by inlanes, the target, every 5 spins; up to 10; lane colors; collect 50 / 500 / 5,000 / 50,000 |
+| `flash_score` | mode `flash_score` | 15 s; bumpers and spinner 1,000 instead of 100; spinner light |
+| `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends |
+| `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
+| `bd_gun`, `bd_missile` ejects (`ball_holds` release after 1 s) | mode `kickers` | pulses the kicker coil 1 s after its switch closes |
+| `tests/` | `tests/test_combat.py` | 50 specs for everything above; `uv run vuk you` |
+
+## What's left out, and why
+
+### Blockers for running the real machine
+
+- **Flippers.** COMBAT's flippers are dual-wound (`main_coil` +
+  `hold_coil`, `eos_switch`, `use_eos`). vukery only drives single-wound
+  flippers so far. Configuring them single-wound would hold the main
+  winding on, so they're out until vukery supports dual-wound flippers.
+  Their coils (`c_flipper_main_*`, `c_flipper_hold_*`) and switches
+  (including the EOS switches) are in the config.
+- **vukery's FAST Nano support has never run COMBAT.** It passes MPF's own
+  FAST tests against mock boards; the first real run is still to come.
+
+### Devices
+
+- **`bd_gun` and `bd_missile` ball devices.** vukery only has troughs. The
+  `kickers` mode kicks the ball out a second after the switch closes, but
+  doesn't confirm the eject or retry it, as MPF's ball devices do.
+- **`bd_shooter_lane`** (a mechanical plunger lane). Not needed by anything
+  migrated; `s_shooter_lane` is an ordinary switch.
+- **Trough extras:** `jam_switch: s_trough_jam`, `eject_coil_jam_pulse`,
+  `eject_timeouts`, `eject_targets`, `ball_search_order`, `debug`.
+  `s_trough_jam` is an ordinary switch.
+- **Playfield ball search** (`playfields.yaml`: `enable_ball_search` and its
+  timings).
+- **Light tags** (`tag_hole_score` and others): vukery's lights don't take
+  `tags:` yet. The `hole_score` mode names its ten lights instead.
+- **The SmartMatrix RGB DMD** (commented out in the MPF config, and
+  `misc/smart_matrix_dmd_teensy_code`): not supported.
+
+### Rules
+
+- **Ball saves** (`ball_saves.yaml`: 10 s, a 2 s hurry up and grace
+  period) and the "shoot again" light shows.
+- **Multiball** (`multiball` mode): the gun lock (`ball_holds` in
+  `initialize` and `bombs_dropped`), 2-ball multiball, flash score all
+  multiball, 2x scoring, and the double hole score award.
+  `bombs_dropped` doesn't end when multiball does.
+- **Cluster bombs** (`cluster_bombs_a`, `cluster_bombs_b`): the timed
+  rollover lights that advance the explosion bonus.
+- **Explosion bonus** and **explosion multiplier**: the end-of-ball bonus
+  needs an end-of-ball bonus sequence, which vukery doesn't have yet.
+- **Tilt**, **high score** entry and the **game over** mode.
+- **Multiball score** (`multiball_score` player variable).
+
+### Media
+
+- **Sound:** `sounds.yaml`, `sound_pools.yaml`, `sound_system.yaml` and
+  every `sound_player` (callouts, flash score, laser bombs, hole score
+  redeem). The files are in `assets/sounds/`; vukery doesn't play sound
+  yet. `hole_score` still posts `hole_score_redeem` and
+  `hole_score_redeem_max` for when it does.
+- **Light shows** (`shows/`): `bumper_flash`, `explosion_bonus_advance`,
+  `explosion_sweep`, `high_scores_scroll_dmd`, `hole_score_collect`,
+  `hole_score_lane_sweep`, `rollover_top_swap`, `shoot_again_hurry`,
+  `shoot_again_normal`, `target_triplet`. vukery has steady colors and
+  fades, but no shows yet.
+- **Display:** the `color_dmd` effect, `animations.yaml`, the widgets
+  (player up, each player's score, ball count, title, credit, company,
+  shoot again) and the attract image. vukery shows text slides only: the
+  title and the current player's score, player and ball.
+
+### Other MPF settings
+
+- `keyboard.yaml`: `vuk me`'s dashboard is the way to press switches now.
+- `named_colors.yaml`, `queue_relay.yaml`, `shots.yaml`, `assets.yaml`
+  (preload settings), `machine_vars: master_volume`.
+- `old-data/` (MPF audits, high scores, machine variables) and `.xubuntu/`
+  (the MPF desktop launcher) are left as they were, unused.
+- The MPF test helpers (`death_save_game_testing.py`) and `bin/` scripts.
+
+## Running it
+
+```console
+uv sync                               # installs vukery v0.0.12 and the test tools
+uv run vuk me                         # play it with the dashboard (simulated)
+uv run vuk you                        # the specs
+VUK_ENV=production uv run vuk us      # the real machine: not yet (no flippers)
+```
