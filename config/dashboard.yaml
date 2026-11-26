@@ -4,11 +4,12 @@
 
 dashboard:
   arrangement_lock: false  # true: vuk me can't change the layout
-  panes:  # each pane's width and height, as a % of the window
-    list:      {width: 40.0, height: 100.0}
-    backbox:   {width: 35.0, height: 55.0}
-    dmd:       {width: 35.0, height: 45.0}
-    playfield: {width: 25.0, height: 100.0}
+  # Pane sizes, as a % of the window. The playfield is as wide as its 1:2 shape
+  # needs (at most 33%); the backbox and displays take the rest.
+  panes:
+    list:    {width: 40.0}
+    backbox: {height: 55.0}
+    dmd:     {height: 45.0}
   playfield:  # switches and lights placed in the playfield: [x, y], each 0 to 1
     s_bumper_1: [0.385, 0.604]
     s_bumper_2: [0.52, 0.674]
