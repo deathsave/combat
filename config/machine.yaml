@@ -529,10 +529,14 @@ light_groups:                   # ordered lists of lights (MPF: light tags)
     - l_bumper3_24
 
 ball_devices:
-  bd_trough:                    # 2 balls; the jam switch, eject targets and timeouts aren't supported yet
+  bd_trough:                    # 2 balls; the jam switch and timeouts aren't supported yet
     ball_switches: s_trough_1, s_trough_2
     eject_coil: c_trough_eject
+    eject_targets: bd_shooter_lane
     tags: trough, home, drain
+  bd_shooter_lane:              # the plunger lane: the ball waits here until it's shot
+    ball_switches: s_shooter_lane
+    mechanical_eject: true
 
 # flippers: COMBAT's flippers are dual-wound (main + hold coil, EOS switch),
 # which vukery doesn't drive yet. They stay out until it does (MIGRATION.md).

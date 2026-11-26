@@ -68,6 +68,10 @@ def describe_combat():
             expect(game.machine.trough().balls).to_equal(1)
             expect(game.screen()).to_equal(["00", "Marinaio 1 Avanti", "Boccia: 1"])
 
+        def it_puts_the_ball_in_the_shooter_lane(game):  # MPF: bd_trough ejects to bd_shooter_lane
+            game.start_game()
+            expect(game.machine.switches["s_shooter_lane"].state).to_equal(1)
+
         def it_resets_the_drop_targets(game):
             game.start_game()
             expect(_pulses(game, "c_drop_target")).to_equal(1)

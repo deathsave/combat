@@ -17,7 +17,8 @@ commit) and in the original `deathsave/combat` repo.
 | `config/common/devices/coils.yaml` | `coils:` | all 14, pulse times and hold powers unchanged |
 | `config/common/devices/lights.yaml` | `lights:` | all 109, numbers and `grb` types unchanged |
 | light tags (`tag_hole_score`) | `light_groups: hole_score_lanes` | plus `bumper1_ring`, `bumper2_ring`, `bumper3_ring` for the bumper flash |
-| `bd_trough` | `ball_devices: bd_trough` | 2 balls, the eject coil, `trough, home, drain` |
+| `bd_trough` | `ball_devices: bd_trough` | 2 balls, the eject coil, `trough, home, drain`, ejecting to the shooter lane |
+| `bd_shooter_lane` | `ball_devices: bd_shooter_lane` | `mechanical_eject: true`; in `vuk me` the ball waits there after start until you click `s_shooter_lane` |
 | `config/common/devices/autofire_coils.yaml` | `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset |
 | `game.yaml` | `game:` | 4 players, 3 balls |
 | `variables.yaml` | `player_vars:` | `score_level`, `hole_score_count` |
@@ -57,10 +58,8 @@ commit) and in the original `deathsave/combat` repo.
 - **`bd_gun` and `bd_missile` ball devices.** vukery only has troughs. The
   `kickers` mode kicks the ball out a second after the switch closes, but
   doesn't confirm the eject or retry it, as MPF's ball devices do.
-- **`bd_shooter_lane`** (a mechanical plunger lane). Not needed by anything
-  migrated; `s_shooter_lane` is an ordinary switch.
 - **Trough extras:** `jam_switch: s_trough_jam`, `eject_coil_jam_pulse`,
-  `eject_timeouts`, `eject_targets`, `ball_search_order`, `debug`.
+  `eject_timeouts` (the shooter lane's too), `ball_search_order`, `debug`.
   `s_trough_jam` is an ordinary switch.
 - **Playfield ball search** (`playfields.yaml`: `enable_ball_search` and its
   timings).
