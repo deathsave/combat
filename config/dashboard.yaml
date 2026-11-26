@@ -1,17 +1,15 @@
-# vuk me's dashboard. vuk me rewrites this file when you drag the edge of a pane,
-# unless arrangement_lock is true. Hand edits are fine, too.
+# vuk me's dashboard. vuk me rewrites this file when you resize a pane or drag
+# a switch or light into place, unless arrangement_lock is true. Hand edits are
+# fine, too.
 
 dashboard:
-  arrangement_lock: false  # true: the panes can't be resized from vuk me
+  arrangement_lock: false  # true: vuk me can't change the layout
   panes:  # each pane's width and height, as a % of the window
-    switches:  {width: 21.9, height: 50.0}
-    lights:    {width: 21.9, height: 50.0}
-    coils:     {width: 21.9, height: 50.0}
-    devices:   {width: 21.9, height: 50.0}
-    backbox:   {width: 28.1, height: 50.0}
-    game:      {width: 28.1, height: 50.0}
-    playfield: {width: 28.1, height: 100.0}
-  playfield:  # where switches and lights sit on the virtual playfield: [x, y], each 0 to 1
+    list:      {width: 40.0, height: 100.0}
+    backbox:   {width: 35.0, height: 55.0}
+    dmd:       {width: 35.0, height: 45.0}
+    playfield: {width: 25.0, height: 100.0}
+  playfield:  # switches and lights placed in the playfield: [x, y], each 0 to 1
     s_bumper_1: [0.385, 0.604]
     s_bumper_2: [0.52, 0.674]
     s_bumper_3: [0.571, 0.568]
@@ -141,7 +139,6 @@ dashboard:
     l_hole_score_lane_7: [0.115, 0.627]
     l_hole_score_lane_8: [0.113, 0.652]
     l_hole_score_lane_9: [0.113, 0.679]
-    l_missile: [0.14, 0.764]
     l_rollover_top_1: [0.33, 0.835]
     l_rollover_top_2: [0.384, 0.805]
     l_rollover_top_3: [0.439, 0.858]
@@ -152,3 +149,4 @@ dashboard:
     l_shoots_again: [0.47, 0.184]
     l_special: [0.57, 0.501]
     l_spinner: [0.301, 0.508]
+    l_missile: [0.103, 0.834]
