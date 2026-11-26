@@ -33,9 +33,18 @@ OFF = (0, 0, 0)
 
 def describe_combat():
     def describe_at_power_on():
-        def it_shows_the_title(game):
+        def it_shows_the_title_and_who_saved_it(game):  # MPF: the attract widgets
             expect(game.mode("attract")).to_be_running()
-            expect(game.screen()).to_equal(["COMBAT!", "PRESS START"])
+            expect(game.screen()).to_equal(["Zaccaria “Combat”", "Saved by:", "Pinball Plaid and the", "Death Save Pinball Cult"])
+
+        def it_scrolls_the_title_to_the_right(game):  # MPF: scroll_right, every 4 seconds
+            x = game.display.texts("dmd")[0].x
+            game.advance(1)
+            expect(game.display.texts("dmd")[0].x).to_be_greater_than(x)
+
+        def it_pulsates_who_saved_it(game):  # MPF: pulsate_slow
+            game.advance(0.5)
+            expect(game.screen()).to_equal(["Zaccaria “Combat”", "Saved by:"])
 
         def it_has_two_balls_in_the_trough(game):
             expect(game.machine.trough().balls).to_equal(2)
@@ -57,7 +66,7 @@ def describe_combat():
         def it_serves_a_ball_and_shows_the_score(game):
             game.start_game()
             expect(game.machine.trough().balls).to_equal(1)
-            expect(game.screen()).to_equal(["0", "PLAYER 1   BALL 1"])
+            expect(game.screen()).to_equal(["00", "Marinaio 1 Avanti", "Boccia: 1"])
 
         def it_resets_the_drop_targets(game):
             game.start_game()
@@ -287,4 +296,4 @@ def describe_combat():
             game.drain()
             game.drain()
             expect(game.game).to_equal(None)
-            expect(game.screen()).to_equal(["COMBAT!", "PRESS START"])
+            expect(game.screen()).to_equal(["Zaccaria “Combat”", "Saved by:", "Pinball Plaid and the", "Death Save Pinball Cult"])
