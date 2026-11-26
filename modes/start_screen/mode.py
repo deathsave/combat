@@ -2,7 +2,7 @@
 
 from vukery import Mode
 
-from .slides import SLIDES
+from .scenes import title
 
 
 class StartScreen(Mode):
@@ -12,7 +12,7 @@ class StartScreen(Mode):
     game_mode = False           # runs outside games
     stop_on_ball_end = False
 
-    slides = SLIDES
+    scenes = (title,)
 
     def mode_start(self, **_):
-        self.show_slide("title")
+        self.show_scene(title)

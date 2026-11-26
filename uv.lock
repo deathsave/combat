@@ -28,7 +28,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "vukery", extras = ["mc"], git = "https://github.com/vukery/vukery?rev=v0.0.15" }]
+requires-dist = [{ name = "vukery", extras = ["mc"], git = "https://github.com/vukery/vukery?rev=v0.0.18" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -205,8 +205,8 @@ wheels = [
 
 [[package]]
 name = "vukery"
-version = "0.0.15"
-source = { git = "https://github.com/vukery/vukery?rev=v0.0.15#a65e86fe25e3d78edd7f49af3efacb19b88f940a" }
+version = "0.0.18"
+source = { git = "https://github.com/vukery/vukery?rev=v0.0.18#58be6ae3f3b47c7b73b76438fb6d19d452e4de9d" }
 dependencies = [
     { name = "pyyaml" },
 ]

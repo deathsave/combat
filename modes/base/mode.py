@@ -6,7 +6,7 @@ the initialize mode's drop target reset at the start of each ball.
 
 from vukery import Mode, on
 
-from .slides import SLIDES
+from .scenes import score
 
 BOMBS = 5  # one switch (s_drop_target) for all five B.O.M.B.S. drop targets
 
@@ -15,7 +15,7 @@ class Base(Mode):
     priority = 100
     start_on = "ball_started"
 
-    slides = SLIDES
+    scenes = (score,)
 
     scoring = {                       # MPF: variable_player
         "s_bumper_1": 100,
@@ -47,7 +47,7 @@ class Base(Mode):
     def mode_start(self, **_):
         self.bombs_left = BOMBS
         self.machine.coils["c_drop_target"].pulse()  # stand the drop targets back up for the new ball
-        self.show_slide("score")
+        self.show_scene(score)
 
     @on.switch("s_drop_target")
     def bomb_dropped(self):

@@ -5,7 +5,7 @@ description = "COMBAT (Zaccaria, 1977), brought back from the dead with vukery."
 requires-python = ">=3.15"
 dependencies = [
     # vukery, pinned to the version that made this game; [mc] adds pyglet for displays and vuk me
-    "vukery[mc] @ git+https://github.com/vukery/vukery@v0.0.15",
+    "vukery[mc] @ git+https://github.com/vukery/vukery@v0.0.18",
 ]
 
 [dependency-groups]
