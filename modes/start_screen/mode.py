@@ -1,4 +1,5 @@
-"""Between games: the title and "PRESS START" on the backbox display."""
+"""Between games: the title and "PRESS START" on the backbox display, and MPF's
+attract light shows (the YAML files in this folder, and flash score's bumper flash)."""
 
 from vukery import Mode
 
@@ -16,3 +17,6 @@ class StartScreen(Mode):
 
     def mode_start(self, **_):
         self.show_scene(title)
+        for show in ("hole_score_lane_sweep", "explosion_sweep", "target_triplet", "rollover_top_swap",
+                     "flash_score.bumper_flash"):   # another mode's show, by its full name
+            self.play_show(show)                     # they loop until the mode stops

@@ -40,6 +40,19 @@ def describe_combat():
         def it_has_two_balls_in_the_trough(game):
             expect(game.machine.trough().balls).to_equal(2)
 
+        def it_plays_mpfs_attract_light_shows(game):  # start_screen/*.yaml, as MPF's attract mode did
+            expect(_color(game, "l_hole_score_lane_1")).to_equal((255, 0, 0))   # the lane sweep starts red
+            expect(_color(game, "l_rollover_top_1")).to_equal((255, 128, 0))    # the outer rollovers first
+            expect(_color(game, "l_rollover_top_7")).to_equal((255, 128, 0))
+            game.advance(0.3)
+            expect(_color(game, "l_rollover_top_2")).to_equal((255, 128, 0))    # then they swap inward
+            expect(_color(game, "l_rollover_top_1")).to_equal(OFF)
+
+        def it_stops_the_attract_shows_when_a_game_starts(game):
+            game.start_game()
+            expect(_color(game, "l_rollover_top_1")).to_equal(OFF)
+            expect(_color(game, "l_explosion_7")).to_equal(OFF)
+
     def describe_starting_a_game():
         def it_serves_a_ball_and_shows_the_score(game):
             game.start_game()
@@ -49,6 +62,13 @@ def describe_combat():
         def it_resets_the_drop_targets(game):
             game.start_game()
             expect(_pulses(game, "c_drop_target")).to_equal(1)
+
+        def it_pulses_the_missile_light_from_red_to_yellow(game):  # base/hole_score_collect.yaml
+            game.start_game()
+            first = _color(game, "l_missile")
+            game.advance(0.15)
+            expect(first[0]).to_equal(255)
+            expect(_color(game, "l_missile")).not_to_equal(first)
 
         def it_turns_on_the_slingshots_bumpers_and_drop_target_reset(game):
             game.start_game()
@@ -92,6 +112,17 @@ def describe_combat():
             game.start_game()
             game.switch("s_kicker_gun")
             expect(_color(game, "l_spinner")).to_equal((255, 255, 255))
+
+        def it_flashes_the_bumper_rings_blue_until_it_ends(game):  # flash_score/bumper_flash.yaml
+            game.start_game()
+            game.switch("s_kicker_gun")
+            seen = set()
+            for _ in range(4):
+                seen.add(_color(game, "l_bumper3_24"))
+                game.advance(0.1)
+            expect(seen).to_equal({OFF, (0, 41, 222)})
+            game.advance(15)
+            expect(_color(game, "l_bumper1_1")).to_equal(OFF)
 
         def it_ends_after_15_seconds(game):
             game.start_game()

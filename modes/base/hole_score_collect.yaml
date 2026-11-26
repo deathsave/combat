@@ -1,0 +1,50 @@
+#show_version=6
+- time: 0
+  lights:
+    l_missile: "FF0000"
+- time: '+0.15'
+  lights:
+    l_missile: "FF1900"
+- time: '+0.15'
+  lights:
+    l_missile: "FF3300"
+- time: '+0.15'
+  lights:
+    l_missile: "FF4D00"
+- time: '+0.15'
+  lights:
+    l_missile: "FF6600"
+- time: '+0.15'
+  lights:
+    l_missile: "FF8000"
+- time: '+0.15'
+  lights:
+    l_missile: "FF9900"
+- time: '+0.15'
+  lights:
+    l_missile: "FFB300"
+- time: '+0.15'
+  lights:
+    l_missile: "FFCC00"
+# reverse
+- time: '+0.15'
+  lights:
+    l_missile: "FFB300"
+- time: '+0.15'
+  lights:
+    l_missile: "FF9900"
+- time: '+0.15'
+  lights:
+    l_missile: "FF8000"
+- time: '+0.15'
+  lights:
+    l_missile: "FF6600"
+- time: '+0.15'
+  lights:
+    l_missile: "FF4D00"
+- time: '+0.15'
+  lights:
+    l_missile: "FF3300"
+- time: '+0.15'
+  lights:
+    l_missile: "FF1900"

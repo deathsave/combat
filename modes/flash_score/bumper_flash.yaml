@@ -1,0 +1,13 @@
+# The pop bumper rings flash blue. MPF's show listed all 72 ring LEDs in each
+# step; the three light groups (config/machine.yaml) stand for them here.
+- time: 0
+  lights:
+    bumper1_ring: '000000'
+    bumper2_ring: '000000'
+    bumper3_ring: '000000'
+- time: '+0.15'
+  lights:
+    bumper1_ring: '0029DE'
+    bumper2_ring: '0029DE'
+    bumper3_ring: '0029DE'
+- time: '+0.15'

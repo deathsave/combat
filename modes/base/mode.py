@@ -48,6 +48,7 @@ class Base(Mode):
         self.bombs_left = BOMBS
         self.machine.coils["c_drop_target"].pulse()  # stand the drop targets back up for the new ball
         self.show_scene(score)
+        self.play_show("hole_score_collect")   # the missile light pulses red to yellow (hole_score_collect.yaml)
 
     @on.switch("s_drop_target")
     def bomb_dropped(self):

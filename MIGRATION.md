@@ -15,7 +15,8 @@ commit) and in the original `deathsave/combat` repo.
 |---|---|---|
 | `config/common/devices/switches.yaml` | `config/machine.yaml` `switches:` | all 36, numbers and NC types unchanged |
 | `config/common/devices/coils.yaml` | `coils:` | all 14, pulse times and hold powers unchanged |
-| `config/common/devices/lights.yaml` | `lights:` | all 109, numbers and `grb` types unchanged; tags dropped (below) |
+| `config/common/devices/lights.yaml` | `lights:` | all 109, numbers and `grb` types unchanged |
+| light tags (`tag_hole_score`) | `light_groups: hole_score_lanes` | plus `bumper1_ring`, `bumper2_ring`, `bumper3_ring` for the bumper flash |
 | `bd_trough` | `ball_devices: bd_trough` | 2 balls, the eject coil, `trough, home, drain` |
 | `config/common/devices/autofire_coils.yaml` | `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset |
 | `game.yaml` | `game:` | 4 players, 3 balls |
@@ -24,15 +25,17 @@ commit) and in the original `deathsave/combat` repo.
 | `production/{hardware,fast}.yaml` | `config/environments/production.yaml` | the Nano's NET loop (pf3208, pf0804, bb0804) and RGB port |
 | `monitor/monitor.yaml` | `config/dashboard.yaml` `playfield:` | 140 positions for `vuk me`; `y` flipped (vukery measures from the bottom) |
 | `monitor/playfield.jpg`, `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | kept for later: vukery doesn't play sounds or show images yet |
-| attract slide | mode `start_screen` | "COMBAT!" and "PRESS START" |
+| attract slide | mode `start_screen`, scene `title` | "COMBAT!" and "PRESS START" |
+| attract `show_player` | mode `start_screen` | `hole_score_lane_sweep`, `explosion_sweep`, `target_triplet`, `rollover_top_swap` (copied as is) and `bumper_flash`, looping between games |
+| `initialize`: `hole_score_collect` show at base start | mode `base` | `modes/base/hole_score_collect.yaml`, copied as is |
 | `base` mode: `variable_player`, `event_player`, `bombs` counter | mode `base` | every base score; 5 drop target hits (or the reset switch) post `bombs_complete` |
 | `initialize`: drop target reset at ball start | mode `base` | pulses `c_drop_target` as each ball starts |
 | `initialize`: `spins` and `hole_score` counters, lane `light_player`; `hole_score` mode | mode `hole_score` | advance by inlanes, the target, every 5 spins; up to 10; lane colors; collect 50 / 500 / 5,000 / 50,000 |
-| `flash_score` | mode `flash_score` | 15 s; bumpers and spinner 1,000 instead of 100; spinner light |
+| `flash_score` | mode `flash_score` | 15 s; bumpers and spinner 1,000 instead of 100; spinner light; the `bumper_flash` show (its 72 ring LEDs as three light groups) |
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends |
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
 | `bd_gun`, `bd_missile` ejects (`ball_holds` release after 1 s) | mode `kickers` | pulses the kicker coil 1 s after its switch closes |
-| `tests/` | `tests/test_combat.py` | 50 specs for everything above; `uv run vuk you` |
+| `tests/` | `tests/test_combat.py` | 54 specs for everything above; `uv run vuk you` |
 
 ## What's left out, and why
 
@@ -59,8 +62,6 @@ commit) and in the original `deathsave/combat` repo.
   `s_trough_jam` is an ordinary switch.
 - **Playfield ball search** (`playfields.yaml`: `enable_ball_search` and its
   timings).
-- **Light tags** (`tag_hole_score` and others): vukery's lights don't take
-  `tags:` yet. The `hole_score` mode names its ten lights instead.
 - **The SmartMatrix RGB DMD** (commented out in the MPF config, and
   `misc/smart_matrix_dmd_teensy_code`): not supported.
 
@@ -86,14 +87,14 @@ commit) and in the original `deathsave/combat` repo.
   redeem). The files are in `assets/sounds/`; vukery doesn't play sound
   yet. `hole_score` still posts `hole_score_redeem` and
   `hole_score_redeem_max` for when it does.
-- **Light shows** (`shows/`): `bumper_flash`, `explosion_bonus_advance`,
-  `explosion_sweep`, `high_scores_scroll_dmd`, `hole_score_collect`,
-  `hole_score_lane_sweep`, `rollover_top_swap`, `shoot_again_hurry`,
-  `shoot_again_normal`, `target_triplet`. vukery has steady colors and
-  fades, but no shows yet.
+- **Light shows for rules that aren't migrated yet:**
+  `explosion_bonus_advance` (the explosion bonus), `shoot_again_normal` and
+  `shoot_again_hurry` (ball saves) and `high_scores_scroll_dmd` (high
+  scores). The other six shows are migrated.
+- Multiball's `bumper_flash` (multiball isn't migrated).
 - **Display:** the `color_dmd` effect, `animations.yaml`, the widgets
   (player up, each player's score, ball count, title, credit, company,
-  shoot again) and the attract image. vukery shows text slides only: the
+  shoot again) and the attract image. vukery shows text scenes only: the
   title and the current player's score, player and ball.
 
 ### Other MPF settings
@@ -108,7 +109,7 @@ commit) and in the original `deathsave/combat` repo.
 ## Running it
 
 ```console
-uv sync                               # installs vukery v0.0.15 and the test tools
+uv sync                               # installs vukery v0.0.18 and the test tools
 uv run vuk me                         # play it with the dashboard (simulated)
 uv run vuk you                        # the specs
 VUK_ENV=production uv run vuk us      # the real machine: not yet (no flippers)

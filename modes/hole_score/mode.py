@@ -32,8 +32,7 @@ class HoleScore(Mode):
         self.show_lanes()
 
     def mode_stop(self, **_):
-        for lane in range(1, MAX + 1):
-            self.machine.lights[f"l_hole_score_lane_{lane}"].off()
+        self.lanes.off()
 
     @on.switch("s_rollover_advance_hole_1")
     @on.switch("s_rollover_advance_hole_2")
@@ -67,10 +66,13 @@ class HoleScore(Mode):
         self.player.hole_score_count = 0
         self.show_lanes()
 
+    @property
+    def lanes(self):
+        return self.machine.light_groups["hole_score_lanes"]   # MPF: tag_hole_score
+
     def show_lanes(self):
         """Light one lane per advance, in its color."""
-        for lane, color in enumerate(LANE_COLORS, start=1):
-            light = self.machine.lights[f"l_hole_score_lane_{lane}"]
+        for lane, (light, color) in enumerate(zip(self.lanes, LANE_COLORS, strict=True), start=1):
             if lane <= self.player.hole_score_count:
                 light.color(color)
             else:

@@ -183,7 +183,7 @@ coils:
     default_hold_power: 0.1
     default_pulse_ms: 100
 
-lights:                         # MPF's light tags aren't supported yet (see MIGRATION.md)
+lights:                         # MPF's light tags are light groups (light_groups: below)
   l_spinner:
     number: 1-15
     type: grb
@@ -439,6 +439,94 @@ lights:                         # MPF's light tags aren't supported yet (see MIG
     number: 3-23
   l_bumper3_24:
     number: 3-24
+
+light_groups:                   # ordered lists of lights (MPF: light tags)
+  hole_score_lanes:             # MPF: tag_hole_score
+    - l_hole_score_lane_1
+    - l_hole_score_lane_2
+    - l_hole_score_lane_3
+    - l_hole_score_lane_4
+    - l_hole_score_lane_5
+    - l_hole_score_lane_6
+    - l_hole_score_lane_7
+    - l_hole_score_lane_8
+    - l_hole_score_lane_9
+    - l_hole_score_lane_10
+  bumper1_ring:                 # pop bumper 1's 24 ring LEDs
+    - l_bumper1_1
+    - l_bumper1_2
+    - l_bumper1_3
+    - l_bumper1_4
+    - l_bumper1_5
+    - l_bumper1_6
+    - l_bumper1_7
+    - l_bumper1_8
+    - l_bumper1_9
+    - l_bumper1_10
+    - l_bumper1_11
+    - l_bumper1_12
+    - l_bumper1_13
+    - l_bumper1_14
+    - l_bumper1_15
+    - l_bumper1_16
+    - l_bumper1_17
+    - l_bumper1_18
+    - l_bumper1_19
+    - l_bumper1_20
+    - l_bumper1_21
+    - l_bumper1_22
+    - l_bumper1_23
+    - l_bumper1_24
+  bumper2_ring:                 # pop bumper 2's 24 ring LEDs
+    - l_bumper2_1
+    - l_bumper2_2
+    - l_bumper2_3
+    - l_bumper2_4
+    - l_bumper2_5
+    - l_bumper2_6
+    - l_bumper2_7
+    - l_bumper2_8
+    - l_bumper2_9
+    - l_bumper2_10
+    - l_bumper2_11
+    - l_bumper2_12
+    - l_bumper2_13
+    - l_bumper2_14
+    - l_bumper2_15
+    - l_bumper2_16
+    - l_bumper2_17
+    - l_bumper2_18
+    - l_bumper2_19
+    - l_bumper2_20
+    - l_bumper2_21
+    - l_bumper2_22
+    - l_bumper2_23
+    - l_bumper2_24
+  bumper3_ring:                 # pop bumper 3's 24 ring LEDs
+    - l_bumper3_1
+    - l_bumper3_2
+    - l_bumper3_3
+    - l_bumper3_4
+    - l_bumper3_5
+    - l_bumper3_6
+    - l_bumper3_7
+    - l_bumper3_8
+    - l_bumper3_9
+    - l_bumper3_10
+    - l_bumper3_11
+    - l_bumper3_12
+    - l_bumper3_13
+    - l_bumper3_14
+    - l_bumper3_15
+    - l_bumper3_16
+    - l_bumper3_17
+    - l_bumper3_18
+    - l_bumper3_19
+    - l_bumper3_20
+    - l_bumper3_21
+    - l_bumper3_22
+    - l_bumper3_23
+    - l_bumper3_24
 
 ball_devices:
   bd_trough:                    # 2 balls; the jam switch, eject targets and timeouts aren't supported yet
