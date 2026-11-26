@@ -11,3 +11,8 @@ __pycache__/
 
 # audobe audition
 *.xmp
+
+# vukery
+log/
+.venv/
+.pytest_cache/

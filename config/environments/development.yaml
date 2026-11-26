@@ -1,0 +1,5 @@
+# Merged over config/machine.yaml when VUK_ENV=development (the default).
+# development runs on a simulated machine: the trough starts full, and an
+# ejected ball leaves it by itself. Play it with `uv run vuk me`.
+logging:
+  level: info        # VUK_LOG=debug overrides this for one run

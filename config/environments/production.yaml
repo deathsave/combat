@@ -1,0 +1,26 @@
+# Merged over config/machine.yaml when VUK_ENV=production: the real machine,
+# run with `VUK_ENV=production uv run vuk us`.
+#
+# Migrated from config/production/{hardware,fast}.yaml. vukery's FAST Nano
+# support passes MPF's own tests but hasn't run COMBAT yet (MIGRATION.md).
+
+hardware:
+  platform: fast
+
+# Boards: FP-CPU-003 (Nano), FP-I/O-3208, FP-I/O-0804 (x2)
+fast:
+  net:
+    controller: nano
+    port: auto
+    io_loop:
+      pf3208:                   # under the playfield: trough
+        model: FP-I/O-3208
+        order: 1                # white cable from bb0804
+      pf0804:                   # under the playfield: left slingshot
+        model: FP-I/O-0804
+        order: 2                # short black cable from pf3208
+      bb0804:                   # in the backbox
+        model: FP-I/O-0804
+        order: 3                # short black cable from the Nano
+  rgb:
+    port: auto
