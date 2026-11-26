@@ -1,0 +1,259 @@
+"""COMBAT: the rules migrated so far, from attract to game over.
+
+Specs are RSpec-style: describe_ blocks group them, it_ functions are the
+specs. Run them with `uv run vuk you`.
+"""
+
+from pathlib import Path
+
+import pytest
+
+from vukery.testing import GameRig, expect
+
+GAME = Path(__file__).parents[1]
+
+
+@pytest.fixture
+def game():
+    rig = GameRig(GAME)
+    yield rig
+    rig.stop()
+
+
+def _color(game, light):
+    return game.machine.lights[light].current_color()
+
+
+def _pulses(game, coil):
+    return game.machine.coils[coil].pulses
+
+
+OFF = (0, 0, 0)
+
+
+def describe_combat():
+    def describe_at_power_on():
+        def it_shows_the_title(game):
+            expect(game.mode("attract")).to_be_running()
+            expect(game.screen()).to_equal(["COMBAT!", "PRESS START"])
+
+        def it_has_two_balls_in_the_trough(game):
+            expect(game.machine.trough().balls).to_equal(2)
+
+    def describe_starting_a_game():
+        def it_serves_a_ball_and_shows_the_score(game):
+            game.start_game()
+            expect(game.machine.trough().balls).to_equal(1)
+            expect(game.screen()).to_equal(["0", "PLAYER 1   BALL 1"])
+
+        def it_resets_the_drop_targets(game):
+            game.start_game()
+            expect(_pulses(game, "c_drop_target")).to_equal(1)
+
+        def it_turns_on_the_slingshots_bumpers_and_drop_target_reset(game):
+            game.start_game()
+            expect(len(game.machine.platform.rules)).to_equal(6)
+
+        def it_takes_up_to_four_players(game):
+            game.start_game(players=4)
+            game.switch("s_start")
+            expect(len(game.game.players)).to_equal(4)
+
+    def describe_base_scoring():
+        @pytest.mark.parametrize(("switch", "points"), [
+            ("s_bumper_1", 100), ("s_slingshot_1", 10), ("s_spinner", 100), ("s_rollover_top_4", 500),
+            ("s_rollover_bonus_ball_1", 1000), ("s_rollover_advance_hole_2", 1000),
+            ("s_stationary_thousand", 1000), ("s_stationary_special", 500), ("s_drop_target", 1000),
+            ("s_drop_target_behind", 500), ("s_stationary_advance_bonus", 100),
+            ("s_stationary_advance_hole_score", 100), ("s_kicker_gun", 5000),
+        ])
+        def it_scores_each_switch(game, switch, points):
+            game.start_game()
+            game.switch(switch)
+            expect(game.player.score).to_equal(points)
+
+        def it_doesnt_score_in_attract(game):
+            game.switch("s_bumper_1")
+            expect(game.game).to_equal(None)
+
+    def describe_flash_score():  # MPF: flash_score
+        def it_starts_when_the_gun_or_missile_kicker_is_hit(game):
+            game.start_game()
+            game.switch("s_kicker_missile")
+            expect(game.mode("flash_score")).to_be_running()
+
+        def it_makes_bumpers_and_the_spinner_score_1000_instead_of_100(game):
+            game.start_game()
+            game.switch("s_kicker_gun")  # 5,000 from base
+            game.switch("s_bumper_2", "s_spinner")
+            expect(game.player.score).to_equal(5000 + 2000)
+
+        def it_lights_the_spinner_while_it_runs(game):
+            game.start_game()
+            game.switch("s_kicker_gun")
+            expect(_color(game, "l_spinner")).to_equal((255, 255, 255))
+
+        def it_ends_after_15_seconds(game):
+            game.start_game()
+            game.switch("s_kicker_gun")
+            game.advance(15)
+            expect(game.mode("flash_score")).to_be_stopped()
+            expect(_color(game, "l_spinner")).to_equal(OFF)
+            game.switch("s_bumper_1")
+            expect(game.player.score).to_equal(5000 + 100)
+
+        def it_ends_with_the_ball(game):
+            game.start_game()
+            game.switch("s_kicker_gun")
+            game.drain()
+            expect(game.mode("flash_score")).to_be_stopped()
+
+    def describe_hole_score():  # MPF: missile launch
+        def it_advances_on_the_inlanes_and_the_advance_target(game):
+            game.start_game()
+            game.switch("s_rollover_advance_hole_1", "s_rollover_advance_hole_2", "s_stationary_advance_hole_score")
+            expect(game.player.hole_score_count).to_equal(3)
+
+        def it_advances_every_five_spins(game):
+            game.start_game()
+            game.switch("s_spinner", times=9)
+            expect(game.player.hole_score_count).to_equal(1)
+            game.switch("s_spinner")
+            expect(game.player.hole_score_count).to_equal(2)
+
+        def it_stops_at_ten(game):
+            game.start_game()
+            game.switch("s_rollover_advance_hole_1", times=12)
+            expect(game.player.hole_score_count).to_equal(10)
+
+        def it_lights_a_lane_per_advance(game):
+            game.start_game()
+            game.switch("s_rollover_advance_hole_1", times=4)
+            expect(_color(game, "l_hole_score_lane_1")).to_equal((0x56, 0xA2, 0x0A))
+            expect(_color(game, "l_hole_score_lane_4")).to_equal((0xFF, 0x69, 0xB4))
+            expect(_color(game, "l_hole_score_lane_5")).to_equal(OFF)
+
+        @pytest.mark.parametrize(("advances", "points"), [(0, 50), (3, 50), (4, 500), (7, 5000), (10, 50000)])
+        def it_collects_in_the_missile_saucer(game, advances, points):
+            game.start_game()
+            game.switch("s_stationary_advance_hole_score", times=advances)  # 100 each from base
+            game.switch("s_kicker_missile")
+            expect(game.player.score).to_equal(advances * 100 + points)
+
+        def it_starts_over_after_collecting(game):
+            game.start_game()
+            game.switch("s_rollover_advance_hole_1", times=5)
+            game.switch("s_kicker_missile")
+            expect(game.player.hole_score_count).to_equal(0)
+            expect(_color(game, "l_hole_score_lane_1")).to_equal(OFF)
+
+        def it_starts_over_every_ball(game):
+            game.start_game()
+            game.switch("s_rollover_advance_hole_1", times=5)
+            game.drain()
+            expect(game.player.hole_score_count).to_equal(0)
+
+    def describe_laser_guided_bombs():  # MPF: bombs_dropped
+        def _drop_all(game):
+            game.switch("s_drop_target", times=5)  # 5,000 from base
+
+        def it_starts_when_all_five_drop_targets_are_down(game):
+            game.start_game()
+            game.switch("s_drop_target", times=4)
+            expect(game.mode("bombs_dropped")).to_be_stopped()
+            game.switch("s_drop_target")
+            expect(game.mode("bombs_dropped")).to_be_running()
+
+        def it_starts_from_the_drop_target_reset_switch_too(game):
+            game.start_game()
+            game.switch("s_drop_target_reset")
+            expect(game.mode("bombs_dropped")).to_be_running()
+
+        def it_scores_10000_per_drop_target_instead_of_1000(game):
+            game.start_game()
+            _drop_all(game)
+            game.switch("s_drop_target")
+            expect(game.player.score).to_equal(5000 + 10000)
+
+        def it_lights_the_special_and_both_outlanes_red(game):
+            game.start_game()
+            _drop_all(game)
+            for light in ("l_special", "l_bonus_ball_1", "l_bonus_ball_2"):
+                expect(_color(game, light)).to_equal((255, 0, 0))
+
+        def it_scores_20000_for_the_torpedo_and_ends(game):
+            game.start_game()
+            _drop_all(game)
+            game.switch("s_stationary_special")
+            expect(game.player.score).to_equal(5000 + 20000)
+            expect(game.mode("bombs_dropped")).to_be_stopped()
+            expect(_color(game, "l_special")).to_equal(OFF)
+
+        def it_resets_the_drop_targets_when_it_ends(game):
+            game.start_game()
+            _drop_all(game)
+            game.switch("s_stationary_special")
+            expect(_pulses(game, "c_drop_target")).to_equal(2)  # at ball start, and now
+
+        def it_counts_the_five_drop_targets_again_after(game):
+            game.start_game()
+            _drop_all(game)
+            game.switch("s_stationary_special")
+            game.switch("s_drop_target", times=5)
+            expect(game.mode("bombs_dropped")).to_be_running()
+
+        def it_awards_an_extra_ball_on_an_outlane_once_per_game(game):
+            game.start_game()
+            _drop_all(game)
+            game.switch("s_rollover_bonus_ball_1")
+            game.switch("s_rollover_bonus_ball_2")
+            expect(game.player.extra_balls).to_equal(1)
+            expect(_color(game, "l_bonus_ball_1")).to_equal(OFF)
+
+    def describe_score_levels():
+        def it_awards_an_extra_ball_and_fires_the_knocker_at_250000(game):
+            game.start_game()
+            game.machine.modes["base"].score(249_000)
+            game.advance()
+            expect(game.player.extra_balls).to_equal(0)
+            game.switch("s_stationary_thousand")
+            expect(game.player.extra_balls).to_equal(1)
+            expect(_pulses(game, "c_knocker")).to_equal(1)
+
+        def it_only_does_it_once(game):
+            game.start_game()
+            game.machine.modes["base"].score(300_000)
+            game.advance()
+            game.switch("s_stationary_thousand")
+            expect(game.player.extra_balls).to_equal(1)
+
+        def it_plays_the_extra_ball(game):
+            game.start_game()
+            game.machine.modes["base"].score(300_000)
+            game.advance()
+            game.drain()
+            expect(game.player.ball).to_equal(1)  # the same ball number, again
+            expect(game).to_have_posted("ball_started", times=2)
+
+    def describe_kickers():
+        def it_kicks_the_missile_out_after_a_second(game):
+            game.switch("s_kicker_missile", state="active")
+            game.advance(0.9)
+            expect(_pulses(game, "c_kicker_missile")).to_equal(0)
+            game.advance(0.2)
+            expect(_pulses(game, "c_kicker_missile")).to_equal(1)
+
+        def it_kicks_the_gun_out_after_a_second(game):
+            game.start_game()
+            game.switch("s_kicker_gun")
+            game.advance(1.1)
+            expect(_pulses(game, "c_kicker_gun")).to_equal(1)
+
+    def describe_game_over():
+        def it_ends_after_three_balls(game):
+            game.start_game()
+            game.drain()
+            game.drain()
+            game.drain()
+            expect(game.game).to_equal(None)
+            expect(game.screen()).to_equal(["COMBAT!", "PRESS START"])

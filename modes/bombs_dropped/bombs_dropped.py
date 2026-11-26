@@ -1,0 +1,43 @@
+"""Laser-guided bombs: after all five B.O.M.B.S. drop targets are down.
+
+- The drop target scores 10,000 instead of 1,000.
+- The torpedo (the special target) scores 20,000 and ends it.
+- Either outlane awards an extra ball, once per game.
+
+When it ends, the drop targets are reset. MPF's gun lock for multiball
+isn't migrated (MIGRATION.md).
+"""
+
+from vukery import Mode, Score, on
+
+LIT = "ff0000"
+
+
+class BombsDropped(Mode):
+    priority = 125
+    start_on = "bombs_complete"     # posted by base
+    stop_on = "s_stationary_special_active"
+
+    scoring = {
+        "s_stationary_special": Score(20000, block=True),
+        "s_drop_target": Score(10000, block=True),
+        "s_kicker_gun": Score(0, block=True),   # loading the gun scores nothing here
+    }
+
+    def mode_start(self, **_):
+        for name in ("l_special", "l_bonus_ball_1", "l_bonus_ball_2"):
+            self.machine.lights[name].color(LIT)
+
+    def mode_stop(self, **_):
+        for name in ("l_special", "l_bonus_ball_1", "l_bonus_ball_2"):
+            self.machine.lights[name].off()
+        self.machine.coils["c_drop_target"].pulse()  # reset the drop targets
+
+    @on.switch("s_rollover_bonus_ball_1")
+    @on.switch("s_rollover_bonus_ball_2")
+    def outlane(self):
+        self.machine.lights["l_bonus_ball_1"].off()
+        self.machine.lights["l_bonus_ball_2"].off()
+        if not self.player.get("laser_bombs_extra_ball", False):  # MPF: extra_balls, once per game
+            self.player.laser_bombs_extra_ball = True
+            self.player.extra_balls += 1
