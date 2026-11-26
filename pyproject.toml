@@ -9,7 +9,12 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest", "pytest-describe", "pytest-spec"]
+dev = [
+    "pytest",
+    "pytest-cov>=7.1.0",
+    "pytest-describe",
+    "pytest-spec",
+]
 
 [tool.uv]
 package = false  # a game folder, not a Python package
