@@ -5,7 +5,8 @@ the initialize mode's drop target reset at the start of each ball.
 """
 
 from vukery import Mode, on
-from vukery.media.slides import Slide, Text
+
+from .slides import SLIDES
 
 BOMBS = 5  # one switch (s_drop_target) for all five B.O.M.B.S. drop targets
 
@@ -14,12 +15,7 @@ class Base(Mode):
     priority = 100
     start_on = "ball_started"
 
-    slides = {
-        "score": Slide(
-            Text("{player.score:,}", y=0.6, size=0.42),
-            Text("PLAYER {player.number}   BALL {player.ball}", y=0.15, size=0.12, color="aaaaaa"),
-        ),
-    }
+    slides = SLIDES
 
     scoring = {                       # MPF: variable_player
         "s_bumper_1": 100,
