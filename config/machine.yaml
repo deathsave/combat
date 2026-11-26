@@ -5,13 +5,14 @@
 # Game logic lives in Python, in modes/.
 
 modes:                          # the game's own modes (attract and game are built in)
-  - start_screen                # "PRESS START" between games
+  - start_screen                # the title, the attract shows and music between games
   - base                        # playfield scoring, the B.O.M.B.S. drop target count, the score display
   - hole_score                  # missile launch: advance it, collect it in the saucer
   - flash_score                 # 15 s hurry up after the gun or missile kicker
   - bombs_dropped               # laser-guided bombs, after all five drop targets
   - score_levels                # extra ball at 250,000
   - kickers                     # eject the gun and missile kickers
+  - game_sounds                 # sounds for the whole game: its start, a second player, the missile kicker
 
 game:
   max_players: 4

@@ -298,6 +298,74 @@ def describe_combat():
             game.advance(1.1)
             expect(_pulses(game, "c_kicker_gun")).to_equal(1)
 
+    def describe_sounds():  # MPF: the sound_player sections; config/sounds.yaml
+        def _music_start(game):
+            return [m["start_at"] for m in game.display.played if m["sound"] == "base_bgm"]
+
+        def it_plays_the_attract_music_between_games(game):
+            expect(game).to_have_played("attract_bgm")
+
+        def it_plays_the_base_music_from_further_in_each_ball(game):
+            game.start_game()
+            game.drain()
+            expect(_music_start(game)).to_equal([0, 50])
+
+        def it_plays_a_sound_for_the_targets(game):
+            game.start_game()
+            game.switch("s_bumper_1", "s_spinner", "s_slingshot_2", "s_rollover_advance_hole_1")
+            for sound in ("bullet_ping_pool", "shot_and_ping_pool", "explosion_pool", "gun_shot_distant_sfx"):
+                expect(game).to_have_played(sound)
+
+        def it_calls_out_the_first_plunge_of_the_game(game):
+            game.start_game()
+            game.advance(0.3)                               # the ball is in the shooter lane
+            game.machine.set_switch("s_shooter_lane", 0)    # plunged
+            game.advance()
+            expect(game).to_have_played("playfield_active_ball_1", times=1)
+
+        def it_calls_out_the_end_of_a_ball_and_of_the_game(game):
+            game.start_game()
+            game.drain()
+            expect(game).to_have_played("ball_ending_pool", times=1)
+            game.drain()
+            game.drain()
+            expect(game).to_have_played("game_ending_pool", times=1)
+
+        def it_plays_a_gun_explosion_when_a_game_starts(game):
+            game.start_game()
+            expect(game).to_have_played("gun_explosion_sfx", times=1)
+
+        def it_calls_out_flash_score_a_second_after_it_starts(game):
+            game.start_game()
+            game.switch("s_kicker_gun")
+            expect(game).not_to_have_played("flash_score")
+            game.advance(1)
+            expect(game).to_have_played("flash_score")
+
+        def it_plays_the_missile_sounds(game):
+            game.start_game()
+            game.switch("s_rollover_advance_hole_1")
+            expect(game).to_have_played("missile_advance_pool")
+            game.switch("s_kicker_missile")
+            game.advance(0.5)
+            expect(game).to_have_played("missile_collect_sfx")
+            expect(game).to_have_played("hole_score_redeem")
+
+        def it_calls_out_laser_guided_bombs(game):
+            game.start_game()
+            game.switch("s_drop_target_reset")
+            expect(game).to_have_played("laser_bombs_sfx")
+            game.advance(2)
+            expect(game).to_have_played("special_bombs")
+
+        def it_stops_the_attract_music_when_a_game_starts(game):
+            messages = []
+            game.machine.media.attach(messages.append)
+            game.start_game()
+            stopped = [m["id"] for m in messages if m.get("type") == "sound" and m["action"] == "stop"]
+            played = next(m["id"] for m in game.display.played if m["sound"] == "attract_bgm")
+            expect(stopped).to_contain(played)
+
     def describe_game_over():
         def it_ends_after_three_balls(game):
             game.start_game()

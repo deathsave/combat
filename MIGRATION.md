@@ -25,7 +25,10 @@ commit) and in the original `deathsave/combat` repo.
 | `displays.yaml` (`dmd`, 1920×720) | `displays: dmd` | text only (below) |
 | `production/{hardware,fast}.yaml` | `config/environments/production.yaml` | the Nano's NET loop (pf3208, pf0804, bb0804) and RGB port |
 | `monitor/monitor.yaml` | `config/dashboard.yaml` `playfield:` | 140 positions for `vuk me`; `y` flipped (vukery measures from the bottom) |
-| `monitor/playfield.jpg`, `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | kept for later: vukery doesn't play sounds or show images yet |
+| `monitor/playfield.jpg`, `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | the images are kept for later (vukery doesn't show images yet) |
+| `sound_system.yaml`, `sounds.yaml`, `sound_pools.yaml` | `config/sounds.yaml` | copied as is: three tracks, 37 sounds, 7 pools; the music track's `events_when_*` are left out (nothing listened for them) |
+| `sound_player` in `base`, `hole_score`, `flash_score`, `bombs_dropped`, `attract` | `play_sound` in those modes (`modes/base/sounds.py` for base's) | the music per ball (`start_at`), a sound per target, the callouts with their delays |
+| `config/common/sound_player.yaml` | mode `game_sounds` | the game starting, a second player, the missile kicker |
 | attract widgets (`title`, `credit`, `company`) | mode `start_screen`, scene `title` | the title scrolling right, "Saved by:", the company pulsating slowly; MPF's named colors |
 | game widgets (`current_score`, `player_up`, `ball_count`, `p1_score` to `p4_score`) | mode `base`, scene `score` | the score pulsating fast (at least two digits), "Marinaio N Avanti", "Boccia: N", each player's score in a corner |
 | `animations.yaml` (`scroll_right`, `pulsate_fast`, `pulsate_slow`) | `.moves(...)`, `.blinks(..., fade=True)` | |
@@ -38,7 +41,7 @@ commit) and in the original `deathsave/combat` repo.
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends |
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
 | `bd_gun`, `bd_missile` ejects (`ball_holds` release after 1 s) | mode `kickers` | pulses the kicker coil 1 s after its switch closes |
-| `tests/` | `tests/test_combat.py` | 54 specs for everything above; `uv run vuk you` |
+| `tests/` | `tests/test_combat.py` | 68 specs for everything above; `uv run vuk you` |
 
 ## What's left out, and why
 
@@ -83,11 +86,13 @@ commit) and in the original `deathsave/combat` repo.
 
 ### Media
 
-- **Sound:** `sounds.yaml`, `sound_pools.yaml`, `sound_system.yaml` and
-  every `sound_player` (callouts, flash score, laser bombs, hole score
-  redeem). The files are in `assets/sounds/`; vukery doesn't play sound
-  yet. `hole_score` still posts `hole_score_redeem` and
-  `hole_score_redeem_max` for when it does.
+- **Sound for rules that aren't migrated yet:** the multiball music and
+  callouts, `ball_saved`, `high_score_bgm`, and cluster bombs' machine guns.
+  `extra_ball` and `hole_score_full` were never played in MPF either.
+- **A fix, not a copy:** MPF's base `sound_player` named
+  `s_rollover_advance_hole_score_1` and `_2`, which aren't COMBAT's
+  switches, so those gun shots never played. Here they play on
+  `s_rollover_advance_hole_1` and `_2`.
 - **Light shows for rules that aren't migrated yet:**
   `explosion_bonus_advance` (the explosion bonus), `shoot_again_normal` and
   `shoot_again_hurry` (ball saves) and `high_scores_scroll_dmd` (high
@@ -111,7 +116,7 @@ commit) and in the original `deathsave/combat` repo.
 ## Running it
 
 ```console
-uv sync                               # installs vukery v0.0.18 and the test tools
+uv sync                               # installs vukery v0.0.21 and the test tools
 uv run vuk me                         # play it with the dashboard (simulated)
 uv run vuk you                        # the specs
 VUK_ENV=production uv run vuk us      # the real machine: not yet (no flippers)

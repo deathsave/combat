@@ -24,6 +24,7 @@ class FlashScore(Mode):
         self.delay("over", FLASH_SECONDS, self.stop)  # it also ends with the ball
         self.machine.lights["l_spinner"].color("ffffff")
         self.play_show("bumper_flash")   # bumper_flash.yaml; it stops with the mode
+        self.play_sound("flash_score", delay=1.0)   # the callout
 
     def mode_stop(self, **_):
         self.machine.lights["l_spinner"].off()

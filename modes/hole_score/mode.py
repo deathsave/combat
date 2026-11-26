@@ -41,6 +41,7 @@ class HoleScore(Mode):
         if self.player.hole_score_count < MAX:
             self.player.hole_score_count += 1
             self.show_lanes()
+            self.play_sound("missile_advance_pool")
 
     @on.switch("s_spinner")
     def spin(self):
@@ -63,6 +64,7 @@ class HoleScore(Mode):
                 points, event = 50, "hole_score_redeem"
         self.score(points, "s_kicker_missile")
         self.post(event, count=count)
+        self.play_sound(event, delay=0.5)   # the callout has the event's name (hole_score_redeem or _max)
         self.player.hole_score_count = 0
         self.show_lanes()
 

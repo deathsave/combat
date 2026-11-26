@@ -1,0 +1,62 @@
+"""Base's sounds: the music for each ball, a sound for every target, and the ball's callouts.
+
+MPF: modes/base/config/sound_player.yaml. The sounds and pools themselves are
+in config/sounds.yaml.
+"""
+
+from vukery import on
+
+MUSIC_START = {1: 0, 2: 50, 3: 160}   # seconds into base_bgm, by ball (MPF: start_at)
+
+
+class BaseSounds:
+    """Mixed into Base, so these handlers run while it does."""
+
+    def start_music(self):
+        self.play_sound("base_bgm", start_at=MUSIC_START.get(self.player.ball, 0))  # stops with the mode
+
+    @on.switch("s_kicker_gun")
+    def gun_explosion(self):
+        self.play_sound("gun_explosion_sfx")
+
+    @on.switch("s_bumper_1")
+    @on.switch("s_bumper_2")
+    @on.switch("s_bumper_3")
+    def bullet_ping(self):
+        self.play_sound("bullet_ping_pool")
+
+    @on.switch("s_spinner")
+    def shot_and_ping(self):
+        self.play_sound("shot_and_ping_pool")
+
+    # MPF named s_rollover_advance_hole_score_1 and _2 here, which aren't COMBAT's
+    # switches, so these two never played there (MIGRATION.md)
+    @on.switch("s_rollover_advance_hole_1")
+    @on.switch("s_rollover_advance_hole_2")
+    @on.switch("s_stationary_advance_hole_score")
+    def distant_gun_shot(self):
+        self.play_sound("gun_shot_distant_sfx")
+
+    @on.switch("s_stationary_advance_bonus")
+    def machine_gun(self):
+        self.play_sound("machine_gun_pool")
+
+    @on.switch("s_slingshot_1")
+    @on.switch("s_slingshot_2")
+    @on.switch("s_rollover_bonus_ball_1")
+    @on.switch("s_rollover_bonus_ball_2")
+    @on.switch("s_stationary_thousand")
+    @on.switch("s_stationary_special")
+    @on.switch("s_drop_target")
+    @on.switch("s_drop_target_behind")
+    def explosion(self):
+        self.play_sound("explosion_pool")
+
+    @on.switch("s_shooter_lane", state="inactive")
+    def first_shot(self):
+        if self.player.ball == 1 and self.player.score == 0:   # the game's very first plunge
+            self.play_sound("playfield_active_ball_1")
+
+    @on.event("ball_will_end")
+    def ball_ending(self, **_):
+        self.play_sound("game_ending_pool" if self.player.ball == 3 else "ball_ending_pool")

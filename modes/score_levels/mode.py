@@ -15,3 +15,4 @@ class ScoreLevels(Mode):
             self.player.score_level = 1
             self.player.extra_balls += 1
             self.machine.coils["c_knocker"].pulse()
+            self.play_sound("missile_advance_3_sfx")   # MPF: on extra_ball_awarded
