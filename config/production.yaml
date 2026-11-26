@@ -1,9 +1,0 @@
-#config_version=6
-#######################
-## PRODUCTION CONFIG ##
-#######################
-config:
-- common.yaml
-- production/fast.yaml
-- production/hardware.yaml
-- production/window.yaml

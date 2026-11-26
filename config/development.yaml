@@ -1,6 +1,0 @@
-#config_version=6
-
-config:
-- common.yaml
-- development/window.yaml
-- development/virtual_platform.yaml

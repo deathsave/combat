@@ -1,5 +1,0 @@
-#config_version=6
-mode:
-  start_events: ball_will_end
-  priority: 200
-  code: explosion_bonus.Custom
