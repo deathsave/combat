@@ -27,7 +27,7 @@ commit) and in the original `deathsave/combat` repo.
 | `monitor/monitor.yaml` | `config/dashboard.yaml` `playfield:` | 140 positions for `vuk me`; `y` flipped (vukery measures from the bottom) |
 | `monitor/playfield.jpg`, `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | kept for later: vukery doesn't play sounds or show images yet |
 | attract widgets (`title`, `credit`, `company`) | mode `start_screen`, scene `title` | the title scrolling right, "Saved by:", the company pulsating slowly; MPF's named colors |
-| game widgets (`current_score`, `player_up`, `ball_count`) | mode `base`, scene `score` | the score pulsating fast (at least two digits), "Marinaio N Avanti", "Boccia: N" |
+| game widgets (`current_score`, `player_up`, `ball_count`, `p1_score` to `p4_score`) | mode `base`, scene `score` | the score pulsating fast (at least two digits), "Marinaio N Avanti", "Boccia: N", each player's score in a corner |
 | `animations.yaml` (`scroll_right`, `pulsate_fast`, `pulsate_slow`) | `.moves(...)`, `.blinks(..., fade=True)` | |
 | attract `show_player` | mode `start_screen` | `hole_score_lane_sweep`, `explosion_sweep`, `target_triplet`, `rollover_top_swap` (copied as is) and `bumper_flash`, looping between games |
 | `initialize`: `hole_score_collect` show at base start | mode `base` | `modes/base/hole_score_collect.yaml`, copied as is |
@@ -96,8 +96,6 @@ commit) and in the original `deathsave/combat` repo.
 - **Display:**
   - the `color_dmd` effect (the dot-matrix look) and MPF's font styles
     (`big`, `medium`, `small`): vukery draws plain text in its default font;
-  - each player's score in the corners (`p1_score` to `p4_score`): coming
-    with vukery 0.0.20 (`{players[2].score}`);
   - the shoot again, game over, high score and credits widgets, which belong
     to rules that aren't migrated, and the attract image.
 

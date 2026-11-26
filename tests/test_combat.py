@@ -66,7 +66,7 @@ def describe_combat():
         def it_serves_a_ball_and_shows_the_score(game):
             game.start_game()
             expect(game.machine.trough().balls).to_equal(1)
-            expect(game.screen()).to_equal(["00", "Marinaio 1 Avanti", "Boccia: 1"])
+            expect(game.screen()).to_equal(["00", "Marinaio 1 Avanti", "Boccia: 1", "00", "", "", ""])
 
         def it_puts_the_ball_in_the_shooter_lane(game):  # MPF: bd_trough ejects to bd_shooter_lane
             game.start_game()
@@ -91,6 +91,11 @@ def describe_combat():
             game.start_game(players=4)
             game.switch("s_start")
             expect(len(game.game.players)).to_equal(4)
+
+        def it_shows_each_players_score_in_a_corner(game):  # MPF: p1_score to p4_score
+            game.start_game(players=2)
+            game.switch("s_kicker_gun")   # 5,000 for player 1
+            expect(game.screen()[3:]).to_equal(["5,000", "00", "", ""])
 
     def describe_base_scoring():
         @pytest.mark.parametrize(("switch", "points"), [
