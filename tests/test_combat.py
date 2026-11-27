@@ -366,6 +366,20 @@ def describe_combat():
             played = next(m["id"] for m in game.display.played if m["sound"] == "attract_bgm")
             expect(stopped).to_contain(played)
 
+    def describe_keys():  # MPF: keyboard.yaml (config/keyboard.yaml), in vuk me's window
+        def it_presses_the_start_button_with_s():
+            from vukery.dashboard.keys import KeyboardInput
+
+            rig = GameRig(GAME, dashboard=True)
+            try:
+                keys = KeyboardInput(rig.dashboard, lambda m: rig.machine.media.handle(m, from_dashboard=True))
+                keys.press(ord("s"), "s")
+                keys.release(ord("s"))
+                rig.advance(1)
+                expect(rig.game).not_to_be_none()
+            finally:
+                rig.stop()
+
     def describe_game_over():
         def it_ends_after_three_balls(game):
             game.start_game()

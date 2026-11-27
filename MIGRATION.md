@@ -25,7 +25,9 @@ commit) and in the original `deathsave/combat` repo.
 | `displays.yaml` (`dmd`, 1920×720) | `displays: dmd` | text only (below) |
 | `production/{hardware,fast}.yaml` | `config/environments/production.yaml` | the Nano's NET loop (pf3208, pf0804, bb0804) and RGB port |
 | `monitor/monitor.yaml` | `config/dashboard.yaml` `playfield:` | 140 positions for `vuk me`; `y` flipped (vukery measures from the bottom) |
-| `monitor/playfield.jpg`, `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | the images are kept for later (vukery doesn't show images yet) |
+| `monitor/playfield.jpg` | `assets/images/playfield.jpg` | `vuk me` draws it as the playfield; the positions from `monitor.yaml` line up with it |
+| `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | the attract image is kept for later (scenes don't show images yet) |
+| `keyboard.yaml` | `config/keyboard.yaml` | copied as is: 19 keys for switches, and `q` and `o` for events nothing handles until high score and game over are migrated |
 | `sound_system.yaml`, `sounds.yaml`, `sound_pools.yaml` | `config/sounds.yaml` | copied as is: three tracks, 37 sounds, 7 pools; the music track's `events_when_*` are left out (nothing listened for them) |
 | `sound_player` in `base`, `hole_score`, `flash_score`, `bombs_dropped`, `attract` | `play_sound` in those modes (`modes/base/sounds.py` for base's) | the music per ball (`start_at`), a sound per target, the callouts with their delays |
 | `config/common/sound_player.yaml` | mode `game_sounds` | the game starting, a second player, the missile kicker |
@@ -106,7 +108,6 @@ commit) and in the original `deathsave/combat` repo.
 
 ### Other MPF settings
 
-- `keyboard.yaml`: `vuk me`'s dashboard is the way to press switches now.
 - `named_colors.yaml`, `queue_relay.yaml`, `shots.yaml`, `assets.yaml`
   (preload settings), `machine_vars: master_volume`.
 - `old-data/` (MPF audits, high scores, machine variables) and `.xubuntu/`
@@ -116,7 +117,7 @@ commit) and in the original `deathsave/combat` repo.
 ## Running it
 
 ```console
-uv sync                               # installs vukery v0.0.22 and the test tools
+uv sync                               # installs vukery v0.0.23 and the test tools
 uv run vuk me                         # play it with the dashboard (simulated)
 uv run vuk you                        # the specs
 VUK_ENV=production uv run vuk us      # the real machine: not yet (no flippers)
