@@ -560,6 +560,21 @@ flippers:                       # dual-wound, with EOS: MPF's flippers.yaml, as 
     use_eos: true
     label: Right Flipper
 
+# MPF's ball_saves.yaml, as is
+ball_saves:
+  default:
+    active_time: 10s
+    # pretty sure this is still part of the active time
+    hurry_up_time: 2s
+    # added onto the active time, so total 12s
+    grace_period: 2s
+    enable_events: mode_base_started
+    timer_start_events: sw_playfield_active
+    # defaults true but only valid with auto-plunger
+    auto_launch: false
+    balls_to_save: 1
+    debug: yes
+
 autofire_coils:                 # slingshots, pop bumpers and the drop target reset
   left_sling:
     coil: c_slingshot_1

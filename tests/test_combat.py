@@ -20,6 +20,12 @@ def game():
     rig.stop()
 
 
+def _lose_ball(game):
+    """The ball drains for good: the ball save (on for each ball until 12 s of play) has run out."""
+    game.machine.ball_saves["default"].disable()
+    game.drain()
+
+
 def _color(game, light):
     return game.machine.lights[light].current_color()
 
@@ -171,7 +177,7 @@ def describe_combat():
         def it_ends_with_the_ball(game):
             game.start_game()
             game.switch("s_kicker_gun")
-            game.drain()
+            _lose_ball(game)
             expect(game.mode("flash_score")).to_be_stopped()
 
     def describe_hole_score():  # MPF: missile launch
@@ -216,7 +222,7 @@ def describe_combat():
         def it_starts_over_every_ball(game):
             game.start_game()
             game.switch("s_rollover_advance_hole_1", times=5)
-            game.drain()
+            _lose_ball(game)
             expect(game.player.hole_score_count).to_equal(0)
 
     def describe_laser_guided_bombs():  # MPF: bombs_dropped
@@ -297,7 +303,7 @@ def describe_combat():
             game.start_game()
             game.machine.modes["base"].score(300_000)
             game.advance()
-            game.drain()
+            _lose_ball(game)
             expect(game.player.ball).to_equal(1)  # the same ball number, again
             expect(game).to_have_posted("ball_started", times=2)
 
@@ -324,7 +330,7 @@ def describe_combat():
 
         def it_plays_the_base_music_from_further_in_each_ball(game):
             game.start_game()
-            game.drain()
+            _lose_ball(game)
             expect(_music_start(game)).to_equal([0, 50])
 
         def it_plays_a_sound_for_the_targets(game):
@@ -342,10 +348,10 @@ def describe_combat():
 
         def it_calls_out_the_end_of_a_ball_and_of_the_game(game):
             game.start_game()
-            game.drain()
+            _lose_ball(game)
             expect(game).to_have_played("ball_ending_pool", times=1)
-            game.drain()
-            game.drain()
+            _lose_ball(game)
+            _lose_ball(game)
             expect(game).to_have_played("game_ending_pool", times=1)
 
         def it_plays_a_gun_explosion_when_a_game_starts(game):
@@ -397,6 +403,46 @@ def describe_combat():
             finally:
                 rig.stop()
 
+    def describe_ball_save():  # MPF: ball_saves.yaml, and its tests/test_ball_saves.py
+        def _in_play(game):
+            game.start_game()
+            game.advance(0.3)
+            game.machine.set_switch("s_shooter_lane", 0)        # plunged
+            game.switch("s_spinner")                            # the clock starts on a playfield switch
+
+        def it_saves_a_ball_that_drains_within_twelve_seconds(game):
+            _in_play(game)
+            game.advance(11)                                    # inside the 2 s grace period
+            game.drain()
+            expect(game.player.ball).to_equal(1)
+            expect(game).to_have_played("ball_saved")
+            expect(game.scene()).to_equal("shoot_again")
+            expect(game.screen()).to_contain("Torna in battaglia sailor!")         # over the score
+
+        def it_saves_once_per_ball(game):
+            _in_play(game)
+            game.drain()
+            game.advance(0.3)
+            game.machine.set_switch("s_shooter_lane", 0)                         # the saved ball, plunged
+            game.advance()
+            expect(game.scene()).to_equal("score")                                 # back in play
+            game.drain()
+            expect(game.player.ball).to_equal(2)
+
+        def it_doesnt_save_a_ball_after_twelve_seconds(game):
+            _in_play(game)
+            game.advance(12.1)
+            game.drain()
+            expect(game.player.ball).to_equal(2)
+
+        def it_blinks_the_shoot_again_light_faster_at_the_end_then_turns_it_off(game):
+            _in_play(game)
+            expect(_color(game, "l_shoots_again")).to_equal((255, 165, 0))      # orange
+            game.advance(8.1)
+            expect(game).to_have_posted("ball_save_default_hurry_up", times=1)
+            game.advance(4)
+            expect(_color(game, "l_shoots_again")).to_equal(OFF)
+
     def describe_tilt():  # vukery's built-in, with COMBAT's settings (MPF: modes/tilt)
         def it_warns_in_italian_then_tilts(game):
             game.start_game()
@@ -420,7 +466,7 @@ def describe_combat():
         def it_waits_for_the_ball_and_the_bob_before_the_next_ball(game):
             game.start_game()
             game.switch("s_tilt", times=3, every=1)
-            game.drain()
+            _lose_ball(game)
             expect(game.player.ball).to_equal(1)
             game.advance(5)
             expect(game.player.ball).to_equal(2)
@@ -431,7 +477,7 @@ def describe_combat():
             game.start_game()
             game.switch("s_drop_target_behind", times=targets)   # 500 each
             for _ in range(3):
-                game.drain()
+                _lose_ball(game)
 
         def it_shows_every_score_then_ends_the_game(game):
             _three_balls(game)
@@ -469,14 +515,14 @@ def describe_combat():
             game.start_game()
             game.switch("s_kicker_gun", times=11)                 # 55,000, past BAT's 50,000
             for _ in range(3):
-                game.drain()
+                _lose_ball(game)
             expect(game.screen()[:2]).to_equal(["MARINAIO 1", "PUNTEGGIO ELEVATO 4"])
 
         def it_shows_the_award_over_game_over_then_both_end(game):
             game.start_game()
             game.switch("s_kicker_gun", times=11)
             for _ in range(3):
-                game.drain()
+                _lose_ball(game)
             game.switch("s_start", times=3)                       # AAA
             expect(game.screen()).to_equal(["AAA", "55,000", "PUNTEGGIO ELEVATO 4"])
             game.advance(4)

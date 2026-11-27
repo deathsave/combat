@@ -6,17 +6,18 @@ the initialize mode's drop target reset at the start of each ball.
 
 from vukery import Mode, on
 
-from .scenes import score
+from .scenes import score, shoot_again
+from .shoot_again import ShootAgain   # the ball save's light, screen and callout
 from .sounds import BaseSounds   # the music and a sound per target, in a file next to this one
 
 BOMBS = 5  # one switch (s_drop_target) for all five B.O.M.B.S. drop targets
 
 
-class Base(BaseSounds, Mode):
+class Base(ShootAgain, BaseSounds, Mode):
     priority = 100
     start_on = "ball_started"
 
-    scenes = (score,)
+    scenes = (score, shoot_again)
 
     scoring = {                       # MPF: variable_player
         "s_bumper_1": 100,

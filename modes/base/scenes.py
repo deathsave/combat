@@ -18,3 +18,12 @@ def score():
         Text("{players[3].score:02,}", x=0.05, y=0.1, size=0.1, color=YELLOW, anchor="left"),
         Text("{players[4].score:02,}", x=0.95, y=0.1, size=0.1, color=YELLOW, anchor="right"),
     )
+
+
+@scene
+def shoot_again():
+    """The score, with MPF's shoot_again widget over it until the saved ball is back in play."""
+    return Scene(
+        score(),
+        Text("Torna in battaglia sailor!", y=0.42, size=0.1, color=RED).blinks(every=0.5, fade=True),  # pulsate_slow
+    )
