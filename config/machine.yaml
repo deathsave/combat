@@ -13,6 +13,8 @@ modes:                          # the game's own modes (attract and game are bui
   - score_levels                # extra ball at 250,000
   - kickers                     # eject the gun and missile kickers
   - game_sounds                 # sounds for the whole game: its start, a second player, the missile kicker
+  - high_score                  # vukery's, with COMBAT's tables, labels and screens
+  - game_over                   # every score and the high scores scrolling by, before the game ends
 
 game:
   max_players: 4

@@ -27,7 +27,10 @@ commit) and in the original `deathsave/combat` repo.
 | `monitor/monitor.yaml` | `config/dashboard.yaml` `playfield:` | 140 positions for `vuk me`; `y` flipped (vukery measures from the bottom) |
 | `monitor/playfield.jpg` | `assets/images/playfield.jpg` | `vuk me` draws it as the playfield; the positions from `monitor.yaml` line up with it |
 | `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | the attract image is kept for later (scenes don't show images yet) |
-| `keyboard.yaml` | `config/keyboard.yaml` | copied as is: 19 keys for switches, and `q` and `o` for events nothing handles until high score and game over are migrated |
+| `keyboard.yaml` | `config/keyboard.yaml` | copied as is: 19 keys for switches; `o` starts game over. `q` (`start_high_score`) does nothing: vukery's high score starts as a game ends |
+| `high_score` mode (MPF's built-in, configured) | vukery's built-in `HighScore`, customized in `modes/high_score/` | the categories, Italian labels, default tables, 45 s for initials, 4 s per award, and the initials and award screens; the tables are kept in `data/high_scores.yaml` |
+| `game_over` mode and the `game_ending` queue relay | mode `game_over` (`use_wait_queue`) | every player's score and GAME OVER for 46 s, or until start; the `high_scores_scroll_dmd` show as four scrolling scenes |
+| `high_score_bgm` | mode `game_sounds` | from high score to the end of game over, as MPF's machine-wide `sound_player` did |
 | `sound_system.yaml`, `sounds.yaml`, `sound_pools.yaml` | `config/sounds.yaml` | copied as is: three tracks, 37 sounds, 7 pools; the music track's `events_when_*` are left out (nothing listened for them) |
 | `sound_player` in `base`, `hole_score`, `flash_score`, `bombs_dropped`, `attract` | `play_sound` in those modes (`modes/base/sounds.py` for base's) | the music per ball (`start_at`), a sound per target, the callouts with their delays |
 | `config/common/sound_player.yaml` | mode `game_sounds` | the game starting, a second player, the missile kicker |
@@ -43,7 +46,7 @@ commit) and in the original `deathsave/combat` repo.
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends |
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
 | `bd_gun`, `bd_missile` ejects (`ball_holds` release after 1 s) | mode `kickers` | pulses the kicker coil 1 s after its switch closes |
-| `tests/` | `tests/test_combat.py` | 68 specs for everything above; `uv run vuk you` |
+| `tests/` | `tests/test_combat.py` | 74 specs for everything above; `uv run vuk you` |
 
 ## What's left out, and why
 
@@ -83,13 +86,13 @@ commit) and in the original `deathsave/combat` repo.
   rollover lights that advance the explosion bonus.
 - **Explosion bonus** and **explosion multiplier**: the end-of-ball bonus
   needs an end-of-ball bonus sequence, which vukery doesn't have yet.
-- **Tilt**, **high score** entry and the **game over** mode.
+- **Tilt.**
 - **Multiball score** (`multiball_score` player variable).
 
 ### Media
 
 - **Sound for rules that aren't migrated yet:** the multiball music and
-  callouts, `ball_saved`, `high_score_bgm`, and cluster bombs' machine guns.
+  callouts, `ball_saved`, and cluster bombs' machine guns.
   `extra_ball` and `hole_score_full` were never played in MPF either.
 - **A fix, not a copy:** MPF's base `sound_player` named
   `s_rollover_advance_hole_score_1` and `_2`, which aren't COMBAT's
@@ -97,14 +100,14 @@ commit) and in the original `deathsave/combat` repo.
   `s_rollover_advance_hole_1` and `_2`.
 - **Light shows for rules that aren't migrated yet:**
   `explosion_bonus_advance` (the explosion bonus), `shoot_again_normal` and
-  `shoot_again_hurry` (ball saves) and `high_scores_scroll_dmd` (high
-  scores). The other six shows are migrated.
+  `shoot_again_hurry` (ball saves). The other seven are migrated, the
+  high scores scroll as scenes.
 - Multiball's `bumper_flash` (multiball isn't migrated).
 - **Display:**
   - the `color_dmd` effect (the dot-matrix look) and MPF's font styles
     (`big`, `medium`, `small`): vukery draws plain text in its default font;
-  - the shoot again, game over, high score and credits widgets, which belong
-    to rules that aren't migrated, and the attract image.
+  - the shoot again widget (ball saves aren't migrated) and the attract
+    image.
 
 ### Other MPF settings
 
@@ -117,7 +120,7 @@ commit) and in the original `deathsave/combat` repo.
 ## Running it
 
 ```console
-uv sync                               # installs vukery v0.0.23 and the test tools
+uv sync                               # installs vukery v0.0.25 and the test tools
 uv run vuk me                         # play it with the dashboard (simulated)
 uv run vuk you                        # the specs
 VUK_ENV=production uv run vuk us      # the real machine: not yet (no flippers)

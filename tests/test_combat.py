@@ -380,11 +380,60 @@ def describe_combat():
             finally:
                 rig.stop()
 
-    def describe_game_over():
-        def it_ends_after_three_balls(game):
+    def describe_game_over():  # MPF: the game_over mode and high_scores_scroll_dmd
+        def _three_balls(game, targets=0):
             game.start_game()
-            game.drain()
-            game.drain()
-            game.drain()
-            expect(game.game).to_equal(None)
-            expect(game.screen()).to_equal(["Zaccaria “Combat”", "Saved by:", "Pinball Plaid and the", "Death Save Pinball Cult"])
+            game.switch("s_drop_target_behind", times=targets)   # 500 each
+            for _ in range(3):
+                game.drain()
+
+        def it_shows_every_score_then_ends_the_game(game):
+            _three_balls(game)
+            expect(game.mode("game_over")).to_be_running()
+            expect(game.game).not_to_be_none()                     # held until game over is done
+            expect(game.screen()[:2]).to_equal(["GAME OVER", "00"])
+            game.advance(46)
+            expect(game.game).to_be_none()
+            expect(game.screen()).to_equal(["Zaccaria “Combat”", "Saved by:", "Pinball Plaid and the",
+                                            "Death Save Pinball Cult"])
+
+        def it_scrolls_the_high_scores_by_in_turn(game):
+            _three_balls(game)
+            expect(game.scene()).to_equal("grand_champion")
+            expect(game.screen()[-1]).to_equal("AMMIRAGLIO    ZAC: 240,000")
+            game.advance(10)
+            expect(game.scene()).to_equal("high_scores")
+            game.advance(20)
+            expect(game.scene()).to_equal("credits")
+
+        def it_ends_when_start_is_pressed(game):
+            _three_balls(game)
+            game.switch("s_start")
+            expect(game.game).to_be_none()
+
+        def it_plays_the_high_score_music_until_game_over_ends(game):
+            _three_balls(game)
+            expect(game).to_have_played("high_score_bgm", times=1)
+            game.advance(46)
+            stopped = [m for m in game.machine.media.playing() if m["sound"] == "high_score_bgm"]
+            expect(stopped).to_equal([])
+
+    def describe_high_score():  # vukery's built-in, with COMBAT's tables (MPF: high_score.yaml)
+        def it_asks_for_initials_in_italian_when_a_score_makes_the_table(game):
+            game.start_game()
+            game.switch("s_kicker_gun", times=11)                 # 55,000, past BAT's 50,000
+            for _ in range(3):
+                game.drain()
+            expect(game.screen()[:2]).to_equal(["MARINAIO 1", "PUNTEGGIO ELEVATO 4"])
+
+        def it_shows_the_award_over_game_over_then_both_end(game):
+            game.start_game()
+            game.switch("s_kicker_gun", times=11)
+            for _ in range(3):
+                game.drain()
+            game.switch("s_start", times=3)                       # AAA
+            expect(game.screen()).to_equal(["AAA", "55,000", "PUNTEGGIO ELEVATO 4"])
+            game.advance(4)
+            expect(game.scene()).not_to_equal("award")
+            game.advance(46)
+            expect(game.game).to_be_none()

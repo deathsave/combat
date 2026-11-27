@@ -1,6 +1,6 @@
 # vuk me's keys: MPF's keyboard.yaml, copied as is. Keys work while the vuk me
-# window has focus. q and o post start_high_score and start_game_over, which
-# nothing handles until those modes are migrated (MIGRATION.md).
+# window has focus. o starts game over; q (start_high_score) does nothing, since
+# vukery's high score starts as a game ends (MIGRATION.md).
 # For external control / debugging
 #
 # Press p->d to simulate beginning play

@@ -16,3 +16,4 @@ __pycache__/
 log/
 .venv/
 .pytest_cache/
+data/
