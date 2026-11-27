@@ -397,6 +397,35 @@ def describe_combat():
             finally:
                 rig.stop()
 
+    def describe_tilt():  # vukery's built-in, with COMBAT's settings (MPF: modes/tilt)
+        def it_warns_in_italian_then_tilts(game):
+            game.start_game()
+            game.switch("s_tilt")                                   # the plumb bob (tagged tilt_warning)
+            expect(game.screen()).to_equal(["Pericolo!"])
+            game.advance(1)
+            game.switch("s_tilt")
+            expect(game.screen()).to_equal(["Attenzione,", "pericolo!"])
+            game.advance(1)
+            game.switch("s_tilt")
+            expect(game.screen()).to_equal(["TILT"])
+            expect(game.game.tilted).to_be_true()
+
+        def it_lets_a_nudge_swing_the_bob_without_two_warnings(game):
+            game.start_game()
+            game.switch("s_tilt")
+            game.advance(0.4)                                       # within COMBAT's 500 ms
+            game.switch("s_tilt")
+            expect(game.player.tilt_warnings).to_equal(1)
+
+        def it_waits_for_the_ball_and_the_bob_before_the_next_ball(game):
+            game.start_game()
+            game.switch("s_tilt", times=3, every=1)
+            game.drain()
+            expect(game.player.ball).to_equal(1)
+            game.advance(5)
+            expect(game.player.ball).to_equal(2)
+            expect(game.screen()[1:]).to_equal(["Marinaio 1 Avanti", "Boccia: 2", "00", "", "", ""])
+
     def describe_game_over():  # MPF: the game_over mode and high_scores_scroll_dmd
         def _three_balls(game, targets=0):
             game.start_game()

@@ -31,6 +31,7 @@ commit) and in the original `deathsave/combat` repo.
 | `keyboard.yaml` | `config/keyboard.yaml` | copied as is: 19 keys for switches; `o` starts game over. `q` (`start_high_score`) does nothing: vukery's high score starts as a game ends |
 | `high_score` mode (MPF's built-in, configured) | vukery's built-in `HighScore`, customized in `modes/high_score/` | the categories, Italian labels, default tables, 45 s for initials, 4 s per award, and the initials and award screens; the tables are kept in `data/high_scores.yaml` |
 | `game_over` mode and the `game_ending` queue relay | mode `game_over` (`use_wait_queue`) | every player's score and GAME OVER for 46 s, or until start; the `high_scores_scroll_dmd` show as four scrolling scenes |
+| `tilt` mode (MPF's built-in, configured) | vukery's built-in `Tilt`, customized in `modes/tilt/` | 3 warnings, 500 ms between them, 5 s to settle; "Pericolo!", "Attenzione, pericolo!" and TILT. `base`'s own `tilt:` section isn't migrated: MPF only read the tilt mode's |
 | `high_score_bgm` | mode `game_sounds` | from high score to the end of game over, as MPF's machine-wide `sound_player` did |
 | `sound_system.yaml`, `sounds.yaml`, `sound_pools.yaml` | `config/sounds.yaml` | copied as is: three tracks, 37 sounds, 7 pools; the music track's `events_when_*` are left out (nothing listened for them) |
 | `sound_player` in `base`, `hole_score`, `flash_score`, `bombs_dropped`, `attract` | `play_sound` in those modes (`modes/base/sounds.py` for base's) | the music per ball (`start_at`), a sound per target, the callouts with their delays |
@@ -47,7 +48,7 @@ commit) and in the original `deathsave/combat` repo.
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends |
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
 | `bd_gun`, `bd_missile` ejects (`ball_holds` release after 1 s) | mode `kickers` | pulses the kicker coil 1 s after its switch closes |
-| `tests/` | `tests/test_combat.py` | 76 specs for everything above; `uv run vuk you` |
+| `tests/` | `tests/test_combat.py` | 79 specs for everything above; `uv run vuk you` |
 
 ## What's left out, and why
 
@@ -81,7 +82,6 @@ commit) and in the original `deathsave/combat` repo.
   rollover lights that advance the explosion bonus.
 - **Explosion bonus** and **explosion multiplier**: the end-of-ball bonus
   needs an end-of-ball bonus sequence, which vukery doesn't have yet.
-- **Tilt.**
 - **Multiball score** (`multiball_score` player variable).
 
 ### Media
@@ -115,7 +115,7 @@ commit) and in the original `deathsave/combat` repo.
 ## Running it
 
 ```console
-uv sync                               # installs vukery v0.0.26 and the test tools
+uv sync                               # installs vukery v0.0.27 and the test tools
 uv run vuk me                         # play it with the dashboard (simulated)
 uv run vuk you                        # the specs
 VUK_ENV=production uv run vuk us      # the real machine (first run still to come)
