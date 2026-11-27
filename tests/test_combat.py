@@ -85,7 +85,24 @@ def describe_combat():
 
         def it_turns_on_the_slingshots_bumpers_and_drop_target_reset(game):
             game.start_game()
-            expect(len(game.machine.platform.rules)).to_equal(6)
+            autofire = [r for r in game.machine.platform.rules.values() if r == "pulse_on_hit"]
+            expect(len(autofire)).to_equal(6)
+
+        def it_turns_on_both_dual_wound_flippers_with_eos(game):  # MPF: flippers.yaml
+            game.start_game()
+            rules = sorted(game.machine.platform.rules.values())
+            expect(rules.count("pulse_on_hit_and_release_and_disable")).to_equal(2)   # main coils, cut by EOS
+            expect(rules.count("pulse_on_hit_and_enable_and_release")).to_equal(2)    # hold coils
+
+        def it_drives_the_hold_coil_while_the_button_is_held_and_the_main_until_eos(game):
+            game.start_game()
+            flipper = game.machine.flippers["left_flipper"]
+            game.machine.set_switch("s_flipper_1", 1)
+            game.advance()
+            expect(flipper.driven()).to_equal({"c_flipper_main_1", "c_flipper_hold_1"})
+            game.machine.set_switch("s_flipper_1_eos", 1)
+            game.advance()
+            expect(flipper.driven()).to_equal({"c_flipper_hold_1"})
 
         def it_takes_up_to_four_players(game):
             game.start_game(players=4)

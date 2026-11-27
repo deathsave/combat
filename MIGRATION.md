@@ -17,6 +17,7 @@ commit) and in the original `deathsave/combat` repo.
 | `config/common/devices/coils.yaml` | `coils:` | all 14, pulse times and hold powers unchanged |
 | `config/common/devices/lights.yaml` | `lights:` | all 109, numbers and `grb` types unchanged |
 | light tags (`tag_hole_score`) | `light_groups: hole_score_lanes` | plus `bumper1_ring`, `bumper2_ring`, `bumper3_ring` for the bumper flash |
+| `config/common/devices/flippers.yaml` | `flippers:` | as is: dual-wound, with EOS (main coil cut by EOS, hold coil holds) |
 | `bd_trough` | `ball_devices: bd_trough` | 2 balls, the eject coil, `trough, home, drain`, ejecting to the shooter lane |
 | `bd_shooter_lane` | `ball_devices: bd_shooter_lane` | `mechanical_eject: true`; in `vuk me` the ball waits there after start until you click `s_shooter_lane` |
 | `config/common/devices/autofire_coils.yaml` | `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset |
@@ -46,18 +47,12 @@ commit) and in the original `deathsave/combat` repo.
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends |
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
 | `bd_gun`, `bd_missile` ejects (`ball_holds` release after 1 s) | mode `kickers` | pulses the kicker coil 1 s after its switch closes |
-| `tests/` | `tests/test_combat.py` | 74 specs for everything above; `uv run vuk you` |
+| `tests/` | `tests/test_combat.py` | 76 specs for everything above; `uv run vuk you` |
 
 ## What's left out, and why
 
 ### Blockers for running the real machine
 
-- **Flippers.** COMBAT's flippers are dual-wound (`main_coil` +
-  `hold_coil`, `eos_switch`, `use_eos`). vukery only drives single-wound
-  flippers so far. Configuring them single-wound would hold the main
-  winding on, so they're out until vukery supports dual-wound flippers.
-  Their coils (`c_flipper_main_*`, `c_flipper_hold_*`) and switches
-  (including the EOS switches) are in the config.
 - **vukery's FAST Nano support has never run COMBAT.** It passes MPF's own
   FAST tests against mock boards; the first real run is still to come.
 
@@ -120,8 +115,8 @@ commit) and in the original `deathsave/combat` repo.
 ## Running it
 
 ```console
-uv sync                               # installs vukery v0.0.25 and the test tools
+uv sync                               # installs vukery v0.0.26 and the test tools
 uv run vuk me                         # play it with the dashboard (simulated)
 uv run vuk you                        # the specs
-VUK_ENV=production uv run vuk us      # the real machine: not yet (no flippers)
+VUK_ENV=production uv run vuk us      # the real machine (first run still to come)
 ```
