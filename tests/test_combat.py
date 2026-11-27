@@ -443,6 +443,54 @@ def describe_combat():
             game.advance(4)
             expect(_color(game, "l_shoots_again")).to_equal(OFF)
 
+    def describe_ball_search():  # MPF: playfields.yaml (15 s, 250 ms, 10 s), the devices' ball_search_order
+        def _stuck(game):
+            game.start_game()
+            game.advance(0.3)
+            game.machine.set_switch("s_shooter_lane", 0)        # plunged
+            game.switch("s_spinner")                            # last seen here
+
+        def it_waits_while_the_ball_is_in_the_shooter_lane(game):
+            game.start_game()
+            game.advance(60)
+            expect(game).not_to_have_posted("ball_search_started")
+
+        def it_fires_the_gun_then_the_missile_then_the_slings_and_bumpers(game):
+            _stuck(game)
+            pulses = lambda: [game.machine.coils[c].pulses for c in ("c_kicker_gun", "c_kicker_missile")]  # noqa: E731
+            game.advance(14.9)
+            expect(pulses()).to_equal([0, 0])
+            game.advance(0.2)
+            expect(pulses()).to_equal([1, 0])                    # order 1: the gun
+            game.advance(0.25)
+            expect(pulses()).to_equal([1, 1])                    # order 2: the missile
+            game.advance(2)
+            expect(game.machine.coils["c_slingshot_1"].pulses).to_be_greater_than(0)
+
+        def it_skips_a_kicker_with_a_ball_in_phase_one(game):  # it kicks by itself
+            _stuck(game)
+            game.advance(14)
+            game.machine.set_switch("s_kicker_gun", 1)                  # a ball sits in the gun...
+            game.advance(0.1)
+            game.machine.modes["kickers"].cancel_delay("gun")           # ...and its kick doesn't come
+            gun = game.machine.coils["c_kicker_gun"].pulses
+            game.advance(15.2)
+            expect(game.machine.coils["c_kicker_gun"].pulses).to_equal(gun)
+            expect(game.machine.coils["c_kicker_missile"].pulses).to_be_greater_than(0)
+
+        def it_leaves_the_full_trough_alone(game):
+            _stuck(game)
+            ejects = game.machine.coils["c_trough_eject"].pulses
+            game.advance(130)
+            expect(game.machine.coils["c_trough_eject"].pulses).to_equal(ejects + 1)   # only the replacement ball
+
+        def it_gives_up_with_a_new_ball_into_the_shooter_lane(game):
+            _stuck(game)
+            game.advance(130)
+            expect(game).to_have_posted("ball_search_failed", times=1)
+            expect(game.machine.switches["s_shooter_lane"].state).to_equal(1)
+            expect(game.player.ball).to_equal(1)
+
     def describe_tilt():  # vukery's built-in, with COMBAT's settings (MPF: modes/tilt)
         def it_warns_in_italian_then_tilts(game):
             game.start_game()

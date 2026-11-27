@@ -538,6 +538,7 @@ ball_devices:
     eject_coil: c_trough_eject
     eject_targets: bd_shooter_lane
     tags: trough, home, drain
+    ball_search_order: 3
   bd_shooter_lane:              # the plunger lane: the ball waits here until it's shot
     ball_switches: s_shooter_lane
     mechanical_eject: true
@@ -559,6 +560,16 @@ flippers:                       # dual-wound, with EOS: MPF's flippers.yaml, as 
     enable_events: ball_starting
     use_eos: true
     label: Right Flipper
+
+# MPF's playfields.yaml, as is: ball search
+playfields:
+  playfield:
+    tags: default
+    default_source_device: bd_shooter_lane
+    enable_ball_search: true
+    ball_search_timeout: 15s
+    ball_search_wait_after_iteration: 10s
+    ball_search_interval: 250ms
 
 # MPF's ball_saves.yaml, as is
 ball_saves:
