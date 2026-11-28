@@ -15,6 +15,14 @@ class BaseSounds:
     def start_music(self):
         self.play_sound("base_bgm", start_at=MUSIC_START.get(self.player.ball, 0))  # stops with the mode
 
+    @on.event("mode_multiball_started")
+    def multiball_music(self, **_):
+        self.stop_sound("base_bgm")                  # multiball plays its own
+
+    @on.event("mode_multiball_stopped")
+    def music_after_multiball(self, **_):
+        self.play_sound("base_bgm", start_at=16)
+
     @on.switch("s_kicker_gun")
     def gun_explosion(self):
         self.play_sound("gun_explosion_sfx")

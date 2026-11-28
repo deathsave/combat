@@ -18,8 +18,9 @@ commit) and in the original `deathsave/combat` repo.
 | `config/common/devices/lights.yaml` | `lights:` | all 109, numbers and `grb` types unchanged |
 | light tags (`tag_hole_score`) | `light_groups: hole_score_lanes` | plus `bumper1_ring`, `bumper2_ring`, `bumper3_ring` for the bumper flash |
 | `config/common/devices/flippers.yaml` | `flippers:` | as is: dual-wound, with EOS (main coil cut by EOS, hold coil holds) |
-| `bd_trough` | `ball_devices: bd_trough` | 2 balls, the eject coil, `trough, home, drain`, ejecting to the shooter lane |
-| `bd_shooter_lane` | `ball_devices: bd_shooter_lane` | `mechanical_eject: true`; in `vuk me` the ball waits there after start until you click `s_shooter_lane` |
+| `ball_devices.yaml` | `ball_devices:` | as is: the trough (with its jam switch, jam pulse and timeouts), the shooter lane (`mechanical_eject`; in `vuk me` the ball waits there until you click `s_shooter_lane`), and the gun and missile kickers (entrance switches) |
+| the `ball_holds` of `initialize` and `bombs_dropped` | `ball_holds:` | `missile_hold`, `gun_hold` and `gun_multi`; each also names when its mode would have stopped |
+| `multiball` mode | `multiballs:` and mode `multiball` | `multi_bombs`, 2 balls, no shoot again; the 10x scoring and `multiball_score`, its music (base's stops and comes back at 16 s), the bumper flash and the spinner light |
 | `config/common/devices/autofire_coils.yaml` | `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset |
 | `game.yaml` | `game:` | 4 players, 3 balls |
 | `variables.yaml` | `player_vars:` | `score_level`, `hole_score_count` |
@@ -32,7 +33,7 @@ commit) and in the original `deathsave/combat` repo.
 | `high_score` mode (MPF's built-in, configured) | vukery's built-in `HighScore`, customized in `modes/high_score/` | the categories, Italian labels, default tables, 45 s for initials, 4 s per award, and the initials and award screens; the tables are kept in `data/high_scores.yaml` |
 | `game_over` mode and the `game_ending` queue relay | mode `game_over` (`use_wait_queue`) | every player's score and GAME OVER for 46 s, or until start; the `high_scores_scroll_dmd` show as four scrolling scenes |
 | `tilt` mode (MPF's built-in, configured) | vukery's built-in `Tilt`, customized in `modes/tilt/` | 3 warnings, 500 ms between them, 5 s to settle; "Pericolo!", "Attenzione, pericolo!" and TILT. `base`'s own `tilt:` section isn't migrated: MPF only read the tilt mode's |
-| `playfields.yaml` | `playfields:` | as is: ball search on, 15 s, 250 ms between coils, 10 s between rounds. The trough keeps its `ball_search_order: 3`; the gun and missile kickers (orders 1 and 2) take part from the `kickers` mode |
+| `playfields.yaml` | `playfields:` | as is: ball search on, 15 s, 250 ms between coils, 10 s between rounds. The ball devices take part with their own `ball_search_order`: the gun 1, the missile 2, the trough 3 |
 | `ball_saves.yaml` | `ball_saves:` | as is: 10 s from the first playfield switch, a 2 s hurry-up and grace period, one ball |
 | the shoot again shows, widget and callout | mode `base` (`modes/base/shoot_again.py`) | the light blinks while the save runs (faster in the hurry-up), "Torna in battaglia sailor!" over the score after a save, `ball_saved` |
 | `high_score_bgm` | mode `game_sounds` | from high score to the end of game over, as MPF's machine-wide `sound_player` did |
@@ -50,8 +51,7 @@ commit) and in the original `deathsave/combat` repo.
 | `flash_score` | mode `flash_score` | 15 s; bumpers and spinner 1,000 instead of 100; spinner light; the `bumper_flash` show (its 72 ring LEDs as three light groups) |
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends |
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
-| `bd_gun`, `bd_missile` ejects (`ball_holds` release after 1 s) | mode `kickers` | pulses the kicker coil 1 s after its switch closes |
-| `tests/` | `tests/test_combat.py` | 88 specs for everything above; `uv run vuk you` |
+| `tests/` | `tests/test_combat.py` | 94 specs for everything above; `uv run vuk you` |
 
 ## What's left out, and why
 
@@ -62,31 +62,20 @@ commit) and in the original `deathsave/combat` repo.
 
 ### Devices
 
-- **`bd_gun` and `bd_missile` ball devices.** vukery only has troughs. The
-  `kickers` mode kicks the ball out a second after the switch closes, but
-  doesn't confirm the eject or retry it, as MPF's ball devices do.
-- **Trough extras:** `jam_switch: s_trough_jam`, `eject_coil_jam_pulse`,
-  `eject_timeouts` (the shooter lane's too), `debug`.
-  `s_trough_jam` is an ordinary switch.
 - **The SmartMatrix RGB DMD** (commented out in the MPF config, and
   `misc/smart_matrix_dmd_teensy_code`): not supported.
 
 ### Rules
 
-- **Multiball** (`multiball` mode): the gun lock (`ball_holds` in
-  `initialize` and `bombs_dropped`), 2-ball multiball, flash score all
-  multiball, 2x scoring, and the double hole score award.
-  `bombs_dropped` doesn't end when multiball does.
 - **Cluster bombs** (`cluster_bombs_a`, `cluster_bombs_b`): the timed
   rollover lights that advance the explosion bonus.
 - **Explosion bonus** and **explosion multiplier**: the end-of-ball bonus
   needs an end-of-ball bonus sequence, which vukery doesn't have yet.
-- **Multiball score** (`multiball_score` player variable).
 
 ### Media
 
-- **Sound for rules that aren't migrated yet:** the multiball music and
-  callouts, and cluster bombs' machine guns.
+- **Sound for rules that aren't migrated yet:** cluster bombs' machine guns.
+  (`multiball_ready` and `multiball_begins` were never played in MPF.)
   `extra_ball` and `hole_score_full` were never played in MPF either.
 - **A fix, not a copy:** MPF's base `sound_player` named
   `s_rollover_advance_hole_score_1` and `_2`, which aren't COMBAT's
@@ -95,7 +84,6 @@ commit) and in the original `deathsave/combat` repo.
 - **Light shows for rules that aren't migrated yet:**
   `explosion_bonus_advance` (the explosion bonus). The other nine are
   migrated, the high scores scroll as scenes.
-- Multiball's `bumper_flash` (multiball isn't migrated).
 - **Display:**
   - the `color_dmd` effect (the dot-matrix look) and MPF's font styles
     (`big`, `medium`, `small`): vukery draws plain text in its default font;
@@ -112,7 +100,7 @@ commit) and in the original `deathsave/combat` repo.
 ## Running it
 
 ```console
-uv sync                               # installs vukery v0.0.29 and the test tools
+uv sync                               # installs vukery v0.0.34 and the test tools
 uv run vuk me                         # play it with the dashboard (simulated)
 uv run vuk you                        # the specs
 VUK_ENV=production uv run vuk us      # the real machine (first run still to come)

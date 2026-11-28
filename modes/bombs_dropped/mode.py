@@ -4,8 +4,9 @@
 - The torpedo (the special target) scores 20,000 and ends it.
 - Either outlane awards an extra ball, once per game.
 
-When it ends, the drop targets are reset. MPF's gun lock for multiball
-isn't migrated (MIGRATION.md).
+While it runs, the gun locks the ball for multiball (the gun_multi ball
+hold, config/machine.yaml). When it ends, the drop targets are reset; after
+multiball, they have to be hit again.
 """
 
 from vukery import Mode, Score, on
@@ -16,7 +17,7 @@ LIT = "ff0000"
 class BombsDropped(Mode):
     priority = 125
     start_on = "bombs_complete"     # posted by base
-    stop_on = "s_stationary_special_active"
+    stop_on = ("s_stationary_special_active", "mode_multiball_stopped")
 
     scoring = {
         "s_stationary_special": Score(20000, block=True),

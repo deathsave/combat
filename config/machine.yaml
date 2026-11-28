@@ -11,7 +11,7 @@ modes:                          # the game's own modes (attract and game are bui
   - flash_score                 # 15 s hurry up after the gun or missile kicker
   - bombs_dropped               # laser-guided bombs, after all five drop targets
   - score_levels                # extra ball at 250,000
-  - kickers                     # eject the gun and missile kickers
+  - multiball                   # two balls: the gun locks one during laser bombs
   - game_sounds                 # sounds for the whole game: its start, a second player, the missile kicker
   - high_score                  # vukery's, with COMBAT's tables, labels and screens
   - tilt                        # vukery's, with COMBAT's timing and screens
@@ -25,6 +25,8 @@ player_vars:
   score_level:
     initial_value: 0
   hole_score_count:
+    initial_value: 0
+  multiball_score:              # what the player scored in multiball (its high score table)
     initial_value: 0
 
 displays:
@@ -532,16 +534,69 @@ light_groups:                   # ordered lists of lights (MPF: light tags)
     - l_bumper3_23
     - l_bumper3_24
 
+# MPF's ball_devices.yaml, as is
 ball_devices:
-  bd_trough:                    # 2 balls; the jam switch and timeouts aren't supported yet
+  bd_trough:                    # 2 balls
     ball_switches: s_trough_1, s_trough_2
+    tags: trough, home, drain
+    eject_timeouts: 1s
     eject_coil: c_trough_eject
     eject_targets: bd_shooter_lane
-    tags: trough, home, drain
+    jam_switch: s_trough_jam
+    eject_coil_jam_pulse: 15ms
     ball_search_order: 3
+    debug: true
   bd_shooter_lane:              # the plunger lane: the ball waits here until it's shot
     ball_switches: s_shooter_lane
     mechanical_eject: true
+    eject_timeouts: 3s
+  bd_gun:                       # the kickers: the ball rolls over the switch going in
+    ball_capacity: 1
+    entrance_switch: s_kicker_gun
+    eject_timeouts: 1s
+    eject_coil: c_kicker_gun
+    eject_targets: playfield
+    ball_search_order: 1
+    debug: true
+  bd_missile:
+    ball_capacity: 1
+    entrance_switch: s_kicker_missile
+    eject_timeouts: 1s
+    eject_coil: c_kicker_missile
+    eject_targets: playfield
+    ball_search_order: 2
+    debug: true
+
+# MPF: the ball holds of the initialize and bombs_dropped modes. Here they're the
+# machine's, so each also names when its mode would have stopped.
+ball_holds:
+  missile_hold:                 # kick the missile out a second after it lands
+    balls_to_hold: 1
+    hold_devices: bd_missile
+    enable_events: ball_starting
+    release_one_events:
+      s_kicker_missile_active: 1s
+  gun_hold:                     # and the gun, a second after it's full
+    balls_to_hold: 1
+    hold_devices: bd_gun
+    enable_events: mode_bombs_dropped_stopped, mode_base_started
+    disable_events: mode_bombs_dropped_started, ball_will_end   # laser bombs has its own hold
+    release_one_events:
+      ball_hold_gun_hold_full: 1s
+  gun_multi:                    # during laser bombs: the gun locks the ball for multiball
+    balls_to_hold: 1
+    hold_devices: bd_gun
+    release_one_events: sw_playfield_active   # once the new ball is plunged and hits a switch
+    disable_events: mode_multiball_started, mode_bombs_dropped_stopped, ball_will_end
+    enable_events: mode_bombs_dropped_started
+
+# MPF: the multiball mode's multiballs
+multiballs:
+  multi_bombs:
+    ball_count: 2
+    ball_count_type: total
+    shoot_again: 0              # no shoot again: you can camp in the shooter lane
+    start_events: mode_multiball_started
 
 flippers:                       # dual-wound, with EOS: MPF's flippers.yaml, as is
   left_flipper:

@@ -26,6 +26,13 @@ def _lose_ball(game):
     game.drain()
 
 
+def _plunged(game):
+    """Start a game and shoot ball 1, so it's on the playfield (and can land in a kicker)."""
+    game.start_game()
+    game.settle()                                        # the shooter lane counts it first
+    game.switch("s_shooter_lane", state="inactive")
+
+
 def _color(game, light):
     return game.machine.lights[light].current_color()
 
@@ -175,8 +182,9 @@ def describe_combat():
             expect(game.player.score).to_equal(5000 + 100)
 
         def it_ends_with_the_ball(game):
-            game.start_game()
+            _plunged(game)
             game.switch("s_kicker_gun")
+            game.advance(1.1)                                # the gun lets it go
             _lose_ball(game)
             expect(game.mode("flash_score")).to_be_stopped()
 
@@ -307,16 +315,76 @@ def describe_combat():
             expect(game.player.ball).to_equal(1)  # the same ball number, again
             expect(game).to_have_posted("ball_started", times=2)
 
+    def describe_multiball():  # MPF: the multiball mode, bombs_dropped's gun_multi ball hold
+        def _locked(game):
+            """Laser bombs, then the ball goes in the gun: locked for multiball."""
+            _plunged(game)
+            game.switch("s_drop_target", times=5)
+            game.switch("s_kicker_gun")
+
+        def _second_ball(game):
+            game.settle()                                      # ball 2 waits in the shooter lane
+            game.switch("s_shooter_lane", state="inactive")
+            game.switch("s_rollover_top_1")                    # a playfield switch: the gun lets go
+
+        def it_starts_when_the_gun_locks_the_ball_during_laser_bombs(game):
+            _locked(game)
+            expect(game.mode("multiball")).to_be_running()
+            expect(game.game.balls_in_play).to_equal(2)
+            expect(game).to_have_posted("multiball_multi_bombs_started")
+            expect(_pulses(game, "c_kicker_gun")).to_equal(0)        # held
+
+        def it_lets_the_locked_ball_go_once_the_second_is_in_play(game):
+            _locked(game)
+            _second_ball(game)
+            expect(_pulses(game, "c_kicker_gun")).to_equal(1)
+            expect(game.mode("bombs_dropped")).to_be_stopped()        # no extra balls during multiball
+
+        def it_scores_ten_times_as_much_and_keeps_its_own_score(game):
+            _locked(game)
+            _second_ball(game)
+            score = game.player.score
+            game.switch("s_bumper_1")
+            expect(game.player.score - score).to_equal(1000)            # 100 in base
+            expect(game.player.multiball_score).to_equal(1000)
+
+        def it_plays_its_music_instead_of_base(game):
+            _locked(game)
+            expect(game).to_have_played("multiball_sfx")
+            expect(game).to_have_played("multiball_bgm")
+
+        def it_ends_when_a_ball_drains(game):
+            _locked(game)
+            _second_ball(game)
+            game.advance(2)
+            _lose_ball(game)
+            expect(game).to_have_posted("multiball_multi_bombs_ended")
+            expect(game.mode("multiball")).to_be_stopped()
+            expect(game.player.ball).to_equal(1)                       # one ball still in play
+            expect(game.game.balls_in_play).to_equal(1)
+
+        def it_doesnt_lock_without_laser_bombs(game):                  # the gun hold kicks it out
+            _plunged(game)
+            game.switch("s_kicker_gun")
+            game.advance(1.1)
+            expect(game.mode("multiball")).to_be_stopped()
+            expect(_pulses(game, "c_kicker_gun")).to_equal(1)
+
     def describe_kickers():
-        def it_kicks_the_missile_out_after_a_second(game):
-            game.switch("s_kicker_missile", state="active")
+        def it_kicks_the_missile_out_after_a_second(game):   # MPF: missile_hold, release_one_events: 1s
+            _plunged(game)
+            game.switch("s_kicker_missile")
             game.advance(0.9)
             expect(_pulses(game, "c_kicker_missile")).to_equal(0)
             game.advance(0.2)
             expect(_pulses(game, "c_kicker_missile")).to_equal(1)
 
+        def it_kicks_a_ball_out_at_once_between_games(game):  # no hold outside a game
+            game.switch("s_kicker_missile")
+            expect(_pulses(game, "c_kicker_missile")).to_equal(1)
+
         def it_kicks_the_gun_out_after_a_second(game):
-            game.start_game()
+            _plunged(game)
             game.switch("s_kicker_gun")
             game.advance(1.1)
             expect(_pulses(game, "c_kicker_gun")).to_equal(1)
@@ -405,9 +473,7 @@ def describe_combat():
 
     def describe_ball_save():  # MPF: ball_saves.yaml, and its tests/test_ball_saves.py
         def _in_play(game):
-            game.start_game()
-            game.advance(0.3)
-            game.machine.set_switch("s_shooter_lane", 0)        # plunged
+            _plunged(game)
             game.switch("s_spinner")                            # the clock starts on a playfield switch
 
         def it_saves_a_ball_that_drains_within_twelve_seconds(game):
@@ -445,9 +511,7 @@ def describe_combat():
 
     def describe_ball_search():  # MPF: playfields.yaml (15 s, 250 ms, 10 s), the devices' ball_search_order
         def _stuck(game):
-            game.start_game()
-            game.advance(0.3)
-            game.machine.set_switch("s_shooter_lane", 0)        # plunged
+            _plunged(game)
             game.switch("s_spinner")                            # last seen here
 
         def it_waits_while_the_ball_is_in_the_shooter_lane(game):
@@ -467,16 +531,6 @@ def describe_combat():
             game.advance(2)
             expect(game.machine.coils["c_slingshot_1"].pulses).to_be_greater_than(0)
 
-        def it_skips_a_kicker_with_a_ball_in_phase_one(game):  # it kicks by itself
-            _stuck(game)
-            game.advance(14)
-            game.machine.set_switch("s_kicker_gun", 1)                  # a ball sits in the gun...
-            game.advance(0.1)
-            game.machine.modes["kickers"].cancel_delay("gun")           # ...and its kick doesn't come
-            gun = game.machine.coils["c_kicker_gun"].pulses
-            game.advance(15.2)
-            expect(game.machine.coils["c_kicker_gun"].pulses).to_equal(gun)
-            expect(game.machine.coils["c_kicker_missile"].pulses).to_be_greater_than(0)
 
         def it_leaves_the_full_trough_alone(game):
             _stuck(game)
@@ -560,15 +614,17 @@ def describe_combat():
 
     def describe_high_score():  # vukery's built-in, with COMBAT's tables (MPF: high_score.yaml)
         def it_asks_for_initials_in_italian_when_a_score_makes_the_table(game):
-            game.start_game()
+            _plunged(game)
             game.switch("s_kicker_gun", times=11)                 # 55,000, past BAT's 50,000
+            game.advance(2)                                        # the gun kicks the ball back out
             for _ in range(3):
                 _lose_ball(game)
             expect(game.screen()[:2]).to_equal(["MARINAIO 1", "PUNTEGGIO ELEVATO 4"])
 
         def it_shows_the_award_over_game_over_then_both_end(game):
-            game.start_game()
+            _plunged(game)
             game.switch("s_kicker_gun", times=11)
+            game.advance(2)
             for _ in range(3):
                 _lose_ball(game)
             game.switch("s_start", times=3)                       # AAA
