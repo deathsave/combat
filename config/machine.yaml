@@ -11,6 +11,7 @@ modes:                          # the game's own modes (attract and game are bui
   - flash_score                 # 15 s hurry up after the gun or missile kicker
   - bombs_dropped               # laser-guided bombs, after all five drop targets
   - score_levels                # extra ball at 250,000
+  - cluster_bombs               # the top rollovers light up in two clusters, taking turns every 8 s
   - multiball                   # two balls: the gun locks one during laser bombs
   - game_sounds                 # sounds for the whole game: its start, a second player, the missile kicker
   - high_score                  # vukery's, with COMBAT's tables, labels and screens

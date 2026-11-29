@@ -51,7 +51,8 @@ commit) and in the original `deathsave/combat` repo.
 | `flash_score` | mode `flash_score` | 15 s; bumpers and spinner 1,000 instead of 100; spinner light; the `bumper_flash` show (its 72 ring LEDs as three light groups) |
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends |
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
-| `tests/` | `tests/test_combat.py` | 94 specs for everything above; `uv run vuk you` |
+| `cluster_bombs_a`, `cluster_bombs_b` | mode `cluster_bombs` | one mode taking turns: cluster A (top rollovers 1, 4, 7) then B (2, 3, 5, 6), 8 s each, all ball; lit ones orange, 5,000 instead of 500, posting MPF's `cluster_a_advance_bonus_hit` / `cluster_b_…` for the explosion bonus; the other cluster's fire a near gunshot |
+| `tests/` | `tests/test_combat.py` | 101 specs for everything above; `uv run vuk you` |
 
 ## What's left out, and why
 
@@ -69,16 +70,13 @@ commit) and in the original `deathsave/combat` repo.
 
 ### Rules
 
-- **Cluster bombs** (`cluster_bombs_a`, `cluster_bombs_b`): the timed
-  rollover lights that advance the explosion bonus.
 - **Explosion bonus** and **explosion multiplier**: the end-of-ball bonus
   needs an end-of-ball bonus sequence, which vukery doesn't have yet.
 
 ### Media
 
-- **Sound for rules that aren't migrated yet:** cluster bombs' machine guns.
-  (`multiball_ready` and `multiball_begins` were never played in MPF.)
-  `extra_ball` and `hole_score_full` were never played in MPF either.
+- **Sounds never played in MPF either:** `multiball_ready`, `multiball_begins`,
+  `extra_ball` and `hole_score_full`.
 - **A fix, not a copy:** MPF's base `sound_player` named
   `s_rollover_advance_hole_score_1` and `_2`, which aren't COMBAT's
   switches, so those gun shots never played. Here they play on

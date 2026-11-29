@@ -72,7 +72,7 @@ def describe_combat():
 
         def it_stops_the_attract_shows_when_a_game_starts(game):
             game.start_game()
-            expect(_color(game, "l_rollover_top_1")).to_equal(OFF)
+            expect(_color(game, "l_rollover_top_2")).to_equal(OFF)   # (1 is cluster bombs', lit as the ball starts)
             expect(_color(game, "l_explosion_7")).to_equal(OFF)
 
     def describe_starting_a_game():
@@ -129,7 +129,7 @@ def describe_combat():
 
     def describe_base_scoring():
         @pytest.mark.parametrize(("switch", "points"), [
-            ("s_bumper_1", 100), ("s_slingshot_1", 10), ("s_spinner", 100), ("s_rollover_top_4", 500),
+            ("s_bumper_1", 100), ("s_slingshot_1", 10), ("s_spinner", 100), ("s_rollover_top_5", 500),
             ("s_rollover_bonus_ball_1", 1000), ("s_rollover_advance_hole_2", 1000),
             ("s_stationary_thousand", 1000), ("s_stationary_special", 500), ("s_drop_target", 1000),
             ("s_drop_target_behind", 500), ("s_stationary_advance_bonus", 100),
@@ -314,6 +314,52 @@ def describe_combat():
             _lose_ball(game)
             expect(game.player.ball).to_equal(1)  # the same ball number, again
             expect(game).to_have_posted("ball_started", times=2)
+
+    def describe_cluster_bombs():  # MPF: cluster_bombs_a and cluster_bombs_b
+        CLUSTER_A = ("l_rollover_top_1", "l_rollover_top_4", "l_rollover_top_7")
+        CLUSTER_B = ("l_rollover_top_2", "l_rollover_top_3", "l_rollover_top_5", "l_rollover_top_6")
+        ORANGE = (255, 128, 0)
+
+        def it_lights_cluster_a_as_each_ball_starts(game):
+            game.start_game()
+            expect([_color(game, light) for light in CLUSTER_A]).to_equal([ORANGE] * 3)
+            expect([_color(game, light) for light in CLUSTER_B]).to_equal([OFF] * 4)
+
+        def it_hands_over_to_cluster_b_after_8_seconds_and_back(game):
+            game.start_game()
+            game.advance(8)
+            expect([_color(game, light) for light in CLUSTER_B]).to_equal([ORANGE] * 4)
+            expect([_color(game, light) for light in CLUSTER_A]).to_equal([OFF] * 3)
+            game.advance(8)
+            expect(_color(game, "l_rollover_top_1")).to_equal(ORANGE)
+
+        def it_scores_5000_for_a_lit_rollover_instead_of_500(game):
+            game.start_game()
+            game.switch("s_rollover_top_4")                     # cluster A: lit
+            expect(game.player.score).to_equal(5000)
+            game.switch("s_rollover_top_5")                     # cluster B: not lit, base's 500
+            expect(game.player.score).to_equal(5500)
+
+        def it_advances_the_explosion_bonus_from_a_lit_rollover(game):
+            game.start_game()
+            game.switch("s_rollover_top_7")
+            expect(game).to_have_posted("cluster_a_advance_bonus_hit")
+            game.advance(8)
+            game.switch("s_rollover_top_2")
+            expect(game).to_have_posted("cluster_b_advance_bonus_hit", times=1)
+
+        def it_fires_a_gunshot_from_the_other_clusters_rollovers(game):
+            game.start_game()
+            game.switch("s_rollover_top_3")
+            expect(game).to_have_played("gun_shot_near_sfx")
+            expect(game).not_to_have_posted("cluster_b_advance_bonus_hit")
+
+        def it_ends_with_the_ball_and_starts_over_with_a(game):
+            game.start_game()
+            game.advance(8)                                      # cluster B
+            _lose_ball(game)
+            expect(game.player.ball).to_equal(2)
+            expect(_color(game, "l_rollover_top_1")).to_equal(ORANGE)
 
     def describe_multiball():  # MPF: the multiball mode, bombs_dropped's gun_multi ball hold
         def _locked(game):
