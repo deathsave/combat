@@ -115,7 +115,7 @@ The autofire coil already takes part in ball search (order 100).
 ## Running it
 
 ```console
-uv sync                               # installs vukery v0.0.44 and the test tools
+uv sync                               # installs vukery (main, at uv.lock's commit) and the test tools
 uv run vuk me                         # play it with the dashboard (simulated)
 uv run vuk you                        # the specs
 VUK_ENV=production uv run vuk us      # the real machine
