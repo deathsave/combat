@@ -107,8 +107,8 @@ The autofire coil already takes part in ball search (order 100).
 
 - `named_colors.yaml`, `queue_relay.yaml`, `shots.yaml`, `assets.yaml`
   (preload settings), `machine_vars: master_volume`.
-- `old-data/` (MPF audits, high scores, machine variables) is left as it was,
-  unused. `.xubuntu/` (auto-login, the desktop launcher) and `bin/run` are
+- `old-data/` (MPF audits, high scores, machine variables): removed. vukery
+  keeps its high scores in `data/` (git-ignored). `.xubuntu/` (auto-login, the desktop launcher) and `bin/run` are
   gone: `uv run vuk on` sets the machine up and runs the game from boot.
 - The MPF test helpers (`death_save_game_testing.py`) and `bin/` scripts.
 
