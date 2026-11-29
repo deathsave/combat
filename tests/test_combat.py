@@ -361,6 +361,66 @@ def describe_combat():
             expect(game.player.ball).to_equal(2)
             expect(_color(game, "l_rollover_top_1")).to_equal(ORANGE)
 
+    def describe_explosion_bonus():  # MPF: the explosion_bonus counter and modes, explosion_multiplier
+        BLUE, WHITE = (0, 41, 222), (255, 255, 255)
+
+        def _advance(game, times):
+            game.switch("s_stationary_advance_bonus", times=times)
+
+        def it_shows_the_count_on_the_explosion_lights(game):
+            game.start_game()
+            expect(_color(game, "l_explosion_1")).to_equal(OFF)
+            _advance(game, 3)
+            expect([_color(game, f"l_explosion_{n}") for n in (1, 2, 3, 4)]).to_equal([WHITE, WHITE, BLUE, OFF])
+
+        def it_is_advanced_by_lit_cluster_bombs_too(game):
+            game.start_game()
+            game.switch("s_rollover_top_1")                       # cluster A is lit
+            expect(_color(game, "l_explosion_1")).to_equal(BLUE)
+
+        def it_adds_1000_an_advance_as_the_ball_ends(game):
+            game.start_game()
+            _advance(game, 3)
+            score = game.player.score
+            _lose_ball(game)
+            expect(game.game.players[0].score - score).to_equal(3000)
+
+        def it_stops_at_10_advances(game):
+            game.start_game()
+            _advance(game, 12)
+            expect(game).to_have_posted("explosion_bonus_complete", times=1)
+            expect(_color(game, "l_explosion_10")).to_equal(BLUE)
+            score = game.player.score
+            _lose_ball(game)
+            expect(game.game.players[0].score - score).to_equal(10000)
+
+        def it_is_10_times_as_much_once_the_gun_lights_the_multiplier(game):
+            _plunged(game)
+            _advance(game, 2)
+            game.switch("s_kicker_gun")                           # 5,000 from base, and the multiplier
+            expect(_color(game, "l_bonus_multiplier")).to_equal((255, 0, 0))
+            game.advance(2)                                       # the gun kicks the ball back out
+            score = game.player.score
+            _lose_ball(game)
+            expect(game.game.players[0].score - score).to_equal(20000)
+
+        def it_starts_over_each_ball(game):
+            game.start_game()
+            _advance(game, 3)
+            _lose_ball(game)
+            expect(_color(game, "l_explosion_1")).to_equal(OFF)
+            score = game.player.score
+            _lose_ball(game)
+            expect(game.game.players[0].score - score).to_equal(0)
+
+        def it_gives_nothing_after_a_tilt(game):
+            game.start_game()
+            _advance(game, 3)
+            score = game.player.score
+            game.game.tilted = True
+            _lose_ball(game)
+            expect(game.game.players[0].score - score).to_equal(0)
+
     def describe_multiball():  # MPF: the multiball mode, bombs_dropped's gun_multi ball hold
         def _locked(game):
             """Laser bombs, then the ball goes in the gun: locked for multiball."""

@@ -52,7 +52,8 @@ commit) and in the original `deathsave/combat` repo.
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends |
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
 | `cluster_bombs_a`, `cluster_bombs_b` | mode `cluster_bombs` | one mode taking turns: cluster A (top rollovers 1, 4, 7) then B (2, 3, 5, 6), 8 s each, all ball; lit ones orange, 5,000 instead of 500, posting MPF's `cluster_a_advance_bonus_hit` / `cluster_b_…` for the explosion bonus; the other cluster's fire a near gunshot |
-| `tests/` | `tests/test_combat.py` | 101 specs for everything above; `uv run vuk you` |
+| `initialize`: the `explosion_bonus` counter and `explosion_bonus_advance` show; `explosion_bonus`, `explosion_multiplier` | mode `explosion_bonus` | the advance target and lit cluster bombs count 1 to 11; the explosion lights show it (the show's steps, in code: white behind, the newest blue); the gun lights the multiplier (red, 10x) for the ball; (count − 1) × 1,000 added as the ball ends, not after a tilt |
+| `tests/` | `tests/test_combat.py` | 108 specs for everything above; `uv run vuk you` |
 
 ## What's left out, and why
 
@@ -70,8 +71,7 @@ commit) and in the original `deathsave/combat` repo.
 
 ### Rules
 
-- **Explosion bonus** and **explosion multiplier**: the end-of-ball bonus
-  needs an end-of-ball bonus sequence, which vukery doesn't have yet.
+Every rule is migrated.
 
 ### Media
 
@@ -81,9 +81,8 @@ commit) and in the original `deathsave/combat` repo.
   `s_rollover_advance_hole_score_1` and `_2`, which aren't COMBAT's
   switches, so those gun shots never played. Here they play on
   `s_rollover_advance_hole_1` and `_2`.
-- **Light shows for rules that aren't migrated yet:**
-  `explosion_bonus_advance` (the explosion bonus). The other nine are
-  migrated, the high scores scroll as scenes.
+- **Light shows:** all ten are migrated; `explosion_bonus_advance` is code
+  in the `explosion_bonus` mode, and the high scores scroll as scenes.
 - **Display:**
   - the `color_dmd` effect (the dot-matrix look) and MPF's font styles
     (`big`, `medium`, `small`): vukery draws plain text in its default font;
