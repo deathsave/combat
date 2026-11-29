@@ -8,10 +8,11 @@ sudo rm -f /etc/lightdm/lightdm.conf
 sudo ln -s $HOME/combat/.xubuntu/lightdm.conf \
   /etc/lightdm/lightdm.conf
 
-# To launch MPF after starting the X Server
-mkdir -p $HOME/.config/autostart
-ln -s $HOME/combat/.xubuntu/mpf.desktop \
-  $HOME/.config/autostart/mpf.desktop
+# Run the game from boot, as a systemd service (vukery-combat): it waits for
+# the X Server, and starts again if it stops. `uv run vuk off` stops it.
+# (It replaces the old desktop autostart, which would start a second copy.)
+rm -f $HOME/.config/autostart/mpf.desktop
+cd $HOME/combat && uv run vuk on
 
 # Prevents a serial error with some hardware
 sudo usermod -a -G dialout unrared
