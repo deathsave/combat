@@ -4,20 +4,13 @@
 #
 # Game logic lives in Python, in modes/.
 
-modes:                          # the game's own modes (attract and game are built in)
-  - start_screen                # the title, the attract shows and music between games
-  - base                        # playfield scoring, the B.O.M.B.S. drop target count, the score display
-  - hole_score                  # missile launch: advance it, collect it in the saucer
-  - flash_score                 # 15 s hurry up after the gun or missile kicker
-  - bombs_dropped               # laser-guided bombs, after all five drop targets
-  - score_levels                # extra ball at 250,000
-  - cluster_bombs               # the top rollovers light up in two clusters, taking turns every 8 s
-  - explosion_bonus             # up to 10,000 as each ball ends, 10 times that with the gun's multiplier
-  - multiball                   # two balls: the gun locks one during laser bombs
-  - game_sounds                 # sounds for the whole game: its start, a second player, the missile kicker
-  - high_score                  # vukery's, with COMBAT's tables, labels and screens
-  - tilt                        # vukery's, with COMBAT's timing and screens
-  - game_over                   # every score and the high scores scrolling by, before the game ends
+modes:                          # vukery's optional built-in modes, which run only when listed
+  - high_score                  # vukery's, with COMBAT's tables, labels and screens (modes/high_score/)
+  - tilt                        # vukery's, with COMBAT's timing and screens (modes/tilt/)
+                                # COMBAT's own modes need no entry: every folder in modes/ is one
+                                # (start_screen, base, hole_score, flash_score, bombs_dropped,
+                                # score_levels, cluster_bombs, explosion_bonus, multiball,
+                                # game_sounds, game_over). Attract and game are built in.
 
 game:
   max_players: 4
