@@ -42,6 +42,7 @@ def _pulses(game, coil):
 
 
 OFF = (0, 0, 0)
+BLUE = (0, 41, 222)    # flash score's blue, 0029DE
 
 
 def describe_combat():
@@ -69,6 +70,13 @@ def describe_combat():
             game.advance(0.3)
             expect(_color(game, "l_rollover_top_2")).to_equal((255, 128, 0))    # then they swap inward
             expect(_color(game, "l_rollover_top_1")).to_equal(OFF)
+
+        def it_chases_the_bumper_rings_in_turn(game):   # flash score's bumper_chase
+            expect(_color(game, "l_bumper1_1")).to_equal(BLUE)
+            expect(_color(game, "l_bumper1_2")).to_equal(OFF)
+            game.advance(0.98)                                            # mid-row: a lap is 24 rows of 0.04 s
+            expect(_color(game, "l_bumper2_1")).to_equal(BLUE)
+            expect(_color(game, "l_bumper2_2")).to_equal(OFF)
 
         def it_stops_the_attract_shows_when_a_game_starts(game):
             game.start_game()
@@ -161,14 +169,22 @@ def describe_combat():
             game.switch("s_kicker_gun")
             expect(_color(game, "l_spinner")).to_equal((255, 255, 255))
 
-        def it_flashes_the_bumper_rings_blue_until_it_ends(game):  # flash_score/bumper_flash.yaml
+        def it_chases_one_bumper_ring_while_the_others_blink_in_turn(game):  # flash_score/bumper_chase.yaml
             game.start_game()
             game.switch("s_kicker_gun")
-            seen = set()
-            for _ in range(4):
-                seen.add(_color(game, "l_bumper3_24"))
-                game.advance(0.1)
-            expect(seen).to_equal({OFF, (0, 41, 222)})
+            expect(_color(game, "l_bumper1_1")).to_equal(BLUE)            # ring 1's chase starts at its first LED
+            expect(_color(game, "l_bumper1_2")).to_equal(OFF)
+            expect(_color(game, "l_bumper2_1")).to_equal(BLUE)            # rings 2 and 3 blink
+            game.advance(0.18)                                            # mid-row: rows are 0.04 s
+            expect(_color(game, "l_bumper1_5")).to_equal(BLUE)            # the chase has moved on
+            expect(_color(game, "l_bumper2_1")).to_equal(OFF)
+            game.advance(0.96)
+            expect(_color(game, "l_bumper2_5")).to_equal(BLUE)            # then ring 2 chases
+            expect(_color(game, "l_bumper1_1")).to_equal(OFF)             # while ring 1 blinks
+            game.advance(0.96)
+            expect(_color(game, "l_bumper3_5")).to_equal(BLUE)            # then ring 3
+            game.advance(0.96)
+            expect(_color(game, "l_bumper1_5")).to_equal(BLUE)            # and round again
             game.advance(15)
             expect(_color(game, "l_bumper1_1")).to_equal(OFF)
 
