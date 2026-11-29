@@ -473,8 +473,18 @@ def describe_combat():
 
     def describe_ball_save():  # MPF: ball_saves.yaml, and its tests/test_ball_saves.py
         def _in_play(game):
-            _plunged(game)
-            game.switch("s_spinner")                            # the clock starts on a playfield switch
+            _plunged(game)                                      # the clock starts on the plunge
+            game.switch("s_spinner")
+
+        def it_doesnt_start_the_clock_before_the_plunge(game):  # the drop targets reset as the ball starts
+            game.start_game()
+            game.switch("s_drop_target")                       # their switch flickers
+            game.advance(20)
+            game.settle()
+            game.switch("s_shooter_lane", state="inactive")
+            game.advance(5)
+            game.drain()
+            expect(game).to_have_played("ball_saved")
 
         def it_saves_a_ball_that_drains_within_twelve_seconds(game):
             _in_play(game)
