@@ -21,14 +21,14 @@ commit) and in the original `deathsave/combat` repo.
 | `ball_devices.yaml` | `ball_devices:` | as is: the trough (with its jam switch, jam pulse and timeouts), the shooter lane (`mechanical_eject`; in `vuk me` the ball waits there until you click `s_shooter_lane`), and the gun and missile kickers (entrance switches) |
 | the `ball_holds` of `initialize` and `bombs_dropped` | `ball_holds:` | `missile_hold`, `gun_hold` and `gun_multi`; each also names when its mode would have stopped |
 | `multiball` mode | `multiballs:` and mode `multiball` | `multi_bombs`, 2 balls, no shoot again; the 10x scoring and `multiball_score`, its music (base's stops and comes back at 16 s), the bumper flash and the spinner light |
-| `config/common/devices/autofire_coils.yaml` | `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset |
+| `config/common/devices/autofire_coils.yaml` | `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset (not vukery's `drop_targets:`, see below) |
 | `game.yaml` | `game:` | 4 players, 3 balls |
 | `variables.yaml` | `player_vars:` | `score_level`, `hole_score_count` |
 | `displays.yaml` (`dmd`, 1920×720) | `displays: dmd` | text only (below) |
 | `production/{hardware,fast}.yaml` | `config/environments/production.yaml` | the Nano's NET loop (pf3208, pf0804, bb0804) and RGB port |
 | `monitor/monitor.yaml` | `config/dashboard.yaml` `playfield:` | 140 positions for `vuk me`; `y` flipped (vukery measures from the bottom) |
 | `monitor/playfield.jpg` | `assets/images/playfield.jpg` | `vuk me` draws it as the playfield; the positions from `monitor.yaml` line up with it |
-| `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | the attract image is kept for later (scenes don't show images yet) |
+| `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | the attract image is kept but not shown: MPF only preloaded it, no slide showed it (`Image("attract")` would) |
 | `keyboard.yaml` | `config/keyboard.yaml` | copied as is: 19 keys for switches; `o` starts game over. `q` (`start_high_score`) does nothing: vukery's high score starts as a game ends |
 | `high_score` mode (MPF's built-in, configured) | vukery's built-in `HighScore`, customized in `modes/high_score/` | the categories, Italian labels, default tables, 45 s for initials, 4 s per award, and the initials and award screens; the tables are kept in `data/high_scores.yaml` |
 | `game_over` mode and the `game_ending` queue relay | mode `game_over` (`use_wait_queue`) | every player's score and GAME OVER for 46 s, or until start; the `high_scores_scroll_dmd` show as four scrolling scenes |
@@ -86,7 +86,22 @@ Every rule is migrated.
 - **Display:**
   - the `color_dmd` effect (the dot-matrix look) and MPF's font styles
     (`big`, `medium`, `small`): vukery draws plain text in its default font;
-  - the attract image.
+
+### Drop targets: not vukery's `drop_targets:`
+
+vukery has MPF's `drop_targets:` and `drop_target_banks:` (0.0.41), but
+COMBAT doesn't use them, as its MPF config didn't:
+
+- the five B.O.M.B.S. targets share one switch, `s_drop_target`, which a
+  target doesn't always hit as it drops. There's no switch per target;
+- `s_drop_target_reset` closes once the whole bank is down, and the
+  `drop_target` autofire coil raises it at once, in the Nano (faster than
+  software). It's how the game knows the bank was cleared;
+- a drop target device only resets what it knows is down. COMBAT pulses
+  `c_drop_target` whether or not it knows, at each ball's start and after
+  laser bombs, so a half-dropped bank always comes back up.
+
+The autofire coil already takes part in ball search (order 100).
 
 ### Other MPF settings
 
@@ -100,7 +115,7 @@ Every rule is migrated.
 ## Running it
 
 ```console
-uv sync                               # installs vukery v0.0.37 and the test tools
+uv sync                               # installs vukery v0.0.42 and the test tools
 uv run vuk me                         # play it with the dashboard (simulated)
 uv run vuk you                        # the specs
 VUK_ENV=production uv run vuk us      # the real machine
