@@ -95,8 +95,9 @@ commit) and in the original `deathsave/combat` repo.
 
 - `named_colors.yaml`, `queue_relay.yaml`, `shots.yaml`, `assets.yaml`
   (preload settings), `machine_vars: master_volume`.
-- `old-data/` (MPF audits, high scores, machine variables) and `.xubuntu/`
-  (the MPF desktop launcher) are left as they were, unused.
+- `old-data/` (MPF audits, high scores, machine variables) is left as it was,
+  unused. `.xubuntu/` (auto-login, the desktop launcher) and `bin/run` are
+  gone: `uv run vuk on` sets the machine up and runs the game from boot.
 - The MPF test helpers (`death_save_game_testing.py`) and `bin/` scripts.
 
 ## Running it
