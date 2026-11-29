@@ -57,10 +57,10 @@ commit) and in the original `deathsave/combat` repo.
 
 ### Blockers for running the real machine
 
-- **A full game on the machine is still to come.** vukery 0.0.35 starts on
-  COMBAT's Nano (ports found, the three I/O boards registered, attract mode),
-  but no game has been played on it yet: coils, flippers and ball devices
-  haven't fired on real hardware.
+- **Played on the machine, but not everything yet.** A full three-ball game
+  ran on COMBAT's Nano on 2026-11-28 (vukery 0.0.35): the trough, the shooter
+  lane, the flippers, the gun kicker and its hold, laser bombs, game over. Not
+  yet seen on real hardware: multiball, the missile kicker, ball search, tilt.
 
 ### Devices
 
@@ -102,8 +102,9 @@ commit) and in the original `deathsave/combat` repo.
 ## Running it
 
 ```console
-uv sync                               # installs vukery v0.0.35 and the test tools
+uv sync                               # installs vukery v0.0.36 and the test tools
 uv run vuk me                         # play it with the dashboard (simulated)
 uv run vuk you                        # the specs
-VUK_ENV=production uv run vuk us      # the real machine (first run still to come)
+VUK_ENV=production uv run vuk us      # the real machine
+uv run vuk on                         # the real machine, from boot, as a service (vuk off stops it)
 ```

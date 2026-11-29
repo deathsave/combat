@@ -22,7 +22,8 @@ yet, is in [MIGRATION.md](MIGRATION.md).
 uv sync                               # install vukery and the test tools
 uv run vuk me                         # play it on your computer, with the dashboard
 uv run vuk you                        # run the specs
-VUK_ENV=production uv run vuk us      # run the real machine (not yet: see MIGRATION.md)
+VUK_ENV=production uv run vuk us      # run the real machine
+uv run vuk on                         # on the machine: run it from boot, as a service (vuk off stops it)
 ```
 
 - `config/`: the machine (`machine.yaml`), the dashboard layout
