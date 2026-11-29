@@ -57,8 +57,10 @@ commit) and in the original `deathsave/combat` repo.
 
 ### Blockers for running the real machine
 
-- **vukery's FAST Nano support has never run COMBAT.** It passes MPF's own
-  FAST tests against mock boards; the first real run is still to come.
+- **A full game on the machine is still to come.** vukery 0.0.35 starts on
+  COMBAT's Nano (ports found, the three I/O boards registered, attract mode),
+  but no game has been played on it yet: coils, flippers and ball devices
+  haven't fired on real hardware.
 
 ### Devices
 
@@ -100,7 +102,7 @@ commit) and in the original `deathsave/combat` repo.
 ## Running it
 
 ```console
-uv sync                               # installs vukery v0.0.34 and the test tools
+uv sync                               # installs vukery v0.0.35 and the test tools
 uv run vuk me                         # play it with the dashboard (simulated)
 uv run vuk you                        # the specs
 VUK_ENV=production uv run vuk us      # the real machine (first run still to come)
