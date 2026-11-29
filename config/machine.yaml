@@ -187,115 +187,115 @@ coils:
 lights:                         # MPF's light tags are light groups (light_groups: below)
   l_spinner:
     number: 1-15
-    type: grb
+    type: rgb
   l_special:
     number: 1-16
-    type: grb
+    type: rgb
   l_bonus_ball_1:
     number: 1-3
-    type: grb
+    type: rgb
   l_bonus_ball_2:
     number: 1-4
-    type: grb
+    type: rgb
   l_shoots_again:
     number: 1-2
-    type: grb
+    type: rgb
   l_bonus_multiplier:
     number: 1-1
-    type: grb
+    type: rgb
   l_bumper_1:
     number: 1-35
-    type: grb
+    type: rgb
   l_bumper_2:
     number: 1-36
-    type: grb
+    type: rgb
   l_bumper_3:
     number: 1-37
-    type: grb
+    type: rgb
   l_missile:
     number: 1-34
-    type: grb
+    type: rgb
   l_rollover_top_1:
     number: 1-30
-    type: grb
+    type: rgb
   l_rollover_top_2:
     number: 1-27
-    type: grb
+    type: rgb
   l_rollover_top_3:
     number: 1-31
-    type: grb
+    type: rgb
   l_rollover_top_4:
     number: 1-28
-    type: grb
+    type: rgb
   l_rollover_top_5:
     number: 1-32
-    type: grb
+    type: rgb
   l_rollover_top_6:
     number: 1-29
-    type: grb
+    type: rgb
   l_rollover_top_7:
     number: 1-33
-    type: grb
+    type: rgb
   l_hole_score_lane_1:
     number: 1-17
-    type: grb
+    type: rgb
   l_hole_score_lane_2:
     number: 1-18
-    type: grb
+    type: rgb
   l_hole_score_lane_3:
     number: 1-19
-    type: grb
+    type: rgb
   l_hole_score_lane_4:
     number: 1-20
-    type: grb
+    type: rgb
   l_hole_score_lane_5:
     number: 1-21
-    type: grb
+    type: rgb
   l_hole_score_lane_6:
     number: 1-22
-    type: grb
+    type: rgb
   l_hole_score_lane_7:
     number: 1-23
-    type: grb
+    type: rgb
   l_hole_score_lane_8:
     number: 1-24
-    type: grb
+    type: rgb
   l_hole_score_lane_9:
     number: 1-25
-    type: grb
+    type: rgb
   l_hole_score_lane_10:
     number: 1-26
-    type: grb
+    type: rgb
   l_explosion_1:
     number: 1-11
-    type: grb
+    type: rgb
   l_explosion_2:
     number: 1-10
-    type: grb
+    type: rgb
   l_explosion_3:
     number: 1-12
-    type: grb
+    type: rgb
   l_explosion_4:
     number: 1-7
-    type: grb
+    type: rgb
   l_explosion_5:
     number: 1-6
-    type: grb
+    type: rgb
   l_explosion_6:
     number: 1-8
-    type: grb
+    type: rgb
   l_explosion_7:
     number: 1-5
-    type: grb
+    type: rgb
   l_explosion_8:
     number: 1-9
-    type: grb
+    type: rgb
   l_explosion_9:
     number: 1-13
-    type: grb
+    type: rgb
   l_explosion_10:
     number: 1-14
-    type: grb
+    type: rgb
   l_bumper1_1:
     number: 2-1
   l_bumper1_2:
@@ -658,3 +658,6 @@ autofire_coils:                 # slingshots, pop bumpers and the drop target re
   drop_target:
     coil: c_drop_target
     switch: s_drop_target_reset
+
+media:
+  font: Quicksand
