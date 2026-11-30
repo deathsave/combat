@@ -1,0 +1,63 @@
+# combat-vukery: the game: balls, players, ball saves, ball holds and multiballs.
+# vuk it --organize keeps each config section in its file.
+
+game:
+  max_players: 4
+  balls_per_game: 3
+
+player_vars:
+  score_level:
+    initial_value: 0
+  hole_score_count:
+    initial_value: 0
+  multiball_score:              # what the player scored in multiball (its high score table)
+    initial_value: 0
+
+# MPF: the ball holds of the initialize and bombs_dropped modes. Here they're the
+# machine's, so each also names when its mode would have stopped.
+ball_holds:
+  missile_hold:                 # kick the missile out a second after it lands
+    balls_to_hold: 1
+    hold_devices: bd_missile
+    enable_events: ball_starting
+    release_one_events:
+      s_kicker_missile_active: 1s
+  gun_hold:                     # and the gun, a second after it's full
+    balls_to_hold: 1
+    hold_devices: bd_gun
+    enable_events: mode_bombs_dropped_stopped, mode_base_started
+    disable_events: mode_bombs_dropped_started, ball_will_end   # laser bombs has its own hold
+    release_one_events:
+      ball_hold_gun_hold_full: 1s
+  gun_multi:                    # during laser bombs: the gun locks the ball for multiball
+    balls_to_hold: 1
+    hold_devices: bd_gun
+    release_one_events: sw_playfield_active   # once the new ball is plunged and hits a switch
+    disable_events: mode_multiball_started, mode_bombs_dropped_stopped, ball_will_end
+    enable_events: mode_bombs_dropped_started
+
+# MPF: the multiball mode's multiballs
+multiballs:
+  multi_bombs:
+    ball_count: 2
+    ball_count_type: total
+    shoot_again: 0              # no shoot again: you can camp in the shooter lane
+    start_events: mode_multiball_started
+
+# MPF's ball_saves.yaml, as is
+ball_saves:
+  default:
+    active_time: 10s
+    # pretty sure this is still part of the active time
+    hurry_up_time: 2s
+    # added onto the active time, so total 12s
+    grace_period: 2s
+    enable_events: mode_base_started
+    # MPF: sw_playfield_active. But the drop target switch (tagged playfield_active)
+    # flickers as base resets the drops when the ball starts, which started the clock
+    # before the plunge (seen on the machine, 2026-11-28). The plunge puts the ball in play.
+    timer_start_events: s_shooter_lane_inactive
+    # defaults true but only valid with auto-plunger
+    auto_launch: false
+    balls_to_save: 1
+    debug: yes

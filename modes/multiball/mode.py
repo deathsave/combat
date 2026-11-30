@@ -1,7 +1,7 @@
 """Multiball: two balls, once laser bombs' gun lock is full.
 
 MPF: the multiball mode. During laser bombs (bombs_dropped), the gun locks
-the ball (the gun_multi ball hold, config/machine.yaml); that starts this
+the ball (the gun_multi ball hold, config/game.yaml); that starts this
 mode, and the multi_bombs multiball serves a second ball to the shooter
 lane. Once it's plunged and hits a playfield switch, the gun lets the
 locked ball go. Laser bombs ends then, so no extra ball is awarded during

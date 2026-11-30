@@ -26,8 +26,11 @@ VUK_ENV=production uv run vuk us      # run the real machine
 uv run vuk on                         # on the machine: run it from boot, as a service (vuk off stops it)
 ```
 
-- `config/`: the machine (`machine.yaml`), the dashboard layout
-  (`dashboard.yaml`) and the development and production environments;
+- `config/`: the machine, a file for each part (`switches.yaml`,
+  `lights.yaml`, `coils.yaml`, `playfield.yaml`, `game.yaml`, `media.yaml`,
+  `sounds.yaml`…, the rest in `machine.yaml`; `vuk it --organize` keeps them
+  that way), the dashboard layout (`dashboard.yaml`) and the development and
+  production environments;
 - `modes/`: the rules, one mode per folder;
 - `assets/`: sounds and images;
 - `tests/`: the specs.

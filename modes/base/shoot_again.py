@@ -2,7 +2,7 @@
 
 MPF: the initialize mode's show_player and widget_player on the default ball
 save's events, and base's sound_player. The ball save itself is the
-ball_saves: device in config/machine.yaml.
+ball_saves: device in config/game.yaml.
 """
 
 from vukery import on

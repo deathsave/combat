@@ -1,0 +1,96 @@
+# combat-vukery: coils, and the hardware rules that fire them: flippers and autofire coils.
+# vuk it --organize keeps each config section in its file.
+
+coils:
+  c_trough_eject:
+    number: pf3208-2
+    default_hold_power: 0.1
+    default_pulse_ms: 40
+  c_flipper_main_1:
+    number: pf3208-6
+    default_hold_power: 0.5
+    default_pulse_ms: 27
+  c_flipper_hold_1:
+    number: pf3208-7
+    allow_enable: true
+  c_flipper_main_2:
+    number: pf3208-5
+    default_hold_power: 0.5
+    default_pulse_ms: 27
+  c_flipper_hold_2:
+    number: pf3208-4
+    allow_enable: true
+  c_bumper_1:
+    number: pf0804-3
+    default_hold_power: 0.1
+    default_pulse_ms: 40
+  c_bumper_2:
+    number: pf0804-2
+    default_hold_power: 0.1
+    default_pulse_ms: 40
+  c_bumper_3:
+    number: pf0804-1
+    default_hold_power: 0.1
+    default_pulse_ms: 40
+  c_slingshot_1:
+    number: pf0804-0
+    default_hold_power: 0.1
+    default_pulse_ms: 40
+  c_slingshot_2:
+    number: bb0804-0
+    default_hold_power: 0.1
+    default_pulse_ms: 40
+  c_kicker_missile:
+    number: bb0804-2
+    default_hold_power: 0.1
+    default_pulse_ms: 80
+  c_kicker_gun:
+    number: pf3208-0
+    default_hold_power: 0.1
+    default_pulse_ms: 60
+  c_knocker:
+    number: bb0804-1
+    default_hold_power: 0.1
+    default_pulse_ms: 40
+  c_drop_target:
+    number: pf3208-1
+    default_hold_power: 0.1
+    default_pulse_ms: 100
+
+flippers:                       # dual-wound, with EOS: MPF's flippers.yaml, as is
+  left_flipper:
+    main_coil: c_flipper_main_1
+    hold_coil: c_flipper_hold_1
+    activation_switch: s_flipper_1
+    eos_switch: s_flipper_1_eos
+    enable_events: ball_starting
+    use_eos: true
+    label: Left Flipper
+  right_flipper:
+    main_coil: c_flipper_main_2
+    hold_coil: c_flipper_hold_2
+    activation_switch: s_flipper_2
+    eos_switch: s_flipper_2_eos
+    enable_events: ball_starting
+    use_eos: true
+    label: Right Flipper
+
+autofire_coils:                 # slingshots, pop bumpers and the drop target reset
+  left_sling:
+    coil: c_slingshot_1
+    switch: s_slingshot_1
+  right_sling:
+    coil: c_slingshot_2
+    switch: s_slingshot_2
+  pop_bumper_left:
+    coil: c_bumper_1
+    switch: s_bumper_1
+  pop_bumper_top:
+    coil: c_bumper_2
+    switch: s_bumper_2
+  pop_bumper_bottom:
+    coil: c_bumper_3
+    switch: s_bumper_3
+  drop_target:
+    coil: c_drop_target
+    switch: s_drop_target_reset

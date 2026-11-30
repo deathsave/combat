@@ -1,0 +1,27 @@
+# combat-vukery: what draws and plays: the media controller, displays and the sound system.
+# vuk it --organize keeps each config section in its file.
+
+displays:
+  dmd:                          # the 1920x720 LCD in the backbox (MPF's dmd window)
+    width: 1920
+    height: 720
+
+media:
+  font: Quicksand
+
+sound_system:
+  buffer: 384
+  frequency: 44100
+  channels: 2
+  tracks:
+    music:
+      volume: 0.4
+      simultaneous_sounds: 1
+    sfx:
+      volume: 0.6
+      simultaneous_sounds: 6
+      preload: yes
+    voice:
+      volume: 0.8
+      simultaneous_sounds: 1
+      preload: yes

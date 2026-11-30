@@ -13,18 +13,18 @@ commit) and in the original `deathsave/combat` repo.
 
 | MPF | vukery | Notes |
 |---|---|---|
-| `config/common/devices/switches.yaml` | `config/machine.yaml` `switches:` | all 36, numbers and NC types unchanged |
-| `config/common/devices/coils.yaml` | `coils:` | all 14, pulse times and hold powers unchanged |
-| `config/common/devices/lights.yaml` | `lights:` | all 109, numbers and `grb` types unchanged |
-| light tags (`tag_hole_score`) | `light_groups: hole_score_lanes` | plus `bumper1_ring`, `bumper2_ring`, `bumper3_ring` for the bumper flash |
-| `config/common/devices/flippers.yaml` | `flippers:` | as is: dual-wound, with EOS (main coil cut by EOS, hold coil holds) |
-| `ball_devices.yaml` | `ball_devices:` | as is: the trough (with its jam switch, jam pulse and timeouts), the shooter lane (`mechanical_eject`; in `vuk me` the ball waits there until you click `s_shooter_lane`), and the gun and missile kickers (entrance switches) |
-| the `ball_holds` of `initialize` and `bombs_dropped` | `ball_holds:` | `missile_hold`, `gun_hold` and `gun_multi`; each also names when its mode would have stopped |
-| `multiball` mode | `multiballs:` and mode `multiball` | `multi_bombs`, 2 balls, no shoot again; the 10x scoring and `multiball_score`, its music (base's stops and comes back at 16 s), the bumper flash and the spinner light |
-| `config/common/devices/autofire_coils.yaml` | `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset (not vukery's `drop_targets:`, see below) |
-| `game.yaml` | `game:` | 4 players, 3 balls |
-| `variables.yaml` | `player_vars:` | `score_level`, `hole_score_count` |
-| `displays.yaml` (`dmd`, 1920×720) | `displays: dmd` | text only (below) |
+| `config/common/devices/switches.yaml` | `config/switches.yaml` | all 36, numbers and NC types unchanged |
+| `config/common/devices/coils.yaml` | `config/coils.yaml` `coils:` | all 14, pulse times and hold powers unchanged |
+| `config/common/devices/lights.yaml` | `config/lights.yaml` `lights:` | all 109, numbers and `grb` types unchanged |
+| light tags (`tag_hole_score`) | `config/lights.yaml` `light_groups: hole_score_lanes` | plus `bumper1_ring`, `bumper2_ring`, `bumper3_ring` for the bumper flash |
+| `config/common/devices/flippers.yaml` | `config/coils.yaml` `flippers:` | as is: dual-wound, with EOS (main coil cut by EOS, hold coil holds) |
+| `ball_devices.yaml` | `config/playfield.yaml` `ball_devices:` | as is: the trough (with its jam switch, jam pulse and timeouts), the shooter lane (`mechanical_eject`; in `vuk me` the ball waits there until you click `s_shooter_lane`), and the gun and missile kickers (entrance switches) |
+| the `ball_holds` of `initialize` and `bombs_dropped` | `config/game.yaml` `ball_holds:` | `missile_hold`, `gun_hold` and `gun_multi`; each also names when its mode would have stopped |
+| `multiball` mode | `config/game.yaml` `multiballs:` and mode `multiball` | `multi_bombs`, 2 balls, no shoot again; the 10x scoring and `multiball_score`, its music (base's stops and comes back at 16 s), the bumper flash and the spinner light |
+| `config/common/devices/autofire_coils.yaml` | `config/coils.yaml` `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset (not vukery's `drop_targets:`, see below) |
+| `game.yaml` | `config/game.yaml` `game:` | 4 players, 3 balls |
+| `variables.yaml` | `config/game.yaml` `player_vars:` | `score_level`, `hole_score_count` |
+| `displays.yaml` (`dmd`, 1920×720) | `config/media.yaml` `displays: dmd` | text only (below) |
 | `production/{hardware,fast}.yaml` | `config/environments/production.yaml` | the Nano's NET loop (pf3208, pf0804, bb0804) and RGB port |
 | `monitor/monitor.yaml` | `config/dashboard.yaml` `playfield:` | 140 positions for `vuk me`; `y` flipped (vukery measures from the bottom) |
 | `monitor/playfield.jpg` | `assets/images/playfield.jpg` | `vuk me` draws it as the playfield; the positions from `monitor.yaml` line up with it |
@@ -37,7 +37,7 @@ commit) and in the original `deathsave/combat` repo.
 | `ball_saves.yaml` | `ball_saves:` | as is: 10 s from the first playfield switch, a 2 s hurry-up and grace period, one ball |
 | the shoot again shows, widget and callout | mode `base` (`modes/base/shoot_again.py`) | the light blinks while the save runs (faster in the hurry-up), "Torna in battaglia sailor!" over the score after a save, `ball_saved` |
 | `high_score_bgm` | mode `game_sounds` | from high score to the end of game over, as MPF's machine-wide `sound_player` did |
-| `sound_system.yaml`, `sounds.yaml`, `sound_pools.yaml` | `config/sounds.yaml` | copied as is: three tracks, 37 sounds, 7 pools; the music track's `events_when_*` are left out (nothing listened for them) |
+| `sound_system.yaml`, `sounds.yaml`, `sound_pools.yaml` | `config/media.yaml` `sound_system:`, `config/sounds.yaml` | copied as is: three tracks, 37 sounds, 7 pools; the music track's `events_when_*` are left out (nothing listened for them) |
 | `sound_player` in `base`, `hole_score`, `flash_score`, `bombs_dropped`, `attract` | `play_sound` in those modes (`modes/base/sounds.py` for base's) | the music per ball (`start_at`), a sound per target, the callouts with their delays |
 | `config/common/sound_player.yaml` | mode `game_sounds` | the game starting, a second player, the missile kicker |
 | attract widgets (`title`, `credit`, `company`) | mode `start_screen`, scene `title` | the title scrolling right, "Saved by:", the company pulsating slowly; MPF's named colors |

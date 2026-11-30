@@ -5,7 +5,7 @@
 - Either outlane awards an extra ball, once per game.
 
 While it runs, the gun locks the ball for multiball (the gun_multi ball
-hold, config/machine.yaml). When it ends, the drop targets are reset; after
+hold, config/game.yaml). When it ends, the drop targets are reset; after
 multiball, they have to be hit again.
 """
 

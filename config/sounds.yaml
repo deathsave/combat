@@ -2,22 +2,6 @@
 # copied as is. Only the music track's events_when_* are left out (vukery
 # doesn't post track events yet, and nothing listened for them). The files are
 # in assets/sounds/; the modes play them (play_sound).
-sound_system:
-  buffer: 384
-  frequency: 44100
-  channels: 2
-  tracks:
-    music:
-      volume: 0.4
-      simultaneous_sounds: 1
-    sfx:
-      volume: 0.6
-      simultaneous_sounds: 6
-      preload: yes
-    voice:
-      volume: 0.8
-      simultaneous_sounds: 1
-      preload: yes
 
 sounds:
   ###########
