@@ -24,3 +24,10 @@ fast:
         order: 3                # short black cable from the Nano
   rgb:
     port: auto
+
+# The maintenance mode: switch, lamp and coil tests from the machine's own
+# buttons, between games (start + both flippers, held). COMBAT has no service
+# switches, so if it's left unattended, turn it off (enabled: false), so a
+# player can't open it with that combo.
+maintenance:
+  enabled: true
