@@ -214,8 +214,8 @@ wheels = [
 
 [[package]]
 name = "vukery"
-version = "0.0.49"
-source = { git = "https://github.com/vukery/vukery?rev=main#9a589135a8cec05a1791bfac5a56e41c8d944258" }
+version = "0.0.50"
+source = { git = "https://github.com/vukery/vukery?rev=main#d756541c65ff0df83f36d81d99de75b63c46b3de" }
 dependencies = [
     { name = "pyserial" },
     { name = "pyyaml" },
