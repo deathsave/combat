@@ -44,6 +44,9 @@ class HoleScore(Mode):
             self.show_lanes()
             self.play_sound("missile_advance_pool")
 
+            if self.player.hole_score_count == MAX:
+                self.play_sound("hole_score_full")   # the callout: ready to launch
+
     @on.switch("s_spinner")
     def spin(self):
         self.spins += 1

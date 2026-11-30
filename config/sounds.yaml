@@ -183,7 +183,7 @@ sounds:
       attenuation: -5db
       release_point: 1s
       release: 6s
-  bonus-full:
+  bombs_full:                    # “shoot the gun to start the assault”
     file: bombs-full-jeremyr-it.ogg
     track: voice
   special_bombs:

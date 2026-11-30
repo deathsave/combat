@@ -12,6 +12,7 @@ multiball, they have to be hit again.
 from vukery import Mode, Score, on
 
 LIT = "ff0000"
+GUN_CALLOUT = 4.5   # seconds in: special_bombs starts at 2 and lasts 2.1
 
 
 class BombsDropped(Mode):
@@ -31,6 +32,12 @@ class BombsDropped(Mode):
 
         self.play_sound("laser_bombs_sfx")
         self.play_sound("special_bombs", delay=2.0)   # the callout
+        self.delay("gun_callout", GUN_CALLOUT, self.call_out_gun)
+
+    def call_out_gun(self):
+        """Shoot the gun to start the assault, unless it's loaded already."""
+        if not self.machine.modes["multiball"].active:
+            self.play_sound("bombs_full")
 
     def mode_stop(self, **_):
         for name in ("l_special", "l_bonus_ball_1", "l_bonus_ball_2"):
@@ -48,3 +55,4 @@ class BombsDropped(Mode):
             self.player.laser_bombs_extra_ball = True
             self.player.extra_balls += 1
             self.play_sound("missile_advance_3_sfx")   # MPF: on extra_ball_awarded
+            self.play_sound("extra_ball")              # the callout

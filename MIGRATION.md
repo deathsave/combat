@@ -75,8 +75,12 @@ Every rule is migrated.
 
 ### Media
 
-- **Sounds never played in MPF either:** `multiball_ready`, `multiball_begins`,
-  `extra_ball` and `hole_score_full`.
+- **Callouts MPF never played:** they were recorded and configured, and play
+  here: `extra_ball` (an extra ball), `bombs_full` (laser bombs: shoot the
+  gun; MPF: `bonus-full`), `multiball_ready` (the gun locks a ball),
+  `multiball_begins` (it lets go), `hole_score_full` (10 advances) and
+  `bonus-max` (the bonus full, with its multiplier). `gun_shot_1_sfx` isn't
+  played, as in MPF.
 - **A fix, not a copy:** MPF's base `sound_player` named
   `s_rollover_advance_hole_score_1` and `_2`, which aren't COMBAT's
   switches, so those gun shots never played. Here they play on

@@ -49,6 +49,7 @@ class Multiball(Mode):
     def mode_start(self, **_):
         self.play_sound("multiball_sfx")
         self.play_sound("multiball_bgm")   # base stops its own for it (modes/base/sounds.py)
+        self.play_sound("multiball_ready", delay=1.0)   # the callout: the second ball is coming
 
         self.play_show("flash_score.bumper_flash")   # flash score's show
         self.machine.lights["l_spinner"].color("ffffff")
@@ -58,5 +59,7 @@ class Multiball(Mode):
 
     @on.event("ball_hold_gun_multi_balls_released")
     def locked_ball_released(self, **_):
+        self.play_sound("multiball_begins")   # the callout: both balls are in play
+
         # MPF: no extra balls from laser bombs during multiball
         self.machine.modes["bombs_dropped"].stop()

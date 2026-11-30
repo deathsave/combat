@@ -603,6 +603,78 @@ def describe_combat():
             game.advance(2)
             expect(game).to_have_played("special_bombs")
 
+        # recorded for MPF, which never played them
+        def describe_callouts():
+            def _laser_bombs(game):
+                _plunged(game)
+                game.switch("s_drop_target", times=5)
+
+            def it_calls_out_the_extra_ball_at_250000(game):
+                game.start_game()
+                game.machine.modes["base"].score(249_000)
+                game.advance()
+                expect(game).not_to_have_played("extra_ball")
+                game.switch("s_stationary_thousand")
+                expect(game).to_have_played("extra_ball", times=1)
+
+            def it_calls_out_the_outlane_extra_ball_once(game):
+                _laser_bombs(game)
+                game.switch("s_rollover_bonus_ball_1")
+                game.switch("s_rollover_bonus_ball_2")
+                expect(game).to_have_played("extra_ball", times=1)
+
+            def it_says_to_shoot_the_gun_after_the_laser_bombs_callout(game):
+                _laser_bombs(game)
+                game.advance(4)
+                expect(game).to_have_played("special_bombs", times=1)
+                expect(game).not_to_have_played("bombs_full")
+                game.advance(0.5)
+                expect(game).to_have_played("bombs_full", times=1)
+
+            def it_doesnt_say_so_once_the_gun_is_loaded(game):
+                _laser_bombs(game)
+                game.switch("s_kicker_gun")
+                game.advance(6)
+                expect(game.mode("bombs_dropped")).to_be_running()
+                expect(game).not_to_have_played("bombs_full")
+
+            def it_doesnt_say_so_once_laser_bombs_is_over(game):
+                _laser_bombs(game)
+                game.switch("s_stationary_special")
+                game.advance(6)
+                expect(game).not_to_have_played("bombs_full")
+
+            def it_calls_out_multiball_as_it_locks_then_as_it_begins(game):
+                _laser_bombs(game)
+                game.switch("s_kicker_gun")
+                game.advance(1)
+                expect(game).to_have_played("multiball_ready", times=1)
+                expect(game).not_to_have_played("multiball_begins")
+                game.settle()
+                game.switch("s_shooter_lane", state="inactive")
+                game.switch("s_rollover_top_1")   # a playfield switch: the gun lets go
+                expect(game).to_have_played("multiball_begins", times=1)
+
+            def it_calls_out_a_full_missile_once(game):
+                game.start_game()
+                game.switch("s_rollover_advance_hole_1", times=9)
+                expect(game).not_to_have_played("hole_score_full")
+                game.switch("s_rollover_advance_hole_1", times=3)
+                expect(game).to_have_played("hole_score_full", times=1)
+
+            @pytest.mark.parametrize("gun_first", [True, False])
+            def it_calls_out_the_biggest_bonus_once(game, gun_first):
+                _plunged(game)
+                switches = ["s_kicker_gun", "s_stationary_advance_bonus"]
+
+                for switch in switches if gun_first else reversed(switches):
+                    expect(game).not_to_have_played("bonus-max")
+                    game.switch(switch, times=12 if switch != "s_kicker_gun" else 1)
+                    game.advance(2)   # the gun kicks the ball back out
+
+                game.switch("s_kicker_gun")
+                expect(game).to_have_played("bonus-max", times=1)
+
         def it_stops_the_attract_music_when_a_game_starts(game):
             messages = []
             game.machine.media.attach(messages.append)

@@ -26,6 +26,7 @@ class ExplosionBonus(Mode):
     def mode_start(self, **_):
         self.count = 1
         self.multiplier = False
+        self.called_out = False
         self._light()
 
     def mode_stop(self, **_):
@@ -44,6 +45,7 @@ class ExplosionBonus(Mode):
 
         if self.count == MOST:
             self.post("explosion_bonus_complete")
+            self._call_out()
 
     def _light(self):
         """MPF's explosion_bonus_advance show, step by count: the lights behind white, the newest
@@ -61,6 +63,13 @@ class ExplosionBonus(Mode):
     def light_multiplier(self):
         self.multiplier = True
         self.machine.lights["l_bonus_multiplier"].color(RED)
+        self._call_out()
+
+    def _call_out(self):
+        """As big as it gets (full, and the multiplier lit), once a ball."""
+        if self.count == MOST and self.multiplier and not self.called_out:
+            self.called_out = True
+            self.play_sound("bonus-max")
 
     @property
     def bonus(self):
