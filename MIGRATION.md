@@ -28,7 +28,7 @@ commit) and in the original `deathsave/combat` repo.
 | `production/{hardware,fast}.yaml` | `config/environments/production.yaml` | the Nano's NET loop (pf3208, pf0804, bb0804) and RGB port |
 | `monitor/monitor.yaml` | `config/dashboard.yaml` `playfield:` | 140 positions for `vuk me`; `y` flipped (vukery measures from the bottom) |
 | `monitor/playfield.jpg` | `assets/images/playfield.jpg` | `vuk me` draws it as the playfield; the positions from `monitor.yaml` line up with it |
-| `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | the attract image is kept but not shown: MPF only preloaded it, no slide showed it (`Image("attract")` would) |
+| `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | the attract image isn't kept: MPF only preloaded it, and never showed it, no slide showed it (`Image("attract")` would) |
 | `keyboard.yaml` | `config/keyboard.yaml` | copied as is: 19 keys for switches; `o` starts game over. `q` (`start_high_score`) does nothing: vukery's high score starts as a game ends |
 | `high_score` mode (MPF's built-in, configured) | vukery's built-in `HighScore`, customized in `modes/high_score/` | the categories, Italian labels, default tables, 45 s for initials, 4 s per award, and the initials and award screens; the tables are kept in `data/high_scores.yaml` |
 | `game_over` mode and the `game_ending` queue relay | mode `game_over` (`use_wait_queue`) | every player's score and GAME OVER for 46 s, or until start; the `high_scores_scroll_dmd` show as four scrolling scenes |
