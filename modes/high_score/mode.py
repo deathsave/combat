@@ -12,12 +12,23 @@ from .scenes import award, enter_initials
 
 class CombatHighScore(HighScore):
     categories = {
-        "score": ["AMMIRAGLIO", "PUNTEGGIO ELEVATO 1", "PUNTEGGIO ELEVATO 2", "PUNTEGGIO ELEVATO 3",
-                  "PUNTEGGIO ELEVATO 4"],
+        "score": [
+            "AMMIRAGLIO",
+            "PUNTEGGIO ELEVATO 1",
+            "PUNTEGGIO ELEVATO 2",
+            "PUNTEGGIO ELEVATO 3",
+            "PUNTEGGIO ELEVATO 4",
+        ],
         "multiball_score": ["DUE PALLE CAMPIONE", "SECONDO DUE PALLE"],
     }
     defaults = {
-        "score": [("ZAC", 240_000), ("CAR", 200_000), ("RIA", 150_000), ("COM", 100_000), ("BAT", 50_000)],
+        "score": [
+            ("ZAC", 240_000),
+            ("CAR", 200_000),
+            ("RIA", 150_000),
+            ("COM", 100_000),
+            ("BAT", 50_000),
+        ],
         "multiball_score": [("ZAC", 1_000), ("CAR", 500)],
     }
     enter_initials_seconds = 45

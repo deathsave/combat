@@ -19,7 +19,8 @@ from vukery import Mode, on
 
 MAX = 10
 SPINS_PER_ADVANCE = 5
-LANE_COLORS = ["56a20a"] * 3 + ["ff69b4"] * 3 + ["ffff00"] * 3 + ["ff8000"]  # green, pink, yellow, orange
+GREEN, PINK, YELLOW, ORANGE = "56a20a", "ff69b4", "ffff00", "ff8000"
+LANE_COLORS = [GREEN] * 3 + [PINK] * 3 + [YELLOW] * 3 + [ORANGE]
 
 
 class HoleScore(Mode):
@@ -46,6 +47,7 @@ class HoleScore(Mode):
     @on.switch("s_spinner")
     def spin(self):
         self.spins += 1
+
         if self.spins == SPINS_PER_ADVANCE:
             self.spins = 0
             self.advance()
@@ -62,9 +64,11 @@ class HoleScore(Mode):
                 points, event = 500, "hole_score_redeem"
             case _:
                 points, event = 50, "hole_score_redeem"
+
         self.score(points, "s_kicker_missile")
         self.post(event, count=count)
-        self.play_sound(event, delay=0.5)   # the callout has the event's name (hole_score_redeem or _max)
+        self.play_sound(event, delay=0.5)   # the callout is named for the event
+
         self.player.hole_score_count = 0
         self.show_lanes()
 
@@ -74,8 +78,10 @@ class HoleScore(Mode):
 
     def show_lanes(self):
         """Light one lane per advance, in its color."""
+        lit = self.player.hole_score_count
+
         for lane, (light, color) in enumerate(zip(self.lanes, LANE_COLORS, strict=True), start=1):
-            if lane <= self.player.hole_score_count:
+            if lane <= lit:
                 light.color(color)
             else:
                 light.off()

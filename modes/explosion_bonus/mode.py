@@ -38,13 +38,16 @@ class ExplosionBonus(Mode):
     def advance(self, **_):
         if self.count >= MOST:
             return
+
         self.count += 1
         self._light()
+
         if self.count == MOST:
             self.post("explosion_bonus_complete")
 
     def _light(self):
-        """MPF's explosion_bonus_advance show, step by count: the lights behind white, the newest blue."""
+        """MPF's explosion_bonus_advance show, step by count: the lights behind white, the newest
+        blue."""
         for number, light in enumerate(LIGHTS, start=1):
             match self.count - 1 - number:
                 case 0:
@@ -61,7 +64,9 @@ class ExplosionBonus(Mode):
 
     @property
     def bonus(self):
-        return (self.count - 1) * 1000 * (10 if self.multiplier else 1)
+        multiplier = 10 if self.multiplier else 1
+
+        return (self.count - 1) * 1000 * multiplier
 
     @on.event("ball_will_end")
     def award(self, **_):

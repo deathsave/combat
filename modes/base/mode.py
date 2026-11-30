@@ -7,8 +7,8 @@ the initialize mode's drop target reset at the start of each ball.
 from vukery import Mode, on
 
 from .scenes import score, shoot_again
-from .shoot_again import ShootAgain   # the ball save's light, screen and callout
-from .sounds import BaseSounds   # the music and a sound per target, in a file next to this one
+from .shoot_again import ShootAgain  # the ball save's light, screen and callout
+from .sounds import BaseSounds  # the music and a sound per target, in a file next to this one
 
 BOMBS = 5  # one switch (s_drop_target) for all five B.O.M.B.S. drop targets
 
@@ -48,15 +48,18 @@ class Base(ShootAgain, BaseSounds, Mode):
 
     def mode_start(self, **_):
         self.bombs_left = BOMBS
-        self.machine.coils["c_drop_target"].pulse()  # stand the drop targets back up for the new ball
+        self.machine.coils["c_drop_target"].pulse()   # stand the drop targets up for the new ball
+
         self.show_scene(score)
-        self.play_show("hole_score_collect")   # the missile light pulses red to yellow (hole_score_collect.yaml)
+        # the missile light pulses red to yellow (hole_score_collect.yaml)
+        self.play_show("hole_score_collect")
         self.start_music()
 
     @on.switch("s_drop_target")
     def bomb_dropped(self):
         if self.machine.modes["bombs_dropped"].active:
             return  # the count pauses while laser-guided bombs run
+
         self.bombs_left -= 1
         if self.bombs_left == 0:
             self.post("bombs_complete")  # starts bombs_dropped

@@ -25,14 +25,22 @@ def lit_points(switch):
     """5,000 instead of base's 500 while the switch's cluster is lit; base's 500 otherwise."""
     def lit(mode):
         return switch in CLUSTERS[mode.cluster]
-    return Score(lambda mode: 5000 if lit(mode) else 0, block=lit)
+
+    def points(mode):
+        return 5000 if lit(mode) else 0
+
+    return Score(points, block=lit)
 
 
 class ClusterBombs(Mode):
     priority = 125
     start_on = "ball_started"   # MPF: ball_starting; it ends with the ball
 
-    scoring = {switch: lit_points(switch) for cluster in CLUSTERS.values() for switch in cluster}
+    scoring = {
+        switch: lit_points(switch)
+        for cluster in CLUSTERS.values()
+        for switch in cluster
+    }
 
     def mode_start(self, **_):
         self.cluster = "a"      # MPF: cluster A starts each ball
@@ -51,6 +59,7 @@ class ClusterBombs(Mode):
                     light.color(LIT)
                 else:
                     light.off()
+
         self.delay("turn", SECONDS, self._next)
 
     def _next(self):

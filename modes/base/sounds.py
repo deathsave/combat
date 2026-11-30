@@ -13,7 +13,8 @@ class BaseSounds:
     """Mixed into Base, so these handlers run while it does."""
 
     def start_music(self):
-        self.play_sound("base_bgm", start_at=MUSIC_START.get(self.player.ball, 0))  # stops with the mode
+        """The ball's music; it stops with the mode."""
+        self.play_sound("base_bgm", start_at=MUSIC_START.get(self.player.ball, 0))
 
     @on.event("mode_multiball_started")
     def multiball_music(self, **_):
@@ -67,4 +68,6 @@ class BaseSounds:
 
     @on.event("ball_will_end")
     def ball_ending(self, **_):
-        self.play_sound("game_ending_pool" if self.player.ball == 3 else "ball_ending_pool")
+        last_ball = self.player.ball == 3
+
+        self.play_sound("game_ending_pool" if last_ball else "ball_ending_pool")

@@ -12,12 +12,16 @@ def pericolo():
 
 @scene
 def attenzione():
-    return Scene(
-        Scene(Text("Attenzione,", y=0.7, size=0.4, color=RED), Text("pericolo!", y=0.3, size=0.4, color=RED))
-        .placed(height=0.5).blinks(every=0.25, fade=True),   # MPF: pulsate_fast
-    )
+    warning = Scene(
+        Text("Attenzione,", y=0.7, size=0.4, color=RED),
+        Text("pericolo!", y=0.3, size=0.4, color=RED),
+    ).placed(height=0.5)
+
+    return Scene(warning.blinks(every=0.25, fade=True))   # MPF: pulsate_fast
 
 
 @scene
 def tilt():
-    return Scene(Text("TILT", size=0.33, color=BLUE).blinks(every=0.5, fade=True))   # MPF: pulsate_slow
+    tilted = Text("TILT", size=0.33, color=BLUE)
+
+    return Scene(tilted.blinks(every=0.5, fade=True))     # MPF: pulsate_slow

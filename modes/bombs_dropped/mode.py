@@ -28,20 +28,23 @@ class BombsDropped(Mode):
     def mode_start(self, **_):
         for name in ("l_special", "l_bonus_ball_1", "l_bonus_ball_2"):
             self.machine.lights[name].color(LIT)
+
         self.play_sound("laser_bombs_sfx")
         self.play_sound("special_bombs", delay=2.0)   # the callout
 
     def mode_stop(self, **_):
         for name in ("l_special", "l_bonus_ball_1", "l_bonus_ball_2"):
             self.machine.lights[name].off()
-        self.machine.coils["c_drop_target"].pulse()  # reset the drop targets
+
+        self.machine.coils["c_drop_target"].pulse()   # reset the drop targets
 
     @on.switch("s_rollover_bonus_ball_1")
     @on.switch("s_rollover_bonus_ball_2")
     def outlane(self):
         self.machine.lights["l_bonus_ball_1"].off()
         self.machine.lights["l_bonus_ball_2"].off()
-        if not self.player.get("laser_bombs_extra_ball", False):  # MPF: extra_balls, once per game
+
+        if not self.player.get("laser_bombs_extra_ball", False):   # MPF: extra_balls, once per game
             self.player.laser_bombs_extra_ball = True
             self.player.extra_balls += 1
             self.play_sound("missile_advance_3_sfx")   # MPF: on extra_ball_awarded

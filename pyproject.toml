@@ -15,6 +15,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "pytest-describe",
     "pytest-spec",
+    "ruff",
 ]
 
 [tool.uv]
@@ -25,3 +26,10 @@ testpaths = ["tests"]
 # RSpec-style specs: describe_*/it_* functions (pytest-describe), tree output (pytest-spec)
 addopts = "--spec"
 describe_prefixes = ["describe_", "context_"]
+
+[tool.ruff]
+line-length = 100   # vukery's readable layout: `uv run ruff check` fails past it
+
+[tool.ruff.lint]
+# ruff's defaults, sorted imports, and the line length; a mode's scoring = {...} needs no ClassVar
+select = ["E4", "E7", "E9", "F", "I", "E501"]

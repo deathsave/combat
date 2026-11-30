@@ -7,7 +7,6 @@ specs. Run them with `uv run vuk you`.
 from pathlib import Path
 
 import pytest
-
 from vukery.testing import GameRig, expect
 
 GAME = Path(__file__).parents[1]
@@ -41,6 +40,7 @@ def _pulses(game, coil):
     return game.machine.coils[coil].pulses
 
 
+TITLE = ["Zaccaria “Combat”", "Saved by:", "Pinball Plaid and the", "Death Save Pinball Cult"]
 OFF = (0, 0, 0)
 BLUE = (0, 41, 222)    # flash score's blue, 0029DE
 
@@ -49,7 +49,7 @@ def describe_combat():
     def describe_at_power_on():
         def it_shows_the_title_and_who_saved_it(game):  # MPF: the attract widgets
             expect(game.mode("attract")).to_be_running()
-            expect(game.screen()).to_equal(["Zaccaria “Combat”", "Saved by:", "Pinball Plaid and the", "Death Save Pinball Cult"])
+            expect(game.screen()).to_equal(TITLE)
 
         def it_scrolls_the_title_to_the_right(game):  # MPF: scroll_right, every 4 seconds
             x = game.display.texts("dmd")[0].x
@@ -63,31 +63,35 @@ def describe_combat():
         def it_has_two_balls_in_the_trough(game):
             expect(game.machine.trough().balls).to_equal(2)
 
-        def it_plays_mpfs_attract_light_shows(game):  # start_screen/*.yaml, as MPF's attract mode did
-            expect(_color(game, "l_hole_score_lane_1")).to_equal((255, 0, 0))   # the lane sweep starts red
-            expect(_color(game, "l_rollover_top_1")).to_equal((255, 128, 0))    # the outer rollovers first
+        # start_screen/*.yaml, as MPF's attract mode did
+        def it_plays_mpfs_attract_light_shows(game):
+            expect(_color(game, "l_hole_score_lane_1")).to_equal((255, 0, 0))   # starts red
+            expect(_color(game, "l_rollover_top_1")).to_equal((255, 128, 0))   # outer ones first
             expect(_color(game, "l_rollover_top_7")).to_equal((255, 128, 0))
             game.advance(0.3)
-            expect(_color(game, "l_rollover_top_2")).to_equal((255, 128, 0))    # then they swap inward
+            expect(_color(game, "l_rollover_top_2")).to_equal((255, 128, 0))   # then they swap in
             expect(_color(game, "l_rollover_top_1")).to_equal(OFF)
 
         def it_chases_the_bumper_rings_in_turn(game):   # flash score's bumper_chase
             expect(_color(game, "l_bumper1_1")).to_equal(BLUE)
             expect(_color(game, "l_bumper1_2")).to_equal(OFF)
-            game.advance(0.98)                                            # mid-row: a lap is 24 rows of 0.04 s
+            game.advance(0.98)   # mid-row: a lap is 24 rows of 0.04 s
             expect(_color(game, "l_bumper2_1")).to_equal(BLUE)
             expect(_color(game, "l_bumper2_2")).to_equal(OFF)
 
         def it_stops_the_attract_shows_when_a_game_starts(game):
             game.start_game()
-            expect(_color(game, "l_rollover_top_2")).to_equal(OFF)   # (1 is cluster bombs', lit as the ball starts)
+            # (1 is cluster bombs', lit as the ball starts)
+            expect(_color(game, "l_rollover_top_2")).to_equal(OFF)
             expect(_color(game, "l_explosion_7")).to_equal(OFF)
 
     def describe_starting_a_game():
         def it_serves_a_ball_and_shows_the_score(game):
             game.start_game()
             expect(game.machine.trough().balls).to_equal(1)
-            expect(game.screen()).to_equal(["00", "Marinaio 1 Avanti", "Boccia: 1", "00", "", "", ""])
+            expect(game.screen()).to_equal(
+                ["00", "Marinaio 1 Avanti", "Boccia: 1", "00", "", "", ""],
+            )
 
         def it_puts_the_ball_in_the_shooter_lane(game):  # MPF: bd_trough ejects to bd_shooter_lane
             game.start_game()
@@ -112,7 +116,8 @@ def describe_combat():
         def it_turns_on_both_dual_wound_flippers_with_eos(game):  # MPF: flippers.yaml
             game.start_game()
             rules = sorted(game.machine.platform.rules.values())
-            expect(rules.count("pulse_on_hit_and_release_and_disable")).to_equal(2)   # main coils, cut by EOS
+            # the main coils, cut by EOS
+            expect(rules.count("pulse_on_hit_and_release_and_disable")).to_equal(2)
             expect(rules.count("pulse_on_hit_and_enable_and_release")).to_equal(2)    # hold coils
 
         def it_drives_the_hold_coil_while_the_button_is_held_and_the_main_until_eos(game):
@@ -137,11 +142,19 @@ def describe_combat():
 
     def describe_base_scoring():
         @pytest.mark.parametrize(("switch", "points"), [
-            ("s_bumper_1", 100), ("s_slingshot_1", 10), ("s_spinner", 100), ("s_rollover_top_5", 500),
-            ("s_rollover_bonus_ball_1", 1000), ("s_rollover_advance_hole_2", 1000),
-            ("s_stationary_thousand", 1000), ("s_stationary_special", 500), ("s_drop_target", 1000),
-            ("s_drop_target_behind", 500), ("s_stationary_advance_bonus", 100),
-            ("s_stationary_advance_hole_score", 100), ("s_kicker_gun", 5000),
+            ("s_bumper_1", 100),
+            ("s_slingshot_1", 10),
+            ("s_spinner", 100),
+            ("s_rollover_top_5", 500),
+            ("s_rollover_bonus_ball_1", 1000),
+            ("s_rollover_advance_hole_2", 1000),
+            ("s_stationary_thousand", 1000),
+            ("s_stationary_special", 500),
+            ("s_drop_target", 1000),
+            ("s_drop_target_behind", 500),
+            ("s_stationary_advance_bonus", 100),
+            ("s_stationary_advance_hole_score", 100),
+            ("s_kicker_gun", 5000),
         ])
         def it_scores_each_switch(game, switch, points):
             game.start_game()
@@ -169,10 +182,11 @@ def describe_combat():
             game.switch("s_kicker_gun")
             expect(_color(game, "l_spinner")).to_equal((255, 255, 255))
 
-        def it_chases_one_bumper_ring_while_the_others_blink_in_turn(game):  # flash_score/bumper_chase.yaml
+        # flash_score/bumper_chase.yaml
+        def it_chases_one_bumper_ring_while_the_others_blink_in_turn(game):
             game.start_game()
             game.switch("s_kicker_gun")
-            expect(_color(game, "l_bumper1_1")).to_equal(BLUE)            # ring 1's chase starts at its first LED
+            expect(_color(game, "l_bumper1_1")).to_equal(BLUE)   # ring 1's chase: its first LED
             expect(_color(game, "l_bumper1_2")).to_equal(OFF)
             expect(_color(game, "l_bumper2_1")).to_equal(BLUE)            # rings 2 and 3 blink
             game.advance(0.18)                                            # mid-row: rows are 0.04 s
@@ -207,7 +221,11 @@ def describe_combat():
     def describe_hole_score():  # MPF: missile launch
         def it_advances_on_the_inlanes_and_the_advance_target(game):
             game.start_game()
-            game.switch("s_rollover_advance_hole_1", "s_rollover_advance_hole_2", "s_stationary_advance_hole_score")
+            game.switch(
+                "s_rollover_advance_hole_1",
+                "s_rollover_advance_hole_2",
+                "s_stationary_advance_hole_score",
+            )
             expect(game.player.hole_score_count).to_equal(3)
 
         def it_advances_every_five_spins(game):
@@ -229,7 +247,10 @@ def describe_combat():
             expect(_color(game, "l_hole_score_lane_4")).to_equal((0xFF, 0x69, 0xB4))
             expect(_color(game, "l_hole_score_lane_5")).to_equal(OFF)
 
-        @pytest.mark.parametrize(("advances", "points"), [(0, 50), (3, 50), (4, 500), (7, 5000), (10, 50000)])
+        @pytest.mark.parametrize(
+            ("advances", "points"),
+            [(0, 50), (3, 50), (4, 500), (7, 5000), (10, 50000)],
+        )
         def it_collects_in_the_missile_saucer(game, advances, points):
             game.start_game()
             game.switch("s_stationary_advance_hole_score", times=advances)  # 100 each from base
@@ -377,7 +398,8 @@ def describe_combat():
             expect(game.player.ball).to_equal(2)
             expect(_color(game, "l_rollover_top_1")).to_equal(ORANGE)
 
-    def describe_explosion_bonus():  # MPF: the explosion_bonus counter and modes, explosion_multiplier
+    # MPF: the explosion_bonus counter and modes, explosion_multiplier
+    def describe_explosion_bonus():
         BLUE, WHITE = (0, 41, 222), (255, 255, 255)
 
         def _advance(game, times):
@@ -387,7 +409,9 @@ def describe_combat():
             game.start_game()
             expect(_color(game, "l_explosion_1")).to_equal(OFF)
             _advance(game, 3)
-            expect([_color(game, f"l_explosion_{n}") for n in (1, 2, 3, 4)]).to_equal([WHITE, WHITE, BLUE, OFF])
+            lights = [_color(game, f"l_explosion_{n}") for n in (1, 2, 3, 4)]
+
+            expect(lights).to_equal([WHITE, WHITE, BLUE, OFF])
 
         def it_is_advanced_by_lit_cluster_bombs_too(game):
             game.start_game()
@@ -413,7 +437,7 @@ def describe_combat():
         def it_is_10_times_as_much_once_the_gun_lights_the_multiplier(game):
             _plunged(game)
             _advance(game, 2)
-            game.switch("s_kicker_gun")                           # 5,000 from base, and the multiplier
+            game.switch("s_kicker_gun")   # 5,000 from base, and the multiplier
             expect(_color(game, "l_bonus_multiplier")).to_equal((255, 0, 0))
             game.advance(2)                                       # the gun kicks the ball back out
             score = game.player.score
@@ -460,7 +484,7 @@ def describe_combat():
             _locked(game)
             _second_ball(game)
             expect(_pulses(game, "c_kicker_gun")).to_equal(1)
-            expect(game.mode("bombs_dropped")).to_be_stopped()        # no extra balls during multiball
+            expect(game.mode("bombs_dropped")).to_be_stopped()   # no extra balls during multiball
 
         def it_scores_ten_times_as_much_and_keeps_its_own_score(game):
             _locked(game)
@@ -493,7 +517,8 @@ def describe_combat():
             expect(_pulses(game, "c_kicker_gun")).to_equal(1)
 
     def describe_kickers():
-        def it_kicks_the_missile_out_after_a_second(game):   # MPF: missile_hold, release_one_events: 1s
+        # MPF: missile_hold, release_one_events: 1s
+        def it_kicks_the_missile_out_after_a_second(game):
             _plunged(game)
             game.switch("s_kicker_missile")
             game.advance(0.9)
@@ -526,7 +551,14 @@ def describe_combat():
         def it_plays_a_sound_for_the_targets(game):
             game.start_game()
             game.switch("s_bumper_1", "s_spinner", "s_slingshot_2", "s_rollover_advance_hole_1")
-            for sound in ("bullet_ping_pool", "shot_and_ping_pool", "explosion_pool", "gun_shot_distant_sfx"):
+            sounds = (
+                "bullet_ping_pool",
+                "shot_and_ping_pool",
+                "explosion_pool",
+                "gun_shot_distant_sfx",
+            )
+
+            for sound in sounds:
                 expect(game).to_have_played(sound)
 
         def it_calls_out_the_first_plunge_of_the_game(game):
@@ -575,7 +607,11 @@ def describe_combat():
             messages = []
             game.machine.media.attach(messages.append)
             game.start_game()
-            stopped = [m["id"] for m in messages if m.get("type") == "sound" and m["action"] == "stop"]
+            stopped = [
+                message["id"]
+                for message in messages
+                if message.get("type") == "sound" and message["action"] == "stop"
+            ]
             played = next(m["id"] for m in game.display.played if m["sound"] == "attract_bgm")
             expect(stopped).to_contain(played)
 
@@ -585,7 +621,10 @@ def describe_combat():
 
             rig = GameRig(GAME, dashboard=True)
             try:
-                keys = KeyboardInput(rig.dashboard, lambda m: rig.machine.media.handle(m, from_dashboard=True))
+                def send(message):
+                    rig.machine.media.handle(message, from_dashboard=True)
+
+                keys = KeyboardInput(rig.dashboard, send)
                 keys.press(ord("s"), "s")
                 keys.release(ord("s"))
                 rig.advance(1)
@@ -598,7 +637,8 @@ def describe_combat():
             _plunged(game)                                      # the clock starts on the plunge
             game.switch("s_spinner")
 
-        def it_doesnt_start_the_clock_before_the_plunge(game):  # the drop targets reset as the ball starts
+        # the drop targets reset as the ball starts
+        def it_doesnt_start_the_clock_before_the_plunge(game):
             game.start_game()
             game.switch("s_drop_target")                       # their switch flickers
             game.advance(20)
@@ -621,7 +661,7 @@ def describe_combat():
             _in_play(game)
             game.drain()
             game.advance(0.3)
-            game.machine.set_switch("s_shooter_lane", 0)                         # the saved ball, plunged
+            game.machine.set_switch("s_shooter_lane", 0)   # the saved ball, plunged
             game.advance()
             expect(game.scene()).to_equal("score")                                 # back in play
             game.drain()
@@ -641,7 +681,8 @@ def describe_combat():
             game.advance(4)
             expect(_color(game, "l_shoots_again")).to_equal(OFF)
 
-    def describe_ball_search():  # MPF: playfields.yaml (15 s, 250 ms, 10 s), the devices' ball_search_order
+    # MPF: playfields.yaml (15 s, 250 ms, 10 s), the devices' ball_search_order
+    def describe_ball_search():
         def _stuck(game):
             _plunged(game)
             game.switch("s_spinner")                            # last seen here
@@ -653,7 +694,9 @@ def describe_combat():
 
         def it_fires_the_gun_then_the_missile_then_the_slings_and_bumpers(game):
             _stuck(game)
-            pulses = lambda: [game.machine.coils[c].pulses for c in ("c_kicker_gun", "c_kicker_missile")]  # noqa: E731
+            def pulses():
+                return [game.machine.coils[c].pulses for c in ("c_kicker_gun", "c_kicker_missile")]
+
             game.advance(14.9)
             expect(pulses()).to_equal([0, 0])
             game.advance(0.2)
@@ -668,7 +711,8 @@ def describe_combat():
             _stuck(game)
             ejects = game.machine.coils["c_trough_eject"].pulses
             game.advance(130)
-            expect(game.machine.coils["c_trough_eject"].pulses).to_equal(ejects + 1)   # only the replacement ball
+            # only the replacement ball
+            expect(game.machine.coils["c_trough_eject"].pulses).to_equal(ejects + 1)
 
         def it_gives_up_with_a_new_ball_into_the_shooter_lane(game):
             _stuck(game)
@@ -680,7 +724,7 @@ def describe_combat():
     def describe_tilt():  # vukery's built-in, with COMBAT's settings (MPF: modes/tilt)
         def it_warns_in_italian_then_tilts(game):
             game.start_game()
-            game.switch("s_tilt")                                   # the plumb bob (tagged tilt_warning)
+            game.switch("s_tilt")   # the plumb bob (tagged tilt_warning)
             expect(game.screen()).to_equal(["Pericolo!"])
             game.advance(1)
             game.switch("s_tilt")
@@ -720,8 +764,7 @@ def describe_combat():
             expect(game.screen()[:2]).to_equal(["GAME OVER", "00"])
             game.advance(46)
             expect(game.game).to_be_none()
-            expect(game.screen()).to_equal(["Zaccaria “Combat”", "Saved by:", "Pinball Plaid and the",
-                                            "Death Save Pinball Cult"])
+            expect(game.screen()).to_equal(TITLE)
 
         def it_scrolls_the_high_scores_by_in_turn(game):
             _three_balls(game)

@@ -16,11 +16,19 @@ class StartScreen(Mode):
     scenes = (title,)
 
     def mode_start(self, **_):
+        shows = (
+            "hole_score_lane_sweep",
+            "explosion_sweep",
+            "target_triplet",
+            "rollover_top_swap",
+            "flash_score.bumper_chase",   # another mode's show, by its full name
+        )
+
         self.show_scene(title)
-        for show in ("hole_score_lane_sweep", "explosion_sweep", "target_triplet", "rollover_top_swap",
-                     "flash_score.bumper_chase"):   # another mode's show, by its full name
-            self.play_show(show)                     # they loop until the mode stops
+        for show in shows:
+            self.play_show(show)   # they loop until the mode stops
         self.play_sound("attract_bgm")
 
     def mode_stop(self, **_):
-        self.stop_sound("attract_bgm")   # MPF stopped it outright; it would otherwise play to its end
+        # MPF stopped it outright; it would otherwise play to its end
+        self.stop_sound("attract_bgm")

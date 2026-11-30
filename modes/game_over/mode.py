@@ -28,6 +28,7 @@ class GameOver(Mode):
         """Each scroll in turn (MPF: high_scores_scroll_dmd, once through)."""
         if index > 0:
             self.remove_scene(SCROLLS[index - 1])
+
         if index < len(SCROLLS):
             self.show_scene(SCROLLS[index])
             self.delay("scroll", SCROLL_SECONDS, lambda: self.scroll(index + 1))

@@ -15,12 +15,12 @@ class ShootAgain:
 
     @on.event("ball_save_default_timer_start")
     def shoot_again_lit(self, **_):
-        self.play_show("shoot_again_normal")                  # shoot_again_normal.yaml: blinks until stopped
+        self.play_show("shoot_again_normal")   # shoot_again_normal.yaml: blinks until stopped
 
     @on.event("ball_save_default_hurry_up")
     def shoot_again_hurry(self, **_):
         self.stop_show("shoot_again_normal")
-        self.play_show("shoot_again_hurry", loops=0)          # faster, once through
+        self.play_show("shoot_again_hurry", loops=0)   # faster, once through
 
     @on.event("ball_save_default_disabled")
     def shoot_again_over(self, **_):
