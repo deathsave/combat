@@ -138,6 +138,8 @@ sounds:
   ############
   ## Voices ##
   ############
+  # as if called on deck, with waves: scripts/sea_callouts.py makes them from
+  # the dry recordings in git
   flash_score:
     file: flash-score-steve-it.ogg
     track: voice

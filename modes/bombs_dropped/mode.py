@@ -12,7 +12,7 @@ multiball, they have to be hit again.
 from vukery import Mode, Score, on
 
 LIT = "ff0000"
-GUN_CALLOUT = 4.5   # seconds in: special_bombs starts at 2 and lasts 2.1
+GUN_CALLOUT = 5.0   # seconds in: special_bombs starts at 2 and lasts 2.9
 
 
 class BombsDropped(Mode):

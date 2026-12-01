@@ -625,7 +625,7 @@ def describe_combat():
 
             def it_says_to_shoot_the_gun_after_the_laser_bombs_callout(game):
                 _laser_bombs(game)
-                game.advance(4)
+                game.advance(4.5)
                 expect(game).to_have_played("special_bombs", times=1)
                 expect(game).not_to_have_played("bombs_full")
                 game.advance(0.5)

@@ -81,6 +81,10 @@ Every rule is migrated.
   `multiball_begins` (it lets go), `hole_score_full` (10 advances) and
   `bonus-max` (the bonus full, with its multiplier). `gun_shot_1_sfx` isn't
   played, as in MPF.
+- **The callouts are at sea:** `scripts/sea_callouts.py` makes them from the
+  dry recordings (in git, at `cac7640`): the voice in the open air, with
+  waves behind it. Each is 0.8 seconds longer, so `bombs_full` plays 5
+  seconds into laser bombs, after `special_bombs`.
 - **A fix, not a copy:** MPF's base `sound_player` named
   `s_rollover_advance_hole_score_1` and `_2`, which aren't COMBAT's
   switches, so those gun shots never played. Here they play on
