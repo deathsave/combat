@@ -43,7 +43,7 @@ sounds:
   base_ambience:                 # ocean waves, under base_bgm and multiball_bgm
     file: base_ambience.ogg
     track: ambience
-    volume: 0.5
+    volume: 0.3
     loops: -1
     mode_end_action: stop
 
