@@ -37,6 +37,16 @@ sounds:
     volume: 0.6
     loops: 1
 
+  ##############
+  ## Ambience ##
+  ##############
+  base_ambience:                 # ocean waves, under base_bgm and multiball_bgm
+    file: base_ambience.ogg
+    track: ambience
+    volume: 0.5
+    loops: -1
+    mode_end_action: stop
+
   ###########
   ##  SFX  ##
   ###########

@@ -13,7 +13,8 @@ class BaseSounds:
     """Mixed into Base, so these handlers run while it does."""
 
     def start_music(self):
-        """The ball's music; it stops with the mode."""
+        """The ball's music, with the sea under it (multiball too); both stop with the mode."""
+        self.play_sound("base_ambience")
         self.play_sound("base_bgm", start_at=MUSIC_START.get(self.player.ball, 0))
 
     @on.event("mode_multiball_started")

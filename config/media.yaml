@@ -17,6 +17,9 @@ sound_system:
     music:
       volume: 0.4
       simultaneous_sounds: 1
+    ambience:                   # under the music
+      volume: 0.4
+      simultaneous_sounds: 1
     sfx:
       volume: 0.6
       simultaneous_sounds: 6

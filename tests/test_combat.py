@@ -548,6 +548,13 @@ def describe_combat():
             _lose_ball(game)
             expect(_music_start(game)).to_equal([0, 50])
 
+        def it_plays_the_sea_under_the_music_every_ball(game):
+            game.start_game()
+            expect(game).to_have_played("base_bgm", times=1)
+            expect(game).to_have_played("base_ambience", times=1)
+            _lose_ball(game)
+            expect(game).to_have_played("base_ambience", times=2)
+
         def it_plays_a_sound_for_the_targets(game):
             game.start_game()
             game.switch("s_bumper_1", "s_spinner", "s_slingshot_2", "s_rollover_advance_hole_1")

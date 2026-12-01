@@ -85,6 +85,8 @@ Every rule is migrated.
   dry recordings (in git, at `cac7640`): the voice in the open air, with
   waves behind it. Each is 0.8 seconds longer, so `bombs_full` plays 5
   seconds into laser bombs, after `special_bombs`.
+- **New, the ambience:** `base_ambience`, ocean waves, loops under the music
+  while base runs (multiball too), on a track of its own (`ambience`).
 - **A fix, not a copy:** MPF's base `sound_player` named
   `s_rollover_advance_hole_score_1` and `_2`, which aren't COMBAT's
   switches, so those gun shots never played. Here they play on
