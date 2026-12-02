@@ -32,10 +32,10 @@ sounds:
     mode_end_action: stop
   high_score_bgm:
     priority: 200
-    file: high_score_bgm.ogg
+    file: high_score_bgm.ogg       # game over's song: game over lasts as long
     track: music
     volume: 0.6
-    loops: 1
+    mode_end_action: stop
 
   ##############
   ## Ambience ##

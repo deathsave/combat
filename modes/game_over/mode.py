@@ -1,15 +1,21 @@
-"""Game over: every player's score, and the high scores scrolling by, before the game ends.
+"""Game over: every player's score, and the high scores scrolling by, for as long as the game over
+song plays; then the game ends.
 
 MPF: the game_over mode, started by a queue_relay_player on game_ending that
-held the game's end until stop_game_over. Here use_wait_queue does that. It
-ends after 46 seconds, or when start is pressed.
+held the game's end until stop_game_over. Here use_wait_queue does that.
+
+- It starts as the game ends, but after a high score: while players enter
+  their initials (and see their awards), game_sounds plays the multiball
+  music, and game over begins when high score is done.
+- The song (high_score_bgm) plays once from the start, the scrolls go round,
+  and game over ends with the song. Start ends it early.
 """
 
 from vukery import Mode, on
 
 from .scenes import SCROLL_SECONDS, SCROLLS
 
-GAME_OVER_SECONDS = 46   # MPF: the game_over timer, from 0 to 46
+SONG_SECONDS = 92.4   # assets/sounds/high_score_bgm.ogg, once through
 
 
 class GameOver(Mode):
@@ -21,18 +27,31 @@ class GameOver(Mode):
     scenes = SCROLLS
 
     def mode_start(self, **_):
-        self.delay("over", GAME_OVER_SECONDS, self.stop)
+        high_score = self.machine.modes.modes.get("high_score")
+        self.waiting = high_score is not None and bool(high_score.awards())
+
+        if not self.waiting:
+            self.begin()
+
+    @on.event("high_score_complete")
+    def high_score_done(self, **_):
+        if self.waiting:
+            self.waiting = False
+            self.begin()
+
+    def begin(self):
+        self.play_sound("high_score_bgm")
+        self.delay("over", SONG_SECONDS, self.stop)
         self.scroll(0)
 
     def scroll(self, index):
-        """Each scroll in turn (MPF: high_scores_scroll_dmd, once through)."""
-        if index > 0:
-            self.remove_scene(SCROLLS[index - 1])
+        """Each scroll in turn, round again, until the song ends (MPF: high_scores_scroll_dmd)."""
+        self.remove_scene(SCROLLS[(index - 1) % len(SCROLLS)])
 
-        if index < len(SCROLLS):
-            self.show_scene(SCROLLS[index])
-            self.delay("scroll", SCROLL_SECONDS, lambda: self.scroll(index + 1))
+        self.show_scene(SCROLLS[index % len(SCROLLS)])
+        self.delay("scroll", SCROLL_SECONDS, lambda: self.scroll(index + 1))
 
     @on.switch("s_start")
     def skip(self):
-        self.stop()
+        if not self.waiting:   # start enters initials, until high score is done
+            self.stop()

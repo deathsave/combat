@@ -836,16 +836,18 @@ def describe_combat():
             for _ in range(3):
                 _lose_ball(game)
 
-        def it_shows_every_score_then_ends_the_game(game):
+        def it_shows_every_score_then_ends_the_game_with_the_song(game):
             _three_balls(game)
             expect(game.mode("game_over")).to_be_running()
             expect(game.game).not_to_be_none()                     # held until game over is done
             expect(game.screen()[:2]).to_equal(["GAME OVER", "00"])
-            game.advance(46)
+            game.advance(91)                                       # it began as the ball drained
+            expect(game.game).not_to_be_none()                     # the song's still playing
+            game.advance(1.5)
             expect(game.game).to_be_none()
             expect(game.screen()).to_equal(TITLE)
 
-        def it_scrolls_the_high_scores_by_in_turn(game):
+        def it_scrolls_the_high_scores_by_round_and_round(game):
             _three_balls(game)
             expect(game.scene()).to_equal("grand_champion")
             expect(game.screen()[-1]).to_equal("AMMIRAGLIO    ZAC: 240,000")
@@ -853,18 +855,23 @@ def describe_combat():
             expect(game.scene()).to_equal("high_scores")
             game.advance(20)
             expect(game.scene()).to_equal("credits")
+            game.advance(10)
+            expect(game.scene()).to_equal("grand_champion")         # round again
 
         def it_ends_when_start_is_pressed(game):
             _three_balls(game)
             game.switch("s_start")
             expect(game.game).to_be_none()
 
-        def it_plays_the_high_score_music_until_game_over_ends(game):
+        def it_plays_its_song_once_and_stops_it_with_the_mode(game):
             _three_balls(game)
             expect(game).to_have_played("high_score_bgm", times=1)
-            game.advance(46)
-            stopped = [m for m in game.machine.media.playing() if m["sound"] == "high_score_bgm"]
-            expect(stopped).to_equal([])
+            expect(game).not_to_have_played("multiball_bgm")       # no high score
+            played = [m for m in game.display.played if m["sound"] == "high_score_bgm"]
+            expect(played[0]["loops"]).to_equal(0)
+            game.switch("s_start")
+            playing = [m for m in game.machine.media.playing() if m["sound"] == "high_score_bgm"]
+            expect(playing).to_equal([])
 
     def describe_high_score():  # vukery's built-in, with COMBAT's tables (MPF: high_score.yaml)
         def it_asks_for_initials_in_italian_when_a_score_makes_the_table(game):
@@ -885,5 +892,28 @@ def describe_combat():
             expect(game.screen()).to_equal(["AAA", "55,000", "PUNTEGGIO ELEVATO 4"])
             game.advance(4)
             expect(game.scene()).not_to_equal("award")
-            game.advance(46)
+            game.advance(92.5)
+            expect(game.game).to_be_none()
+
+        def it_plays_the_multiball_music_until_the_scores_are_in_then_game_over(game):
+            _plunged(game)
+            game.switch("s_kicker_gun", times=11)
+            game.advance(2)
+            for _ in range(3):
+                _lose_ball(game)
+            expect(game).to_have_played("multiball_bgm", times=1)
+            expect(game).not_to_have_played("high_score_bgm")
+            game.advance(30)                                       # taking their time
+            expect(game).not_to_have_played("high_score_bgm")
+            expect(game.scene()).not_to_equal("grand_champion")
+
+            game.switch("s_start", times=3)                       # AAA, then the award (4 s)
+            game.advance(4)
+            expect(game).to_have_played("high_score_bgm", times=1)
+            playing = [m["sound"] for m in game.machine.media.playing()]
+            expect(playing).not_to_contain("multiball_bgm")
+            expect(game.scene()).to_equal("grand_champion")
+            game.advance(92)
+            expect(game.game).not_to_be_none()                     # game over's song, in full
+            game.advance(0.5)
             expect(game.game).to_be_none()
