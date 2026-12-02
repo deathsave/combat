@@ -1,0 +1,23 @@
+# Multiball starts (the gun locks a ball): everything flashes red and white.
+# Played with loops, two steps a time round.
+- time: 0
+  lights:
+    bumper1_ring: 'ff0000'
+    bumper2_ring: 'ff0000'
+    bumper3_ring: 'ff0000'
+    hole_score_lanes: 'ff0000'
+    explosions: 'ff0000'
+    rollover_tops: 'ff0000'
+    l_missile: 'ff0000'
+    l_special: 'ff0000'
+- time: +0.1s
+  lights:
+    bumper1_ring: 'ffffff'
+    bumper2_ring: 'ffffff'
+    bumper3_ring: 'ffffff'
+    hole_score_lanes: 'ffffff'
+    explosions: 'ffffff'
+    rollover_tops: 'ffffff'
+    l_missile: 'ffffff'
+    l_special: 'ffffff'
+- time: +0.1s

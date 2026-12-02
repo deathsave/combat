@@ -1,0 +1,15 @@
+# Flash score starts: the bumper rings and the spinner strobe white, before the
+# rings start taking turns (bumper_chase). Played with loops, two steps a time round.
+- time: 0
+  lights:
+    bumper1_ring: 'ffffff'
+    bumper2_ring: 'ffffff'
+    bumper3_ring: 'ffffff'
+    l_spinner: 'ffffff'
+- time: +0.07s
+  lights:
+    bumper1_ring: 'off'
+    bumper2_ring: 'off'
+    bumper3_ring: 'off'
+    l_spinner: 'off'
+- time: +0.07s

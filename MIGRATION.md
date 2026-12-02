@@ -48,7 +48,7 @@ commit) and in the original `deathsave/combat` repo.
 | `base` mode: `variable_player`, `event_player`, `bombs` counter | mode `base` | every base score; 5 drop target hits (or the reset switch) post `bombs_complete` |
 | `initialize`: drop target reset at ball start | mode `base` | pulses `c_drop_target` as each ball starts |
 | `initialize`: `spins` and `hole_score` counters, lane `light_player`; `hole_score` mode | mode `hole_score` | advance by inlanes, the target, every 5 spins; up to 10; lane colors; collect 50 / 500 / 5,000 / 50,000 |
-| `flash_score` | mode `flash_score` | 15 s; bumpers and spinner 1,000 instead of 100; spinner light; the `bumper_chase` show (new: one ring chases while the other two blink, in turn; MPF flashed all three with `bumper_flash`, which multiball still plays; the 72 ring LEDs are three light groups) |
+| `flash_score` | mode `flash_score` | 15 s; bumpers and spinner 1,000 instead of 100; spinner light; the `bumper_chase` show (new: one ring chases while the other two blink, in turn; MPF flashed all three with `bumper_flash`; the 72 ring LEDs are three light groups) |
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends |
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
 | `cluster_bombs_a`, `cluster_bombs_b` | mode `cluster_bombs` | one mode taking turns: cluster A (top rollovers 1, 4, 7) then B (2, 3, 5, 6), 8 s each, all ball; lit ones orange, 5,000 instead of 500, posting MPF's `cluster_a_advance_bonus_hit` / `cluster_b_…` for the explosion bonus; the other cluster's fire a near gunshot |
@@ -91,6 +91,15 @@ Every rule is migrated.
   `s_rollover_advance_hole_score_1` and `_2`, which aren't COMBAT's
   switches, so those gun shots never played. Here they play on
   `s_rollover_advance_hole_1` and `_2`.
+- **New shows** for the big moments: flash score strobes the rings and
+  spinner (`flash_start`); a 5,000 or 50,000 missile collect launches a
+  rocket up the hole score lanes into an explosion (`missile_launch`, twice
+  for 50,000); laser bombs sweeps a red laser over the top rollovers and the
+  explosion lights (`laser_bombs`); multiball flashes everything red and
+  white as it starts (`multiball_start`), then the bumper rings turn like
+  red alarm beacons until it ends (`multiball_alarm`, in place of MPF's
+  `bumper_flash`). Two light groups help: `explosions` (from the trough up)
+  and `rollover_tops`.
 - **Light shows:** all ten are migrated; `explosion_bonus_advance` is code
   in the `explosion_bonus` mode, and the high scores scroll as scenes.
 - **Display:**

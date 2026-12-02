@@ -9,7 +9,9 @@ multiball.
 
 - Everything scores 10 times as much (MPF: |block over base), and counts
   toward multiball_score, its own high score table.
-- Its music replaces base's, the bumpers flash, the spinner is lit.
+- Its music replaces base's, the spinner is lit, everything flashes red and
+  white as it starts, and the bumper rings turn like alarm beacons until it
+  ends (MPF: the rings flashed blue, flash score's bumper_flash).
 - It ends when a ball drains: no shoot again in COMBAT.
 """
 
@@ -51,7 +53,8 @@ class Multiball(Mode):
         self.play_sound("multiball_bgm")   # base stops its own for it (modes/base/sounds.py)
         self.play_sound("multiball_ready", delay=1.0)   # the callout: the second ball is coming
 
-        self.play_show("flash_score.bumper_flash")   # flash score's show
+        self.play_show("multiball_start", loops=9, priority=10)   # 2 s of red and white, over…
+        self.play_show("multiball_alarm")   # multiball_alarm.yaml: the rings turn, until it ends
         self.machine.lights["l_spinner"].color("ffffff")
 
     def mode_stop(self, **_):

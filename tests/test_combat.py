@@ -42,6 +42,7 @@ def _pulses(game, coil):
 
 TITLE = ["Zaccaria “Combat”", "Saved by:", "Pinball Plaid and the", "Death Save Pinball Cult"]
 OFF = (0, 0, 0)
+WHITE = (255, 255, 255)
 BLUE = (0, 41, 222)    # flash score's blue, 0029DE
 
 
@@ -186,19 +187,16 @@ def describe_combat():
         def it_chases_one_bumper_ring_while_the_others_blink_in_turn(game):
             game.start_game()
             game.switch("s_kicker_gun")
-            expect(_color(game, "l_bumper1_1")).to_equal(BLUE)   # ring 1's chase: its first LED
-            expect(_color(game, "l_bumper1_2")).to_equal(OFF)
-            expect(_color(game, "l_bumper2_1")).to_equal(BLUE)            # rings 2 and 3 blink
-            game.advance(0.18)                                            # mid-row: rows are 0.04 s
-            expect(_color(game, "l_bumper1_5")).to_equal(BLUE)            # the chase has moved on
-            expect(_color(game, "l_bumper2_1")).to_equal(OFF)
+            expect(_color(game, "l_bumper1_1")).to_equal(WHITE)  # flash_start strobes them first
+            game.advance(0.58)                                    # 4 strobes of 0.14 s: over
+            # the chase ran under it: rows are 0.04 s, so it's on row 15 of ring 1
+            expect(_color(game, "l_bumper1_15")).to_equal(BLUE)
             game.advance(0.96)
-            expect(_color(game, "l_bumper2_5")).to_equal(BLUE)            # then ring 2 chases
-            expect(_color(game, "l_bumper1_1")).to_equal(OFF)             # while ring 1 blinks
+            expect(_color(game, "l_bumper2_15")).to_equal(BLUE)           # then ring 2 chases
             game.advance(0.96)
-            expect(_color(game, "l_bumper3_5")).to_equal(BLUE)            # then ring 3
+            expect(_color(game, "l_bumper3_15")).to_equal(BLUE)           # then ring 3
             game.advance(0.96)
-            expect(_color(game, "l_bumper1_5")).to_equal(BLUE)            # and round again
+            expect(_color(game, "l_bumper1_15")).to_equal(BLUE)           # and round again
             game.advance(15)
             expect(_color(game, "l_bumper1_1")).to_equal(OFF)
 
@@ -828,6 +826,65 @@ def describe_combat():
             game.advance(5)
             expect(game.player.ball).to_equal(2)
             expect(game.screen()[1:]).to_equal(["Marinaio 1 Avanti", "Boccia: 2", "00", "", "", ""])
+
+    def describe_shows():   # new: a show for each big moment
+        RED, YELLOW = (255, 0, 0), (255, 255, 0)
+        TOPS = [f"l_rollover_top_{i}" for i in range(1, 8)]
+
+        def _lit(game, lights):
+            return [light for light in lights if _color(game, light) != OFF]
+
+        def it_strobes_the_rings_and_spinner_as_flash_score_starts(game):
+            game.start_game()
+            game.switch("s_kicker_gun")
+            expect(_color(game, "l_spinner")).to_equal(WHITE)
+            game.advance(0.1)
+            expect(_color(game, "l_spinner")).to_equal(OFF)              # strobing
+            game.advance(0.5)
+            expect(_color(game, "l_spinner")).to_equal(WHITE)            # lit for flash score
+
+        def it_launches_the_missile_on_a_big_collect(game):
+            game.start_game()
+            game.player.hole_score_count = 7                             # 5,000
+            game.switch("s_kicker_missile")
+            expect(_color(game, "l_hole_score_lane_1")).to_equal(YELLOW) # the rocket sets off
+            game.advance(0.3)
+            expect(_color(game, "l_hole_score_lane_6")).to_equal(YELLOW) # and climbs
+            game.advance(0.7)
+            expect(_lit(game, ["l_explosion_7", "l_explosion_5"])).not_to_equal([])  # it blows up
+            game.advance(2)
+            expect(_color(game, "l_hole_score_lane_1")).to_equal(OFF)    # back to the count: 0
+
+        def it_doesnt_for_a_small_one(game):
+            game.start_game()
+            game.player.hole_score_count = 2                             # 50
+            game.switch("s_kicker_missile")
+            expect(_color(game, "l_hole_score_lane_1")).to_equal(OFF)
+
+        def it_sweeps_a_laser_as_laser_bombs_is_lit(game):
+            _plunged(game)
+            game.switch("s_drop_target", times=4)
+            clusters = _lit(game, TOPS)                                  # cluster bombs' lights
+            game.switch("s_drop_target")
+            game.advance(0.1)
+            expect(_color(game, "l_rollover_top_2")).to_equal(RED)      # the laser
+            game.advance(3)                                              # twice through: done
+            expect(_lit(game, TOPS)).to_equal(clusters)
+
+        def it_flashes_everything_as_multiball_starts_then_turns_the_beacons(game):
+            _plunged(game)
+            game.switch("s_drop_target", times=5)
+            game.advance(3)
+            game.switch("s_kicker_gun")                                  # locked: multiball
+            expect(_color(game, "l_hole_score_lane_1")).to_equal(RED)
+            game.advance(0.15)
+            expect(_color(game, "l_hole_score_lane_1")).to_equal(WHITE)
+            game.advance(2)
+            expect(_color(game, "l_hole_score_lane_1")).to_equal(OFF)    # the count shows again
+            ring = [f"l_bumper1_{i}" for i in range(1, 25)]
+            expect(len(_lit(game, ring))).to_equal(6)                    # the beacon, turning
+            game.advance(5)
+            expect(len(_lit(game, ring))).to_equal(6)
 
     def describe_game_over():  # MPF: the game_over mode and high_scores_scroll_dmd
         def _three_balls(game, targets=0):

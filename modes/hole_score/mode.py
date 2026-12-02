@@ -72,6 +72,9 @@ class HoleScore(Mode):
         self.post(event, count=count)
         self.play_sound(event, delay=0.5)   # the callout is named for the event
 
+        if points >= 5_000:   # a big one: missile_launch.yaml, twice for the full 50,000
+            self.play_show("missile_launch", loops=1 if count >= MAX else 0)
+
         self.player.hole_score_count = 0
         self.show_lanes()
 

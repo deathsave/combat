@@ -259,6 +259,25 @@ lights:                         # MPF's light tags are light groups (light_group
     number: 3-24
 
 light_groups:                   # ordered lists of lights (MPF: light tags)
+  explosions:                   # the ten explosion lights, from the trough up (as they sit)
+    - l_explosion_7
+    - l_explosion_5
+    - l_explosion_8
+    - l_explosion_6
+    - l_explosion_4
+    - l_explosion_9
+    - l_explosion_2
+    - l_explosion_10
+    - l_explosion_3
+    - l_explosion_1
+  rollover_tops:                # the seven top rollovers, left to right
+    - l_rollover_top_1
+    - l_rollover_top_2
+    - l_rollover_top_3
+    - l_rollover_top_4
+    - l_rollover_top_5
+    - l_rollover_top_6
+    - l_rollover_top_7
   hole_score_lanes:             # MPF: tag_hole_score
     - l_hole_score_lane_1
     - l_hole_score_lane_2

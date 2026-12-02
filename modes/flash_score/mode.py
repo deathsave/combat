@@ -24,6 +24,7 @@ class FlashScore(Mode):
         self.delay("over", FLASH_SECONDS, self.stop)   # it also ends with the ball
         self.machine.lights["l_spinner"].color("ffffff")
 
+        self.play_show("flash_start", loops=3, priority=10)   # flash_start.yaml: 4 strobes, over…
         self.play_show("bumper_chase")   # bumper_chase.yaml: the rings take turns, until it stops
         self.play_sound("flash_score", delay=1.0)   # the callout
 

@@ -30,6 +30,7 @@ class BombsDropped(Mode):
         for name in ("l_special", "l_bonus_ball_1", "l_bonus_ball_2"):
             self.machine.lights[name].color(LIT)
 
+        self.play_show("laser_bombs", loops=1)   # laser_bombs.yaml: the laser sweeps, twice
         self.play_sound("laser_bombs_sfx")
         self.play_sound("special_bombs", delay=2.0)   # the callout
         self.delay("gun_callout", GUN_CALLOUT, self.call_out_gun)
