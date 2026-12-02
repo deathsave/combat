@@ -53,7 +53,7 @@ commit) and in the original `deathsave/combat` repo.
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
 | `cluster_bombs_a`, `cluster_bombs_b` | mode `cluster_bombs` | one mode taking turns: cluster A (top rollovers 1, 4, 7) then B (2, 3, 5, 6), 8 s each, all ball; lit ones orange, 5,000 instead of 500, posting MPF's `cluster_a_advance_bonus_hit` / `cluster_b_…` for the explosion bonus; the other cluster's fire a near gunshot |
 | `initialize`: the `explosion_bonus` counter and `explosion_bonus_advance` show; `explosion_bonus`, `explosion_multiplier` | mode `explosion_bonus` | the advance target and lit cluster bombs count 1 to 11; the explosion lights show it (the show's steps, in code: white behind, the newest blue); the gun lights the multiplier (red, 10x) for the ball; (count − 1) × 1,000 added as the ball ends, not after a tilt |
-| `tests/` | `tests/test_combat.py` | 108 specs for everything above; `uv run vuk you` |
+| `tests/` | `tests/test_combat.py` | 119 specs for everything above; `vuk you` |
 
 ## What's left out, and why
 
@@ -119,15 +119,14 @@ The autofire coil already takes part in ball search (order 100).
   (preload settings), `machine_vars: master_volume`.
 - `old-data/` (MPF audits, high scores, machine variables): removed. vukery
   keeps its high scores in `data/` (git-ignored). `.xubuntu/` (auto-login, the desktop launcher) and `bin/run` are
-  gone: `uv run vuk on` sets the machine up and runs the game from boot.
+  gone: `vuk on` sets the machine up and runs the game from boot.
 - The MPF test helpers (`death_save_game_testing.py`) and `bin/` scripts.
 
 ## Running it
 
 ```console
-uv sync                               # installs vukery (main, at uv.lock's commit) and the test tools
-uv run vuk me                         # play it with the dashboard (simulated)
-uv run vuk you                        # the specs
-VUK_ENV=production uv run vuk us      # the real machine
-uv run vuk on                         # the real machine, from boot, as a service (vuk off stops it)
+vuk me                       # play it with the dashboard (simulated); installs uv.lock's vukery
+vuk you                      # the specs
+VUK_ENV=production vuk us    # the real machine
+vuk on                       # the real machine, from boot, as a service (vuk off stops it)
 ```

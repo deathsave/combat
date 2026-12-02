@@ -19,12 +19,16 @@ opinionated departure from MPF. What has moved over so far, and what hasn't
 yet, is in [MIGRATION.md](MIGRATION.md).
 
 ```console
-uv sync                               # install vukery and the test tools
-uv run vuk me                         # play it on your computer, with the dashboard
-uv run vuk you                        # run the specs
-VUK_ENV=production uv run vuk us      # run the real machine
-uv run vuk on                         # on the machine: run it from boot, as a service (vuk off stops it)
+vuk me                       # play it on your computer, with the dashboard
+vuk you                      # run the specs
+VUK_ENV=production vuk us    # run the real machine
+vuk on                       # on the machine: run it from boot, as a service (vuk off stops it)
 ```
+
+`vuk` runs the vukery in `uv.lock`, and installs it the first time. Install
+`vuk` once with
+`uv tool install "vukery @ git+https://github.com/vukery/vukery"`, or put
+`uv run` in front of each command instead.
 
 - `config/`: the machine, a file for each part (`switches.yaml`,
   `lights.yaml`, `coils.yaml`, `playfield.yaml`, `game.yaml`, `media.yaml`,
