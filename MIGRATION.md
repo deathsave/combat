@@ -53,7 +53,8 @@ commit) and in the original `deathsave/combat` repo.
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
 | `cluster_bombs_a`, `cluster_bombs_b` | mode `cluster_bombs` | one mode taking turns: cluster A (top rollovers 1, 4, 7) then B (2, 3, 5, 6), 8 s each, all ball; lit ones orange, 5,000 instead of 500, posting MPF's `cluster_a_advance_bonus_hit` / `cluster_b_…` for the explosion bonus; the other cluster's fire a near gunshot |
 | `initialize`: the `explosion_bonus` counter and `explosion_bonus_advance` show; `explosion_bonus`, `explosion_multiplier` | mode `explosion_bonus` | the advance target and lit cluster bombs count 1 to 11; the explosion lights show it (the show's steps, in code: white behind, the newest blue); the gun lights the multiplier (red, 10x) for the ball; (count − 1) × 1,000 added as the ball ends, not after a tilt |
-| `tests/` | `tests/test_combat.py` | 119 specs for everything above; `vuk you` |
+| (none: COMBAT had no service mode) | vukery's built-in `Maintenance`, customized in `modes/maintenance/` | new: start + both flippers, held, between games (production only). The switch, coil and light tests; adjustments (volume, balls per game, warnings to tilt, free play, the resets); audits (games, balls, play time, high scores). The switch test plays `bullet_ping_pool` as each switch closes |
+| `tests/` | `tests/test_combat.py` | 129 specs for everything above; `vuk you` |
 
 ## What's left out, and why
 

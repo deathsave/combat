@@ -25,9 +25,10 @@ fast:
   rgb:
     port: auto
 
-# The maintenance mode: switch, lamp and coil tests from the machine's own
-# buttons, between games (start + both flippers, held). COMBAT has no service
-# switches, so if it's left unattended, turn it off (enabled: false), so a
-# player can't open it with that combo.
+# The maintenance mode (modes/maintenance/), from the machine's own buttons,
+# between games (start + both flippers, held): the switch, lamp and coil tests,
+# adjustments (volume, balls per game, tilt warnings, free play, resets) and
+# audits. COMBAT has no service switches, so if it's left unattended, turn it
+# off (enabled: false), so a player can't open it with that combo.
 maintenance:
   enabled: true
