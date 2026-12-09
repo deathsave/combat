@@ -18,6 +18,15 @@ RED = "c9402f"         # the cabinet's red
 BLUE = "2c4a9e"        # the sea
 PINK = "d9688f"        # the playfield's sunset (SPECIAL)
 SKY = "93b4d6"         # the playfield's sky
+GREEN = "6fae3c"       # the first missile lanes
+
+# plates (the badges, the progress slides): lit like the playfield's inserts, or dark
+DARK, DIM = "232b5e", "59609a"   # an unlit plate, and its letters
+
+
+def text_on(color):
+    """The letters on a lit plate: old white on the blue and the red, ink on the rest."""
+    return WHITE if color in (BLUE, RED) else INK
 
 
 def backdrop():

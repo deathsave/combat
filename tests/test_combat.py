@@ -142,6 +142,7 @@ def describe_combat():
         def it_shows_each_players_score_in_a_corner(game):  # MPF: p1_score to p4_score
             game.start_game(players=2)
             game.switch("s_kicker_gun")   # 5,000 for player 1
+            game.advance(2.1)              # the bonus multiplier's slide goes
             expect(game.screen()[11:]).to_equal(["5,000", "00", "", ""])   # after the badges
 
     def describe_base_scoring():
@@ -371,6 +372,40 @@ def describe_combat():
             game.advance(5)   # the gun kicks the ball back out
             _lose_ball(game)
             expect(_badge(game, "bonus_x10")).to_equal("232b5e")
+
+    def describe_progress_slides():   # new: what builds up shows how far, after each hit
+        def _caption(game, mode):
+            return game.display.values[mode]["progress_caption"]
+
+        def it_shows_the_explosion_bonus_after_an_advance_then_the_score_again(game):
+            _plunged(game)
+            game.switch("s_stationary_advance_bonus")
+            expect(game.scene()).to_equal("explosion_progress")
+            expect(_caption(game, "explosion_bonus")).to_equal("BONUS 1,000")
+
+            game.advance(2.1)
+            expect(game.scene()).to_equal("score")
+
+        def it_keeps_it_up_while_the_hits_keep_coming(game):
+            _plunged(game)
+            game.switch("s_stationary_advance_bonus")
+            game.advance(1.5)
+            game.switch("s_stationary_advance_bonus")
+            game.advance(1.5)
+            expect(game.scene()).to_equal("explosion_progress")
+            expect(_caption(game, "explosion_bonus")).to_equal("BONUS 2,000")
+
+        def it_shows_the_missile_lanes_and_what_the_saucer_pays(game):
+            _plunged(game)
+            game.switch("s_rollover_advance_hole_1", times=4)
+            expect(game.scene()).to_equal("missile_progress")
+            expect(_caption(game, "hole_score")).to_equal("COLLECT 500")
+
+        def it_spells_bombs_as_the_drop_targets_go_down(game):
+            _plunged(game)
+            game.switch("s_drop_target", times=2)
+            expect(game.scene()).to_equal("bombs_progress")
+            expect(_caption(game, "base")).to_equal("3 TO GO")
 
     def describe_score_levels():
         def it_awards_an_extra_ball_and_fires_the_knocker_at_250000(game):

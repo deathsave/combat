@@ -14,14 +14,20 @@ bonus as the ball ended) and the explosion_multiplier mode.
 
 from vukery import Mode, on
 
+from ..base import theme  # the slide's colors (the lights' are below)
+from ..base.progress import Progress
+from .scenes import explosion_progress
+
 MOST = 11          # MPF: count_complete_value; it stops there
 LIGHTS = [f"l_explosion_{number}" for number in range(1, 11)]
 WHITE, BLUE, RED = "ffffff", "0029de", "ff0000"
 
 
-class ExplosionBonus(Mode):
+class ExplosionBonus(Progress, Mode):
     priority = 200
     start_on = "ball_started"   # MPF: the counter restarted with base
+
+    scenes = (explosion_progress,)
 
     def mode_start(self, **_):
         self.count = 1
@@ -42,6 +48,7 @@ class ExplosionBonus(Mode):
 
         self.count += 1
         self._light()
+        self._show()
 
         if self.count == MOST:
             self.post("explosion_bonus_complete")
@@ -61,9 +68,30 @@ class ExplosionBonus(Mode):
 
     @on.switch("s_kicker_gun")
     def light_multiplier(self):
+        newly = not self.multiplier
         self.multiplier = True
         self.machine.lights["l_bonus_multiplier"].color(RED)
+
+        if newly:
+            self._show()
         self._call_out()
+
+    def _show(self):
+        """The progress slide: the lights as on the playfield, and the bonus so far."""
+        steps = self.count - 1
+        colors = [
+            theme.BLUE if number == steps else theme.WHITE if number < steps else None
+            for number in range(1, 11)
+        ]
+        match self.bonus, self.multiplier:
+            case 0, True:
+                caption = "BONUS X10 LIT"
+            case bonus, True:
+                caption = f"BONUS {bonus:,}  (X10)"
+            case bonus, False:
+                caption = f"BONUS {bonus:,}"
+
+        self.show_progress(explosion_progress, colors, caption)
 
     def _call_out(self):
         """As big as it gets (full, and the multiplier lit), once a ball."""

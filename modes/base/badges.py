@@ -15,9 +15,7 @@ from dataclasses import dataclass
 
 from vukery import on
 
-from .theme import BLUE, GOLD, INK, PINK, RED, WHITE
-
-DARK, DIM = "232b5e", "59609a"   # an unlit badge, and its letters
+from .theme import BLUE, DARK, DIM, GOLD, PINK, RED, WHITE, text_on
 
 
 @dataclass(frozen=True)
@@ -37,11 +35,6 @@ BADGES = {
 # the modes that are features: laser bombs is the bombs_dropped mode
 MODES = {"flash_score": "flash_score", "laser_bombs": "bombs_dropped", "multiball": "multiball"}
 PLATES = ("steady", "flash")
-
-
-def text_on(color):
-    """The letters on a lit plate: white on the blue, ink on the rest."""
-    return WHITE if color == BLUE else INK
 
 
 class Badges:

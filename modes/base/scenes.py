@@ -4,6 +4,7 @@ cabinet's colors (theme.py), with the features running along the top (badges.py)
 from vukery.media.scenes import Scene, Text, scene
 
 from .badges import BADGES, PLATES
+from .progress import progress_slide
 from .theme import CREAM, GOLD, ORANGE, SKY, backdrop
 
 # the badges' row, between the top corners' scores
@@ -85,3 +86,9 @@ def shoot_again():
         score(),
         back_in_battle.blinks(every=0.5, fade=True),   # MPF: pulsate_slow
     )
+
+
+@scene
+def bombs_progress():
+    """B.O.M.B.S.: a letter for each drop target down (progress.py)."""
+    return progress_slide("base", "B.O.M.B.S.", ["B", "O", "M", "B", "S"])

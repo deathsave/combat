@@ -7,18 +7,20 @@ the initialize mode's drop target reset at the start of each ball.
 from vukery import Mode, on
 
 from .badges import Badges  # the features running, along the top of the score
-from .scenes import score, shoot_again
+from .progress import Progress  # B.O.M.B.S. as it builds up
+from .scenes import bombs_progress, score, shoot_again
 from .shoot_again import ShootAgain  # the ball save's light, screen and callout
 from .sounds import BaseSounds  # the music and a sound per target, in a file next to this one
+from .theme import RED
 
 BOMBS = 5  # one switch (s_drop_target) for all five B.O.M.B.S. drop targets
 
 
-class Base(Badges, ShootAgain, BaseSounds, Mode):
+class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
     priority = 100
     start_on = "ball_started"
 
-    scenes = (score, shoot_again)
+    scenes = (score, shoot_again, bombs_progress)
 
     scoring = {                       # MPF: variable_player
         "s_bumper_1": 100,
@@ -63,8 +65,17 @@ class Base(Badges, ShootAgain, BaseSounds, Mode):
             return  # the count pauses while laser-guided bombs run
 
         self.bombs_left -= 1
+        self._show_bombs()
         if self.bombs_left == 0:
             self.post("bombs_complete")  # starts bombs_dropped
+
+    def _show_bombs(self):
+        """The progress slide: a red letter for each target down."""
+        down = BOMBS - self.bombs_left
+        colors = [RED if letter <= down else None for letter in range(1, BOMBS + 1)]
+        caption = "LASER-GUIDED BOMBS!" if self.bombs_left == 0 else f"{self.bombs_left} TO GO"
+
+        self.show_progress(bombs_progress, colors, caption)
 
     @on.switch("s_drop_target_reset")
     def bombs_reset(self):
