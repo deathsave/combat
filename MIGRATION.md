@@ -86,6 +86,11 @@ Every rule is migrated.
   dry recordings (in git, at `cac7640`): the voice in the open air, with
   waves behind it. Each is 0.8 seconds longer, so `bombs_full` plays 5
   seconds into laser bombs, after `special_bombs`.
+- **Callouts played less than in MPF:** `playfield_active_ball_1` plays
+  once per player per game, on their first launch, not each time a ball on
+  ball 1 leaves the shooter lane before scoring (a weak plunge rolling back
+  repeated it). `hole_score_redeem` plays only for a 5,000 or 50,000
+  collect, with its show: the saucer is hit too often to call out each 50.
 - **New, the ambience:** `base_ambience`, ocean waves, loops under the music
   while base runs (multiball too), on a track of its own (`ambience`).
 - **A fix, not a copy:** MPF's base `sound_player` named

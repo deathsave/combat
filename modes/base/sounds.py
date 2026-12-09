@@ -64,8 +64,13 @@ class BaseSounds:
 
     @on.switch("s_shooter_lane", state="inactive")
     def first_shot(self):
-        if self.player.ball == 1 and self.player.score == 0:   # the game's very first plunge
-            self.play_sound("playfield_active_ball_1")
+        """Each player's first launch, once: a plunge that rolls back down the lane (or the lane
+        switch bouncing) doesn't call it out again."""
+        if self.player.get("launch_called_out", False):
+            return
+
+        self.player.launch_called_out = True
+        self.play_sound("playfield_active_ball_1")
 
     @on.event("ball_will_end")
     def ball_ending(self, **_):

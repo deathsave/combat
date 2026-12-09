@@ -620,6 +620,29 @@ def describe_combat():
             game.advance()
             expect(game).to_have_played("playfield_active_ball_1", times=1)
 
+        def it_calls_out_the_launch_once_when_the_ball_rolls_back_down_the_lane(game):
+            game.start_game()
+            game.advance(0.3)
+            for _ in range(3):                              # a weak plunge, twice, then a good one
+                game.machine.set_switch("s_shooter_lane", 0)
+                game.advance(0.5)
+                game.machine.set_switch("s_shooter_lane", 1)
+                game.advance(0.5)
+            game.machine.set_switch("s_shooter_lane", 0)
+            game.advance()
+            expect(game).to_have_played("playfield_active_ball_1", times=1)
+
+        def it_doesnt_call_out_the_launch_again_on_later_balls(game):
+            game.start_game()
+            game.advance(0.3)
+            game.machine.set_switch("s_shooter_lane", 0)
+            game.advance()
+            _lose_ball(game)
+            game.advance(1)
+            game.machine.set_switch("s_shooter_lane", 0)    # ball 2 plunged
+            game.advance()
+            expect(game).to_have_played("playfield_active_ball_1", times=1)
+
         def it_calls_out_the_end_of_a_ball_and_of_the_game(game):
             game.start_game()
             _lose_ball(game)
@@ -646,7 +669,16 @@ def describe_combat():
             game.switch("s_kicker_missile")
             game.advance(0.5)
             expect(game).to_have_played("missile_collect_sfx")
-            expect(game).to_have_played("hole_score_redeem")
+            # a small collect: no callout, the saucer's hit too often
+            expect(game).not_to_have_played("hole_score_redeem")
+
+        def it_calls_out_a_big_missile_collect(game):
+            _plunged(game)
+            game.switch("s_rollover_advance_hole_1", times=7)   # 5,000
+            game.advance(2)                                     # the missile kicks out first
+            game.switch("s_kicker_missile")
+            game.advance(0.5)
+            expect(game).to_have_played("hole_score_redeem", times=1)
 
         def it_calls_out_laser_guided_bombs(game):
             game.start_game()

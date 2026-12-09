@@ -16,6 +16,8 @@ ball_devices:
   bd_shooter_lane:              # the plunger lane: the ball waits here until it's shot
     ball_switches: s_shooter_lane
     mechanical_eject: true
+    # counted after 200ms on the switch, not 500: a quick plunge is often under half a second
+    entrance_count_delay: 200ms
     eject_timeouts: 3s
   bd_gun:                       # the kickers: the ball rolls over the switch going in
     ball_capacity: 1

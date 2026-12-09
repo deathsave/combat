@@ -70,9 +70,12 @@ class HoleScore(Mode):
 
         self.score(points, "s_kicker_missile")
         self.post(event, count=count)
-        self.play_sound(event, delay=0.5)   # the callout is named for the event
 
-        if points >= 5_000:   # a big one: missile_launch.yaml, twice for the full 50,000
+        # a big one (5,000 or 50,000): the callout, named for the event, and missile_launch.yaml,
+        # twice for the full 50,000. A small one is just game_sounds' missile_collect_sfx: the
+        # saucer's hit too often to call each one out.
+        if points >= 5_000:
+            self.play_sound(event, delay=0.5)
             self.play_show("missile_launch", loops=1 if count >= MAX else 0)
 
         self.player.hole_score_count = 0
