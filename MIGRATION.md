@@ -15,7 +15,7 @@ commit) and in the original `deathsave/combat` repo.
 |---|---|---|
 | `config/common/devices/switches.yaml` | `config/switches.yaml` | all 36, numbers and NC types unchanged |
 | `config/common/devices/coils.yaml` | `config/coils.yaml` `coils:` | all 14, pulse times and hold powers unchanged |
-| `config/common/devices/lights.yaml` | `config/lights.yaml` `lights:` | all 109, numbers and `grb` types unchanged |
+| `config/common/devices/lights.yaml` | `config/lights.yaml` `lights:` | 106 of the 109, numbers and `grb` types unchanged. Not `l_bumper_1` to `3`: the bumper caps are on the GI, lit all the time; only the rings are wired as lights |
 | light tags (`tag_hole_score`) | `config/lights.yaml` `light_groups: hole_score_lanes` | plus `bumper1_ring`, `bumper2_ring`, `bumper3_ring` for the bumper flash |
 | `config/common/devices/flippers.yaml` | `config/coils.yaml` `flippers:` | as is: dual-wound, with EOS (main coil cut by EOS, hold coil holds) |
 | `ball_devices.yaml` | `config/playfield.yaml` `ball_devices:` | as is: the trough (with its jam switch, jam pulse and timeouts), the shooter lane (`mechanical_eject`; in `vuk me` the ball waits there until you click `s_shooter_lane`), and the gun and missile kickers (entrance switches) |

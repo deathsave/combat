@@ -20,15 +20,8 @@ lights:                         # MPF's light tags are light groups (light_group
   l_bonus_multiplier:
     number: 1-1
     type: rgb
-  l_bumper_1:
-    number: 1-35
-    type: rgb
-  l_bumper_2:
-    number: 1-36
-    type: rgb
-  l_bumper_3:
-    number: 1-37
-    type: rgb
+  # no l_bumper_1, 2, 3: the pop bumper caps are lit by the GI, on all the time (MPF's 1-35, 36,
+  # 37 aren't wired); only their rings are lights (bumper1_ring… below)
   l_missile:
     number: 1-34
     type: rgb
