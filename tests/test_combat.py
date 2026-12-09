@@ -10,6 +10,7 @@ import pytest
 from vukery.testing import GameRig, expect
 
 GAME = Path(__file__).parents[1]
+BADGES = ["FLASH SCORE", "LASER BOMBS", "MULTIBALL", "BONUS X10"]   # along the top of the score
 
 
 @pytest.fixture
@@ -91,7 +92,7 @@ def describe_combat():
             game.start_game()
             expect(game.machine.trough().balls).to_equal(1)
             expect(game.screen()).to_equal(
-                ["00", "Marinaio 1 Avanti", "Boccia: 1", "00", "", "", ""],
+                ["00", "Marinaio 1 Avanti", "Boccia: 1", *BADGES, "00", "", "", ""],
             )
 
         def it_puts_the_ball_in_the_shooter_lane(game):  # MPF: bd_trough ejects to bd_shooter_lane
@@ -139,7 +140,7 @@ def describe_combat():
         def it_shows_each_players_score_in_a_corner(game):  # MPF: p1_score to p4_score
             game.start_game(players=2)
             game.switch("s_kicker_gun")   # 5,000 for player 1
-            expect(game.screen()[3:]).to_equal(["5,000", "00", "", ""])
+            expect(game.screen()[7:]).to_equal(["5,000", "00", "", ""])   # after the badges
 
     def describe_base_scoring():
         @pytest.mark.parametrize(("switch", "points"), [
@@ -324,6 +325,32 @@ def describe_combat():
             game.switch("s_rollover_bonus_ball_2")
             expect(game.player.extra_balls).to_equal(1)
             expect(_color(game, "l_bonus_ball_1")).to_equal(OFF)
+
+    def describe_badges():   # new: the features running, along the top of the score
+        def _badge(game, feature):
+            return game.display.values["base"][f"badge_{feature}_color"]
+
+        def it_starts_each_ball_with_every_badge_dark(game):
+            _plunged(game)
+            for feature in ("flash_score", "laser_bombs", "multiball", "bonus_x10"):
+                expect(_badge(game, feature)).to_equal("1d2675")
+
+        def it_lights_laser_bombs_while_it_runs(game):
+            _plunged(game)
+            game.switch("s_drop_target_reset")
+            expect(_badge(game, "laser_bombs")).to_equal("e8332a")
+
+            game.switch("s_stationary_special")   # ends laser bombs
+            expect(_badge(game, "laser_bombs")).to_equal("1d2675")
+
+        def it_lights_the_bonus_multiplier_for_the_rest_of_the_ball(game):
+            _plunged(game)
+            game.switch("s_kicker_gun")
+            expect(_badge(game, "bonus_x10")).to_equal("ff6a2b")
+
+            game.advance(5)   # the gun kicks the ball back out
+            _lose_ball(game)
+            expect(_badge(game, "bonus_x10")).to_equal("1d2675")
 
     def describe_score_levels():
         def it_awards_an_extra_ball_and_fires_the_knocker_at_250000(game):
@@ -825,7 +852,9 @@ def describe_combat():
             expect(game.player.ball).to_equal(1)
             game.advance(5)
             expect(game.player.ball).to_equal(2)
-            expect(game.screen()[1:]).to_equal(["Marinaio 1 Avanti", "Boccia: 2", "00", "", "", ""])
+            expect(game.screen()[1:]).to_equal(
+                ["Marinaio 1 Avanti", "Boccia: 2", *BADGES, "00", "", "", ""],
+            )
 
     def describe_shows():   # new: a show for each big moment
         RED, YELLOW = (255, 0, 0), (255, 255, 0)

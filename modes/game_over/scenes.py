@@ -6,7 +6,8 @@ and every player's score), since a display shows one scene at a time.
 
 from vukery.media.scenes import Scene, Text, scene
 
-RED, YELLOW, BLUE = "ff6242", "f9ed32", "99ccff"   # MPF: named_colors
+from ..base.theme import CREAM, GOLD, ORANGE, RED, backdrop  # the cabinet's colors
+
 SCROLL_SECONDS = 10      # MPF: wide_scroll_left, from x 4200 to -4200
 START, END = 2.2, -2.2   # one and a bit display widths either side of the middle
 
@@ -16,11 +17,12 @@ def base():
     game_over = Text("GAME OVER", y=0.65, size=0.17, color=RED)
 
     return Scene(
+        backdrop(),
         game_over.blinks(every=0.5, fade=True),
-        Text("{players[1].score:02,}", x=0.05, y=0.9, size=0.1, color=YELLOW, anchor="left"),
-        Text("{players[2].score:02,}", x=0.95, y=0.9, size=0.1, color=YELLOW, anchor="right"),
-        Text("{players[3].score:02,}", x=0.05, y=0.1, size=0.1, color=YELLOW, anchor="left"),
-        Text("{players[4].score:02,}", x=0.95, y=0.1, size=0.1, color=YELLOW, anchor="right"),
+        Text("{players[1].score:02,}", x=0.05, y=0.9, size=0.1, color=CREAM, anchor="left"),
+        Text("{players[2].score:02,}", x=0.95, y=0.9, size=0.1, color=CREAM, anchor="right"),
+        Text("{players[3].score:02,}", x=0.05, y=0.1, size=0.1, color=CREAM, anchor="left"),
+        Text("{players[4].score:02,}", x=0.95, y=0.1, size=0.1, color=CREAM, anchor="right"),
     )
 
 
@@ -37,7 +39,7 @@ def grand_champion():
         "{high_score.score1_name}: {high_score.score1_value:02,}"
     )
 
-    return _scroll(champion, 0.19, BLUE, y=0.42)
+    return _scroll(champion, 0.19, GOLD, y=0.42)
 
 
 @scene
@@ -47,7 +49,7 @@ def high_scores():
         for i in range(2, 6)
     ]
 
-    return _scroll("   ".join(entries), 0.14, BLUE)
+    return _scroll("   ".join(entries), 0.14, GOLD)
 
 
 @scene
@@ -58,14 +60,14 @@ def multiball_champions():
         for i in (1, 2)
     ]
 
-    return _scroll("      ".join(entries), 0.15, BLUE)
+    return _scroll("      ".join(entries), 0.15, GOLD)
 
 
 @scene
 def credits():
     thanks = "Saved by Pinball Plaid & Death Save Pinball Cult. Music by Flannel. SFX by Raphael."
 
-    return _scroll(thanks, 0.125, RED)
+    return _scroll(thanks, 0.125, ORANGE)
 
 
 SCROLLS = (grand_champion, high_scores, multiball_champions, credits)

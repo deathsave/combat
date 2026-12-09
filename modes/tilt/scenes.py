@@ -2,12 +2,12 @@
 
 from vukery.media.scenes import Scene, Text, scene
 
-RED, BLUE = "ff6242", "99ccff"   # MPF: named_colors
+from ..base.theme import CREAM, RED, backdrop  # the cabinet's colors
 
 
 @scene
 def pericolo():
-    return Scene(Text("Pericolo!", size=0.25, color=RED))
+    return Scene(backdrop(), Text("Pericolo!", size=0.25, color=RED))
 
 
 @scene
@@ -17,11 +17,11 @@ def attenzione():
         Text("pericolo!", y=0.3, size=0.4, color=RED),
     ).placed(height=0.5)
 
-    return Scene(warning.blinks(every=0.25, fade=True))   # MPF: pulsate_fast
+    return Scene(backdrop(), warning.blinks(every=0.25, fade=True))   # MPF: pulsate_fast
 
 
 @scene
 def tilt():
-    tilted = Text("TILT", size=0.33, color=BLUE)
+    tilted = Text("TILT", size=0.33, color=CREAM)
 
-    return Scene(tilted.blinks(every=0.5, fade=True))     # MPF: pulsate_slow
+    return Scene(backdrop(), tilted.blinks(every=0.5, fade=True))     # MPF: pulsate_slow

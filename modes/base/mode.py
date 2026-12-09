@@ -6,6 +6,7 @@ the initialize mode's drop target reset at the start of each ball.
 
 from vukery import Mode, on
 
+from .badges import Badges  # the features running, along the top of the score
 from .scenes import score, shoot_again
 from .shoot_again import ShootAgain  # the ball save's light, screen and callout
 from .sounds import BaseSounds  # the music and a sound per target, in a file next to this one
@@ -13,7 +14,7 @@ from .sounds import BaseSounds  # the music and a sound per target, in a file ne
 BOMBS = 5  # one switch (s_drop_target) for all five B.O.M.B.S. drop targets
 
 
-class Base(ShootAgain, BaseSounds, Mode):
+class Base(Badges, ShootAgain, BaseSounds, Mode):
     priority = 100
     start_on = "ball_started"
 
@@ -50,6 +51,7 @@ class Base(ShootAgain, BaseSounds, Mode):
         self.bombs_left = BOMBS
         self.machine.coils["c_drop_target"].pulse()   # stand the drop targets up for the new ball
 
+        self.light_badges()
         self.show_scene(score)
         # the missile light pulses red to yellow (hole_score_collect.yaml)
         self.play_show("hole_score_collect")

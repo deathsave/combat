@@ -6,7 +6,7 @@ fractions of it (x=-1.0 is one display's width left of center).
 
 from vukery.media.scenes import Scene, Text, scene
 
-RED, YELLOW, BLUE = "ff6242", "f9ed32", "99ccff"   # MPF: named_colors
+from ..base.theme import CREAM, GOLD, RED, backdrop  # the cabinet's colors
 
 
 @scene
@@ -16,12 +16,13 @@ def title():
 
     # MPF: the company widget, two lines that pulsate_slow together, so one scene that blinks
     company = Scene(
-        Text("Pinball Plaid and the", y=0.75, size=0.5, color=BLUE),
-        Text("Death Save Pinball Cult", y=0.25, size=0.5, color=BLUE),
+        Text("Pinball Plaid and the", y=0.75, size=0.5, color=CREAM),
+        Text("Death Save Pinball Cult", y=0.25, size=0.5, color=CREAM),
     ).placed(y=0.16, height=0.28)
 
     return Scene(
+        backdrop(),
         name.moves(x=1.44, seconds=4, repeat=True),
-        Text("Saved by:", y=0.477, size=0.167, color=YELLOW),
+        Text("Saved by:", y=0.477, size=0.167, color=GOLD),
         company.blinks(every=0.5, fade=True),
     )

@@ -2,25 +2,29 @@
 
 from vukery.media.scenes import Scene, Text, scene
 
+from ..base.theme import CREAM, GOLD, ORANGE, PINK, SKY, backdrop  # the cabinet's colors
+
 
 @scene
 def enter_initials():
-    initials = Text("{high_score.initials}", y=0.2, size=0.1, color="ff00ff")
+    initials = Text("{high_score.initials}", y=0.2, size=0.1, color=PINK)
 
     return Scene(
-        Text("MARINAIO {high_score.player}", y=0.9, size=0.1, color="ffff00"),
-        Text("{high_score.award}", y=0.7, size=0.1, color="f0f0f0"),
-        Text("<  {high_score.letter}  >", y=0.5, size=0.1, color="ff0000"),   # MPF: the text_input
+        backdrop(),
+        Text("MARINAIO {high_score.player}", y=0.9, size=0.1, color=GOLD),
+        Text("{high_score.award}", y=0.7, size=0.1, color=CREAM),
+        Text("<  {high_score.letter}  >", y=0.5, size=0.1, color=ORANGE),   # MPF: the text_input
         initials.blinks(every=0.3, fade=True),
     )
 
 
 @scene
 def award():
-    name = Text("{high_score.name}", y=0.8, size=0.19, color="00ff00")
+    name = Text("{high_score.name}", y=0.8, size=0.19, color=GOLD)
 
     return Scene(
+        backdrop(),
         name.blinks(every=0.05),
-        Text("{high_score.value:02,}", y=0.5, size=0.19, color="4040ff"),
-        Text("{high_score.award}", y=0.2, size=0.19, color="0000ff"),
+        Text("{high_score.value:02,}", y=0.5, size=0.19, color=CREAM),
+        Text("{high_score.award}", y=0.2, size=0.19, color=SKY),
     )
