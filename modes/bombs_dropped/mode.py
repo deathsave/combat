@@ -11,6 +11,8 @@ multiball, they have to be hit again.
 
 from vukery import Mode, Score, on
 
+from .scenes import SECONDS, bombs_away
+
 LIT = "ff0000"
 GUN_CALLOUT = 5.0   # seconds in: special_bombs starts at 2 and lasts 2.9
 
@@ -19,6 +21,8 @@ class BombsDropped(Mode):
     priority = 125
     start_on = "bombs_complete"     # posted by base
     stop_on = ("s_stationary_special_active", "mode_multiball_stopped")
+
+    scenes = (bombs_away,)
 
     scoring = {
         "s_stationary_special": Score(20000, block=True),
@@ -30,6 +34,8 @@ class BombsDropped(Mode):
         for name in ("l_special", "l_bonus_ball_1", "l_bonus_ball_2"):
             self.machine.lights[name].color(LIT)
 
+        self.show_scene(bombs_away)   # over base's score, until the bombs have fallen
+        self.delay("bombs_away", SECONDS, lambda: self.remove_scene(bombs_away))
         self.play_show("laser_bombs", loops=1)   # laser_bombs.yaml: the laser sweeps, twice
         self.play_sound("laser_bombs_sfx")
         self.play_sound("special_bombs", delay=2.0)   # the callout

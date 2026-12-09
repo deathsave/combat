@@ -1,25 +1,47 @@
 """The badges along the top of the score: the features running now, lit like the playfield's
 inserts.
 
-Each feature has its own place (FLASH SCORE, LASER BOMBS, MULTIBALL, BONUS X10), dark while
-it's off and lit in its color while it's on. They're published for the score scene as
-{base.badge_<feature>}, with _color (the badge) and _text (its letters).
+Each feature has its own place, dark while it's off and lit while it's on. A
+badge can flash between two colors and say something else while it's lit:
+flash score flashes white and blue, "HIT THE FLASHING POPS".
+
+Each badge is two plates in the same place, the second blinking over the
+first; a badge that doesn't flash has the same plate twice. They're published
+for the score scene as {base.badge_<feature>_<plate>_label}, _color and _text,
+the plates being "steady" and "flash".
 """
+
+from dataclasses import dataclass
 
 from vukery import on
 
-from .theme import GOLD, NAVY, ORANGE, PINK, RED
+from .theme import BLUE, GOLD, INK, PINK, RED, WHITE
 
-# feature → its label and its color, lit
+DARK, DIM = "232b5e", "59609a"   # an unlit badge, and its letters
+
+
+@dataclass(frozen=True)
+class Badge:
+    label: str
+    colors: tuple[str, ...]      # lit: one color, or two to flash between
+    lit: str | None = None       # what it says lit, if not its label
+    width: float = 1.0           # its share of the row
+
+
 BADGES = {
-    "flash_score": ("FLASH SCORE", GOLD),
-    "laser_bombs": ("LASER BOMBS", RED),
-    "multiball": ("MULTIBALL", PINK),
-    "bonus_x10": ("BONUS X10", ORANGE),
+    "flash_score": Badge("FLASH SCORE", (WHITE, BLUE), lit="HIT THE FLASHING POPS", width=1.4),
+    "laser_bombs": Badge("LASER BOMBS", (RED,)),
+    "multiball": Badge("MULTIBALL", (PINK,)),
+    "bonus_x10": Badge("BONUS X10", (GOLD,)),
 }
 # the modes that are features: laser bombs is the bombs_dropped mode
 MODES = {"flash_score": "flash_score", "laser_bombs": "bombs_dropped", "multiball": "multiball"}
-DARK, DIM = "1d2675", "5a63a8"   # an unlit badge, and its letters
+PLATES = ("steady", "flash")
+
+
+def text_on(color):
+    """The letters on a lit plate: white on the blue, ink on the rest."""
+    return WHITE if color == BLUE else INK
 
 
 class Badges:
@@ -58,11 +80,16 @@ class Badges:
 
     def _publish_badges(self):
         values = {}
-        for feature, (label, color) in BADGES.items():
+        for feature, badge in BADGES.items():
             lit = self.lit[feature]
-            values |= {
-                f"badge_{feature}": label,
-                f"badge_{feature}_color": color if lit else DARK,
-                f"badge_{feature}_text": NAVY if lit else DIM,
-            }
+            label = (badge.lit or badge.label) if lit else badge.label
+            # a steady badge is the same plate twice
+            colors = badge.colors * 2
+
+            for plate, color in zip(PLATES, colors, strict=False):
+                values |= {
+                    f"badge_{feature}_{plate}_label": label,
+                    f"badge_{feature}_{plate}_color": color if lit else DARK,
+                    f"badge_{feature}_{plate}_text": text_on(color) if lit else DIM,
+                }
         self.publish(**values)

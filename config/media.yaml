@@ -7,7 +7,7 @@ displays:
     height: 720
 
 media:
-  font: Quicksand
+  font: BebasNeue-Regular       # assets/fonts: 70s poster caps, like the playfield's lettering (OFL)
 
 sound_system:
   buffer: 384

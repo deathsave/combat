@@ -3,11 +3,11 @@ cabinet's colors (theme.py), with the features running along the top (badges.py)
 
 from vukery.media.scenes import Scene, Text, scene
 
-from .badges import BADGES
+from .badges import BADGES, PLATES
 from .theme import CREAM, GOLD, ORANGE, SKY, backdrop
 
 # the badges' row, between the top corners' scores
-BADGES_LEFT, BADGES_RIGHT, BADGES_Y = 0.22, 0.78, 0.9
+BADGES_LEFT, BADGES_RIGHT, BADGES_Y = 0.2, 0.8, 0.9
 
 
 def corner_scores():
@@ -21,22 +21,29 @@ def corner_scores():
 
 
 def badges():
-    """A badge for each feature, in its place: lit while it runs (badges.py)."""
-    step = (BADGES_RIGHT - BADGES_LEFT) / len(BADGES)
+    """A badge for each feature, in its place: lit while it runs, and some flash (badges.py).
 
-    def badge(i, feature):
-        value = f"base.badge_{feature}"
-        label = Text(f"{{{value}}}", size=0.36, color=f"{{{value}_text}}")
-        plate = Scene(label, background=f"{{{value}_color}}")
+    Two plates each, the flash plate blinking over the steady one."""
+    row = BADGES_RIGHT - BADGES_LEFT
+    unit = row / sum(badge.width for badge in BADGES.values())
+    placed = []
+    left = BADGES_LEFT
 
-        return plate.placed(
-            x=BADGES_LEFT + step * (i + 0.5),
-            y=BADGES_Y,
-            width=step * 0.95,
-            height=0.11,
+    for feature, badge in BADGES.items():
+        width = unit * badge.width
+        plates = []
+        for plate in PLATES:
+            value = f"base.badge_{feature}_{plate}"
+            label = Text(f"{{{value}_label}}", y=0.45, size=0.5, color=f"{{{value}_text}}")
+            plates.append(Scene(label, background=f"{{{value}_color}}"))
+        steady, flash = (
+            plate.placed(x=left + width / 2, y=BADGES_Y, width=width * 0.95, height=0.11)
+            for plate in plates
         )
 
-    return tuple(badge(i, feature) for i, feature in enumerate(BADGES))
+        placed += [steady, flash.blinks(every=0.25)]
+        left += width
+    return tuple(placed)
 
 
 @scene

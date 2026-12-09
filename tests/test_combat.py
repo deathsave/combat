@@ -10,7 +10,9 @@ import pytest
 from vukery.testing import GameRig, expect
 
 GAME = Path(__file__).parents[1]
-BADGES = ["FLASH SCORE", "LASER BOMBS", "MULTIBALL", "BONUS X10"]   # along the top of the score
+# along the top of the score: each badge twice, a steady plate and one that flashes over it
+LABELS = ("FLASH SCORE", "LASER BOMBS", "MULTIBALL", "BONUS X10")
+BADGES = [label for label in LABELS for _ in (1, 2)]
 
 
 @pytest.fixture
@@ -140,7 +142,7 @@ def describe_combat():
         def it_shows_each_players_score_in_a_corner(game):  # MPF: p1_score to p4_score
             game.start_game(players=2)
             game.switch("s_kicker_gun")   # 5,000 for player 1
-            expect(game.screen()[7:]).to_equal(["5,000", "00", "", ""])   # after the badges
+            expect(game.screen()[11:]).to_equal(["5,000", "00", "", ""])   # after the badges
 
     def describe_base_scoring():
         @pytest.mark.parametrize(("switch", "points"), [
@@ -280,6 +282,15 @@ def describe_combat():
             game.switch("s_drop_target")
             expect(game.mode("bombs_dropped")).to_be_running()
 
+        def it_drops_a_stick_of_bombs_across_the_score_as_it_starts(game):
+            game.start_game()
+            game.switch("s_drop_target_reset")
+            expect(game.scene()).to_equal("bombs_away")
+            expect(game.images().count("bomb")).to_equal(5)
+
+            game.advance(3)
+            expect(game.scene()).to_equal("score")
+
         def it_starts_from_the_drop_target_reset_switch_too(game):
             game.start_game()
             game.switch("s_drop_target_reset")
@@ -327,30 +338,39 @@ def describe_combat():
             expect(_color(game, "l_bonus_ball_1")).to_equal(OFF)
 
     def describe_badges():   # new: the features running, along the top of the score
-        def _badge(game, feature):
-            return game.display.values["base"][f"badge_{feature}_color"]
+        def _badge(game, feature, plate="steady", part="color"):
+            return game.display.values["base"][f"badge_{feature}_{plate}_{part}"]
 
         def it_starts_each_ball_with_every_badge_dark(game):
             _plunged(game)
             for feature in ("flash_score", "laser_bombs", "multiball", "bonus_x10"):
-                expect(_badge(game, feature)).to_equal("1d2675")
+                expect(_badge(game, feature)).to_equal("232b5e")
+
+        def it_flashes_flash_score_white_and_blue_and_says_to_hit_the_pops(game):
+            _plunged(game)
+            expect(_badge(game, "flash_score", part="label")).to_equal("FLASH SCORE")
+            game.switch("s_kicker_missile")   # starts flash score
+
+            expect(_badge(game, "flash_score", part="label")).to_equal("HIT THE FLASHING POPS")
+            expect(_badge(game, "flash_score", "steady")).to_equal("f4ecd8")
+            expect(_badge(game, "flash_score", "flash")).to_equal("2c4a9e")
 
         def it_lights_laser_bombs_while_it_runs(game):
             _plunged(game)
             game.switch("s_drop_target_reset")
-            expect(_badge(game, "laser_bombs")).to_equal("e8332a")
+            expect(_badge(game, "laser_bombs")).to_equal("c9402f")
 
             game.switch("s_stationary_special")   # ends laser bombs
-            expect(_badge(game, "laser_bombs")).to_equal("1d2675")
+            expect(_badge(game, "laser_bombs")).to_equal("232b5e")
 
         def it_lights_the_bonus_multiplier_for_the_rest_of_the_ball(game):
             _plunged(game)
             game.switch("s_kicker_gun")
-            expect(_badge(game, "bonus_x10")).to_equal("ff6a2b")
+            expect(_badge(game, "bonus_x10")).to_equal("e9b23c")
 
             game.advance(5)   # the gun kicks the ball back out
             _lose_ball(game)
-            expect(_badge(game, "bonus_x10")).to_equal("1d2675")
+            expect(_badge(game, "bonus_x10")).to_equal("232b5e")
 
     def describe_score_levels():
         def it_awards_an_extra_ball_and_fires_the_knocker_at_250000(game):

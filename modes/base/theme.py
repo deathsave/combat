@@ -1,19 +1,23 @@
-"""COMBAT's look on the backbox display: the cabinet's and the apron's colors.
+"""COMBAT's look on the backbox display: a 1976 Zaccaria's cabinet and apron, as faded print.
 
-The apron's navy behind everything, with the cabinet's sunburst
-(assets/images/sunburst.png, from scripts/sunburst.py); cream, gold and the
-cabinet's orange-red for text, as on the side art and the playfield.
+The apron's navy behind everything, with the cabinet's sunburst as a
+halftone print (assets/images/sunburst.jpg, from scripts/sunburst.py); old
+white, cream, mustard and the cabinet's orange-red for text, and condensed
+poster caps (Bebas Neue, in assets/fonts) like the playfield's lettering.
 """
 
 from vukery.media.scenes import Image
 
-NAVY = "141c6e"        # the apron
-CREAM = "f6e3c4"       # the cabinet's paint
-GOLD = "ffc928"        # the playfield's explosions
-ORANGE = "ff6a2b"      # the sunburst's rays
-RED = "e8332a"         # the cabinet's red
-PINK = "ff5fa2"        # the playfield's sunset (SPECIAL)
-SKY = "8fc4ff"         # the playfield's sky
+NAVY = "1c2350"        # the apron
+INK = "16162a"         # the outlines on the playfield's art
+WHITE = "f4ecd8"       # an old white
+CREAM = "efdcb4"       # the cabinet's paint
+GOLD = "e9b23c"        # the playfield's explosions, faded to mustard
+ORANGE = "dd6a33"      # the sunburst's rays
+RED = "c9402f"         # the cabinet's red
+BLUE = "2c4a9e"        # the sea
+PINK = "d9688f"        # the playfield's sunset (SPECIAL)
+SKY = "93b4d6"         # the playfield's sky
 
 
 def backdrop():
