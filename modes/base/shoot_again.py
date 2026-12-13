@@ -3,7 +3,7 @@
 The playfield says "SAME PLAYER SHOOTS AGAIN when lit": the light blinks while the
 ball save runs, and stays on while the player has an extra ball to come. A saved ball
 gets "Torna in battaglia sailor!"; an extra ball, its own callout, whoever awarded it
-(a replay, or laser bombs' outlanes and special). A replay knocks, too.
+(a replay, the bonus ball, or laser bombs' special). A replay knocks, too.
 
 MPF: the initialize mode's show_player and widget_player on the default ball
 save's events, and base's sound_player. The ball save itself is the

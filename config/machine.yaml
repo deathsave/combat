@@ -10,5 +10,5 @@ modes:                          # vukery's optional built-in modes, which run on
   - tilt                        # vukery's, with COMBAT's timing and screens (modes/tilt/)
                                 # COMBAT's own modes need no entry: every folder in modes/ is one
                                 # (start_screen, base, hole_score, flash_score, bombs_dropped,
-                                # cluster_bombs, explosion_bonus, multiball,
+                                # cluster_bombs, explosion_bonus, bonus_ball, multiball,
                                 # game_sounds, game_over). Attract and game are built in.

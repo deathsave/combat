@@ -4,8 +4,7 @@ MPF: the multiball mode. During laser bombs (bombs_dropped), the gun locks
 the ball (the gun_multi ball hold, config/game.yaml); that starts this
 mode, and the multi_bombs multiball serves a second ball to the shooter
 lane. Once it's plunged and hits a playfield switch, the gun lets the
-locked ball go. Laser bombs ends then, so no extra ball is awarded during
-multiball.
+locked ball go. Laser bombs ends then, so there's no special during multiball.
 
 - The bumpers and the spinner score 10 times as much, the rest twice (MPF: |block over
   base), and it all counts toward multiball_score, its own high score table.

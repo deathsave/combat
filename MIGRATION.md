@@ -49,31 +49,34 @@ branch's first commit.
 | `initialize`: drop target reset at ball start | mode `base` | pulses `c_drop_target` as each ball starts |
 | `initialize`: `spins` and `hole_score` counters, lane `light_player`; `hole_score` mode | mode `hole_score` | advance by inlanes, the target, every 5 spins; up to 10; lane colors; collect 50 / 500 / 5,000 / 50,000 |
 | `flash_score` | mode `flash_score` | 15 s; bumpers and spinner 1,000 instead of 100; spinner light; the `bumper_chase` show (new: one ring chases while the other two blink, in turn; MPF flashed all three with `bumper_flash`; the 72 ring LEDs are three light groups) |
-| `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends. More in [Matching the playfield](#matching-the-playfield) |
+| `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red light; drop targets reset when it ends. More in [Matching the playfield](#matching-the-playfield) |
 | `initialize`: `track_score_levels` (an extra ball at 250,000) | vukery's built-in `Replay`, customized in `modes/replay/` | new: an extra ball and the knocker at the replay score, once per game. It starts at 290,000, as on Zaccaria's card, and sets itself (the `replay_auto` setting) |
 | `cluster_bombs_a`, `cluster_bombs_b` | mode `cluster_bombs` | one mode taking turns: cluster A (top rollovers 1, 4, 7) then B (2, 3, 5, 6), 8 s each, all ball; lit ones orange, 5,000 instead of 500, posting MPF's `cluster_a_advance_bonus_hit` / `cluster_b_…` for the explosion bonus; the other cluster's fire a near gunshot |
 | `initialize`: the `explosion_bonus` counter and `explosion_bonus_advance` show; `explosion_bonus`, `explosion_multiplier` | mode `explosion_bonus` | the advance target and lit cluster bombs count 1 to 11; the explosion lights show it (the show's steps, in code: white behind, the newest blue); the gun lights the multiplier (red, 10x) for the ball; (count − 1) × 1,000 added as the ball ends, not after a tilt |
 | (none: COMBAT had no service mode) | vukery's built-in `Maintenance`, customized in `modes/maintenance/` | new: start + both flippers, held, between games (production only). The switch, coil and light tests; adjustments (volume, balls per game, warnings to tilt, free play, the resets); audits (games, balls, play time, high scores). The switch test plays `bullet_ping_pool` as each switch closes |
-| `tests/` | `tests/test_combat.py` | 153 specs for everything above; `vuk you` |
+| `tests/` | `tests/test_combat.py` | 157 specs for everything above; `vuk you` |
 
 ## Matching the playfield
 
 What's printed on the playfield is what the game does. These are new here, from photos of the
-playfield and of Zaccaria's instruction card:
+playfield and Zaccaria's instruction card ([Inkochnito](https://www.inkochnito.nl)'s reproduction):
 
 | Printed | Now | Before, and in MPF |
 |---|---|---|
-| "BONUS BALL 10,000 points when lit" (outlanes) | lit during laser bombs until one is hit, once per game: 10,000 and an extra ball | 1,000; lit again by later laser bombs, with no ball to win |
+| "BONUS BALL 10,000 points when lit" (outlanes) | mode `bonus_ball`: a full missile lane lights one, as on the card. It's 10,000 and an extra ball, once per game, and the slingshots move it from side to side | laser bombs lit both: 1,000, and an extra ball once per game |
 | "5,000 POINTS and X10 BONUS SCORE VALUE" (gun) | always 5,000 | 0 during laser bombs |
 | "BALL LEAVING HOLE" / "GUN SCORES FLASH SCORE ON BUMPERS" | each one starts the 15 s over | one while it ran did nothing |
 | "SAME PLAYER SHOOTS AGAIN when lit" | also lit while the player has an extra ball | the ball save only |
 | "SPECIAL when lit" (card: "gives 1 bonus ball") | 20,000, and an extra ball the first time each game | 20,000 |
 
-Two things are as they were. The spinner advances the missile every 5 spins ("ADVANCE HOLE SCORE"
-doesn't say how many): a good spin is 20 or more. And laser bombs lights the outlanes: the card seems
-to say the full missile lane did, but the photo is too blurry to be sure.
+Where the two leave something open, or disagree:
 
-The card says 5 balls on one machine and 3 on another. It's 3 here, and the operator can set 5.
+- **The spinner** advances the missile every 5 spins, as in MPF. The card says it "advances the
+  lights", not how often, and a good spin is 20 or more.
+- **What moves the lit outlane** isn't on the card ("light alternately"): the slingshots do here.
+- **A full lane** pays the playfield's 50,000. The card says 5,000.
+- **Balls per game:** there are cards for 3 and for 5. It's 3 here, and the operator can set 5.
+- **A match** ("matching last number gives 1 replay") isn't in the game.
 
 ## What's left out, and why
 

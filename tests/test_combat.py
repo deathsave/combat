@@ -315,11 +315,10 @@ def describe_combat():
             game.switch("s_drop_target")
             expect(game.player.score).to_equal(5000 + 10000)
 
-        def it_lights_the_special_and_both_outlanes_red(game):
+        def it_lights_the_special_red(game):
             game.start_game()
             _drop_all(game)
-            for light in ("l_special", "l_bonus_ball_1", "l_bonus_ball_2"):
-                expect(_color(game, light)).to_equal((255, 0, 0))
+            expect(_color(game, "l_special")).to_equal((255, 0, 0))
 
         def it_scores_20000_for_the_torpedo_and_ends(game):
             game.start_game()
@@ -342,33 +341,6 @@ def describe_combat():
             game.switch("s_drop_target", times=5)
             expect(game.mode("bombs_dropped")).to_be_running()
 
-        # the playfield: "BONUS BALL 10,000 points when lit"
-        @pytest.mark.parametrize("outlane", ["s_rollover_bonus_ball_1", "s_rollover_bonus_ball_2"])
-        def it_scores_10000_and_a_bonus_ball_for_a_lit_outlane(game, outlane):
-            game.start_game()
-            _drop_all(game)
-            game.switch(outlane)
-            expect(game.player.score).to_equal(5000 + 10000)
-            expect(game.player.extra_balls).to_equal(1)
-            for light in ("l_bonus_ball_1", "l_bonus_ball_2"):
-                expect(_color(game, light)).to_equal(OFF)
-
-        def it_lights_the_outlanes_once_per_game(game):
-            game.start_game()
-            _drop_all(game)
-            game.switch("s_rollover_bonus_ball_1")
-            game.switch("s_rollover_bonus_ball_2")              # out: base's 1,000
-            expect(game.player.score).to_equal(5000 + 10000 + 1000)
-
-            game.machine.modes["bombs_dropped"].stop()
-            game.advance()
-            _drop_all(game)
-            expect(game.mode("bombs_dropped")).to_be_running()
-            expect(_color(game, "l_special")).to_equal((255, 0, 0))
-            expect(_color(game, "l_bonus_ball_1")).to_equal(OFF)
-            game.switch("s_rollover_bonus_ball_1")
-            expect(game.player.extra_balls).to_equal(1)
-
         # Zaccaria's instruction card: the red target, lit, gives a bonus ball
         def it_awards_a_bonus_ball_for_the_first_torpedo_of_the_game(game):
             game.start_game()
@@ -385,6 +357,79 @@ def describe_combat():
             expect(game.mode("multiball")).to_be_running()
             expect(game.player.score).to_equal(5000 + 5000)
             expect(_color(game, "l_bonus_multiplier")).to_equal((255, 0, 0))
+
+    # the playfield: "BONUS BALL 10,000 points when lit"; the instruction card: a full missile lane
+    # lights them, alternately
+    def describe_bonus_ball():
+        RED = (255, 0, 0)
+
+        def _fill_the_lane(game):
+            game.switch("s_stationary_advance_hole_score", times=10)
+
+        def _outlanes(game):
+            return [_color(game, "l_bonus_ball_1"), _color(game, "l_bonus_ball_2")]
+
+        def it_lights_an_outlane_once_the_missile_lane_is_full(game):
+            game.start_game()
+            game.switch("s_stationary_advance_hole_score", times=9)
+            expect(_outlanes(game)).to_equal([OFF, OFF])
+            game.switch("s_stationary_advance_hole_score")
+            expect(_outlanes(game)).to_equal([RED, OFF])
+
+        def it_changes_sides_on_each_slingshot_hit(game):
+            game.start_game()
+            game.switch("s_slingshot_1")
+            expect(_outlanes(game)).to_equal([OFF, OFF])          # not lit yet
+            _fill_the_lane(game)
+            game.switch("s_slingshot_1")
+            expect(_outlanes(game)).to_equal([OFF, RED])
+            game.switch("s_slingshot_2")
+            expect(_outlanes(game)).to_equal([RED, OFF])
+
+        def it_scores_10000_and_a_bonus_ball_on_the_lit_one(game):
+            game.start_game()
+            _fill_the_lane(game)
+            score = game.player.score
+            game.switch("s_rollover_bonus_ball_2")                # the other one: base's 1,000
+            expect(game.player.score - score).to_equal(1000)
+            expect(game.player.extra_balls).to_equal(0)
+
+            game.switch("s_rollover_bonus_ball_1")
+            expect(game.player.score - score).to_equal(11_000)
+            expect(game.player.extra_balls).to_equal(1)
+            expect(_outlanes(game)).to_equal([OFF, OFF])
+
+        def it_stays_lit_after_the_missile_until_the_ball_ends(game):
+            _plunged(game)
+            _fill_the_lane(game)
+            game.switch("s_kicker_missile")
+            game.advance(2)
+            expect(_outlanes(game)).to_equal([RED, OFF])
+            _lose_ball(game)
+            expect(_outlanes(game)).to_equal([OFF, OFF])
+
+        def it_is_once_per_game(game):
+            game.start_game()
+            _fill_the_lane(game)
+            game.switch("s_rollover_bonus_ball_1")
+            game.switch("s_kicker_missile")                       # the lane starts over
+            _fill_the_lane(game)
+            expect(_outlanes(game)).to_equal([OFF, OFF])
+
+        def it_isnt_lit_by_laser_bombs(game):
+            game.start_game()
+            game.switch("s_drop_target", times=5)
+            expect(game.mode("bombs_dropped")).to_be_running()
+            expect(_outlanes(game)).to_equal([OFF, OFF])
+
+        def it_is_10000_in_multiball_too(game):
+            _plunged(game)
+            _fill_the_lane(game)
+            game.machine.modes["multiball"].start()
+            game.advance(0.1)
+            score = game.player.score
+            game.switch("s_rollover_bonus_ball_1")
+            expect(game.player.score - score).to_equal(10_000)
 
     def describe_badges():   # new: the features running, along the top of the score
         def _badge(game, feature, plate="steady", part="color"):
@@ -828,9 +873,9 @@ def describe_combat():
                 expect(game).to_have_played("extra_ball", times=1)
 
             def it_calls_out_the_outlane_extra_ball_once(game):
-                _laser_bombs(game)
-                game.switch("s_rollover_bonus_ball_1")
-                game.switch("s_rollover_bonus_ball_2")
+                game.start_game()
+                game.switch("s_rollover_advance_hole_1", times=10)   # a full missile lane
+                game.switch("s_rollover_bonus_ball_1", times=2)
                 expect(game).to_have_played("extra_ball", times=1)
 
             def it_says_to_shoot_the_gun_after_the_laser_bombs_callout(game):

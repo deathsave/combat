@@ -48,7 +48,6 @@ games, hold both flippers and start, then ADJUSTMENTS, BALLS PER GAME.
 * Fire 'Laser-guided' Torpedo (special) which:
   * Inflicts significant damage (scores 20k, and a bonus ball the first time each game)
   * Gives up our position (forfeit 10x bombs multiplier)
-* Roll over a lit outlane for 10k and a bonus ball (once per game)
 
 ### Missile Launch (Hole Score Bonus)
 
@@ -85,6 +84,9 @@ Fuel up the missile and launch it!
 
 ![Fully lit: 50,000](images/screens/missile-ready.jpg)
 
+Filling the lane also lights an outlane: 10,000 and a bonus ball, once per game. It stays lit for the
+rest of the ball, and changes sides each time a slingshot fires.
+
 ### Explosion (End of Ball) Bonus
 
 ![Explosion Bonus](https://github.com/deathsave/combat/raw/main/docs/explosion-bonus.png)
@@ -110,7 +112,7 @@ Collected at end of ball, unless you tilt.
 **How to get it:**
 
 * Extra Ball, each once per game:
-  * Roll over a lit outlane during Laser-guided Bombs
+  * Roll over the lit outlane, after filling the missile lane
   * Hit the lit 'Special' during Laser-guided Bombs
 * Replay: pass the replay score for an extra ball, once per game. It starts at 290,000, then goes up
   or down a tenth every 50 players, so that about 1 in 10 earns one

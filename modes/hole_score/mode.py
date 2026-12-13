@@ -67,6 +67,7 @@ class HoleScore(Progress, Mode):
 
             if self.player.hole_score_count == MAX:
                 self.play_sound("hole_score_full")   # the callout: ready to launch
+                self.post("hole_score_full")         # lights the bonus ball (modes/bonus_ball/)
 
     @on.switch("s_spinner")
     def spin(self):
