@@ -18,7 +18,7 @@ GAME = Path(__file__).parents[1]
 OUT = GAME / "docs" / "images" / "screens"
 DISPLAY, WIDTH, HEIGHT = "dmd", 640, 240          # the docs show them this wide
 MOMENTS = {}
-MOVING = ("attract", "laser-bombs")      # taken at once: what moves would be gone
+MOVING = ("attract", "laser-bombs", "missile-launch")      # taken at once: what moves would be gone
 
 
 def moment(function):
@@ -95,6 +95,13 @@ def missile(game):
 def missile_ready(game):
     play(game, score=48_100)
     hit(game, *["s_stationary_advance_hole_score"] * 10)
+
+
+@moment
+def missile_launch(game):
+    play(game, score=48_100)
+    hit(game, *["s_stationary_advance_hole_score"] * 10, "s_kicker_missile")
+    game.advance(0.5)
 
 
 @moment

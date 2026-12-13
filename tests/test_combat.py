@@ -271,6 +271,22 @@ def describe_combat():
             game.switch("s_kicker_missile")
             expect(game.player.score).to_equal(advances * 100 + points)
 
+        @pytest.mark.parametrize("advances", [7, 10])
+        def it_flies_the_missile_over_the_score_for_a_big_one(game, advances):
+            game.start_game()
+            game.switch("s_rollover_advance_hole_1", times=advances)
+            game.switch("s_kicker_missile")
+            expect(game.scene()).to_equal("missile_away")
+            expect(game.images()).to_contain("missile")
+
+            game.advance(2)
+            expect(game.scene()).to_equal("score")
+
+        def it_stays_on_the_ground_for_a_small_one(game):
+            game.start_game()
+            game.switch("s_kicker_missile")
+            expect(game.scene()).to_equal("score")
+
         def it_starts_over_after_collecting(game):
             game.start_game()
             game.switch("s_rollover_advance_hole_1", times=5)

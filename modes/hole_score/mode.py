@@ -19,7 +19,7 @@ from vukery import Mode, on
 
 from ..base import theme  # the slide's colors (the lanes' are below)
 from ..base.progress import Progress
-from .scenes import missile_progress
+from .scenes import FLIGHT_SECONDS, missile_away, missile_progress
 
 MAX = 10
 SPINS_PER_ADVANCE = 5
@@ -45,7 +45,7 @@ class HoleScore(Progress, Mode):
     priority = 125
     start_on = "ball_started"   # the count starts over every ball
 
-    scenes = (missile_progress,)
+    scenes = (missile_progress, missile_away)
 
     def mode_start(self, **_):
         self.spins = 0
@@ -86,15 +86,22 @@ class HoleScore(Progress, Mode):
         self.score(points, "s_kicker_missile")
         self.post(event, count=count)
 
-        # a big one (5,000 or 50,000): the callout, named for the event, and missile_launch.yaml,
-        # twice for the full 50,000. A small one is just game_sounds' missile_collect_sfx: the
-        # saucer's hit too often to call each one out.
+        # a big one (5,000 or 50,000): the missile flies over, with the callout (the event's name)
+        # and missile_launch.yaml, twice for the full 50,000. A small one is just game_sounds'
+        # missile_collect_sfx: the saucer's hit too often to call each one out.
         if points >= 5_000:
             self.play_sound(event, delay=0.5)
             self.play_show("missile_launch", loops=1 if count >= MAX else 0)
+            self._launch()
 
         self.player.hole_score_count = 0
         self.show_lanes()
+
+    def _launch(self):
+        """The missile flies over the score, instead of the progress slide if that's still up."""
+        self.remove_scene(missile_progress)
+        self.show_scene(missile_away)
+        self.delay("missile_away", FLIGHT_SECONDS, lambda: self.remove_scene(missile_away))
 
     def _show(self):
         """The progress slide: the lanes lit so far, and what the saucer pays now."""
