@@ -7,8 +7,8 @@ lane. Once it's plunged and hits a playfield switch, the gun lets the
 locked ball go. Laser bombs ends then, so no extra ball is awarded during
 multiball.
 
-- Everything scores 10 times as much (MPF: |block over base), and counts
-  toward multiball_score, its own high score table.
+- The bumpers and the spinner score 10 times as much, the rest twice (MPF: |block over
+  base), and it all counts toward multiball_score, its own high score table.
 - Its music replaces base's, the spinner is lit, everything flashes red and
   white as it starts, and the bumper rings turn like alarm beacons until it
   ends (MPF: the rings flashed blue, flash score's bumper_flash).

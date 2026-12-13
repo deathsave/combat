@@ -9,7 +9,7 @@ from vukery import Mode, on
 from .badges import Badges  # the features running, along the top of the score
 from .progress import Progress  # B.O.M.B.S. as it builds up
 from .scenes import bombs_progress, score, shoot_again
-from .shoot_again import ShootAgain  # the ball save's light, screen and callout
+from .shoot_again import ShootAgain  # its light, and the ball save's screen and callouts
 from .sounds import BaseSounds  # the music and a sound per target, in a file next to this one
 from .theme import RED
 
@@ -54,10 +54,14 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
         self.machine.coils["c_drop_target"].pulse()   # stand the drop targets up for the new ball
 
         self.light_badges()
+        self.light_shoot_again()   # an extra ball may be left from the last ball
         self.show_scene(score)
         # the missile light pulses red to yellow (hole_score_collect.yaml)
         self.play_show("hole_score_collect")
         self.start_music()
+
+    def mode_stop(self, **_):
+        self.machine.lights["l_shoots_again"].off()
 
     @on.switch("s_drop_target")
     def bomb_dropped(self):

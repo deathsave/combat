@@ -1,13 +1,16 @@
 Zaccaria Combat!
 ================
 
-[![Combat! Pinball](https://github.com/deathsave/combat/actions/workflows/python-app.yml/badge.svg)](https://github.com/deathsave/combat)
+[![Combat! Pinball](https://github.com/deathsave/combat/actions/workflows/specs.yml/badge.svg)](https://github.com/deathsave/combat/actions/workflows/specs.yml)
 
 ![The display between games](images/screens/attract.jpg)
 
 Brought back from the dead by [unrared](https://unrared.com/), Steve and Josiah. Rescued from the basement by Death Save Pinball Cult. Thanks to the guys at [FAST](http://fastpinballdev.gdsocial.com/) and the [Mission Pinball Project](https://github.com/missionpinball) for all the support.
 
 Learn more about this game [here on IPDB](http://www.ipdb.org/machine.cgi?id=3609).
+
+A game is 3 balls, for 1 to 4 players. The operator can make it 5 in the maintenance mode: between
+games, hold both flippers and start, then ADJUSTMENTS, BALLS PER GAME.
 
 ### Flash Score Hurry Up
 
@@ -17,15 +20,15 @@ Learn more about this game [here on IPDB](http://www.ipdb.org/machine.cgi?id=360
 
 **How to activate:**
 
-* Launch a missle (northwest saucer) OR
-* Fire the gun (northeast kicker)
+* Launch a missile (northwest saucer) OR
+* Fire the gun (northeast kicker): 5,000, and your explosion bonus is worth 10x
 
 **What it does:**
 
 * Pop Bumpers score 1,000
 * Spinner lights and also scores 1,000
 
-*Note: Mode is only active for 15 seconds*
+*Note: Mode is only active for 15 seconds. Another missile or gun starts them over.*
 
 ### Laser-guided Bombs
 
@@ -43,9 +46,9 @@ Learn more about this game [here on IPDB](http://www.ipdb.org/machine.cgi?id=360
 
 * Drop 'Laser-guided' bombs to score 10k
 * Fire 'Laser-guided' Torpedo (special) which:
-  * Inflicts significant damage (scores 20k)
+  * Inflicts significant damage (scores 20k, and a bonus ball the first time each game)
   * Gives up our position (forfeit 10x bombs multiplier)
-* Rolling over outlanes award extra ball
+* Roll over a lit outlane for 10k and a bonus ball (once per game)
 
 ### Missile Launch (Hole Score Bonus)
 
@@ -91,9 +94,12 @@ Fuel up the missile and launch it!
 **How to advance:**
 
 * Roll over Cluster Bombs (when lit) OR
-* Hit right-side 'Explosion Bonus' target
+* Hit right-side 'Advance Bonus' target
 
-Collected at end of ball.
+Each is worth 1,000, up to 10,000. Fire the gun (northeast kicker) to make it 10x for the rest of the
+ball: up to 100,000.
+
+Collected at end of ball, unless you tilt.
 
 ### Extra Ball / Ball Save
 
@@ -103,8 +109,13 @@ Collected at end of ball.
 
 **How to get it:**
 
-* Extra Ball: Exceed 250k points **for the first time**
-* Ball Saves: Roll over outlanes (when lit)
+* Extra Ball, each once per game:
+  * Exceed 250k points
+  * Roll over a lit outlane during Laser-guided Bombs
+  * Hit the lit 'Special' during Laser-guided Bombs
+* Ball Save: drain within 12 seconds of the plunge (once per ball)
+
+'Same Player Shoots Again' blinks during the ball save, and stays lit while you have an extra ball.
 
 ### Multiball
 
@@ -118,7 +129,7 @@ Collected at end of ball.
 **What is it:**
 
 * 2-ball Multiball
-* Flash score all day (Pop Bumpers score 1,000)
+* Flash score all day (Pop Bumpers and the spinner score 1,000)
 * Other targets score 2x
   * Exceptions:
     * Cluster bombs score normally

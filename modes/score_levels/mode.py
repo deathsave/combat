@@ -13,7 +13,5 @@ class ScoreLevels(Mode):
     def check(self, **_):
         if self.player.score_level == 0 and self.player.score >= EXTRA_BALL_SCORE:
             self.player.score_level = 1
-            self.player.extra_balls += 1
+            self.player.extra_balls += 1   # base calls it out (modes/base/shoot_again.py)
             self.machine.coils["c_knocker"].pulse()
-            self.play_sound("missile_advance_3_sfx")   # MPF: on extra_ball_awarded
-            self.play_sound("extra_ball")              # the callout

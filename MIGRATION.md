@@ -20,7 +20,7 @@ branch's first commit.
 | `config/common/devices/flippers.yaml` | `config/coils.yaml` `flippers:` | as is: dual-wound, with EOS (main coil cut by EOS, hold coil holds) |
 | `ball_devices.yaml` | `config/playfield.yaml` `ball_devices:` | as is: the trough (with its jam switch, jam pulse and timeouts), the shooter lane (`mechanical_eject`; in `vuk me` the ball waits there until you click `s_shooter_lane`), and the gun and missile kickers (entrance switches) |
 | the `ball_holds` of `initialize` and `bombs_dropped` | `config/game.yaml` `ball_holds:` | `missile_hold`, `gun_hold` and `gun_multi`; each also names when its mode would have stopped |
-| `multiball` mode | `config/game.yaml` `multiballs:` and mode `multiball` | `multi_bombs`, 2 balls, no shoot again; the 10x scoring and `multiball_score`, its music (base's stops and comes back at 16 s), the bumper flash and the spinner light |
+| `multiball` mode | `config/game.yaml` `multiballs:` and mode `multiball` | `multi_bombs`, 2 balls, no shoot again; its scoring (bumpers and spinner 10x, the rest 2x) and `multiball_score`, its music (base's stops and comes back at 16 s), the bumper flash and the spinner light |
 | `config/common/devices/autofire_coils.yaml` | `config/coils.yaml` `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset (not vukery's `drop_targets:`, see below) |
 | `game.yaml` | `config/game.yaml` `game:` | 4 players, 3 balls |
 | `variables.yaml` | `config/game.yaml` `player_vars:` | `score_level`, `hole_score_count` |
@@ -34,7 +34,7 @@ branch's first commit.
 | `game_over` mode and the `game_ending` queue relay | mode `game_over` (`use_wait_queue`) | every player's score and GAME OVER, with the `high_scores_scroll_dmd` show as four scrolling scenes going round, for as long as its song plays (`high_score_bgm`, once: 92.4 s; MPF: 46 s, while the song played on, twice), or until start. After a high score, it begins once the initials are in |
 | `tilt` mode (MPF's built-in, configured) | vukery's built-in `Tilt`, customized in `modes/tilt/` | 3 warnings, 500 ms between them, 5 s to settle; "Pericolo!", "Attenzione, pericolo!" and TILT. `base`'s own `tilt:` section isn't migrated: MPF only read the tilt mode's |
 | `playfields.yaml` | `playfields:` | as is: ball search on, 15 s, 250 ms between coils, 10 s between rounds. The ball devices take part with their own `ball_search_order`: the gun 1, the missile 2, the trough 3 |
-| `ball_saves.yaml` | `ball_saves:` | as is: 10 s from the first playfield switch, a 2 s hurry-up and grace period, one ball |
+| `ball_saves.yaml` | `ball_saves:` | 10 s from the plunge (MPF: the first playfield switch), a 2 s hurry-up and grace period, one ball |
 | the shoot again shows, widget and callout | mode `base` (`modes/base/shoot_again.py`) | the light blinks while the save runs (faster in the hurry-up), "Torna in battaglia sailor!" over the score after a save, `ball_saved` |
 | `high_score_bgm` | mode `game_over` | game over's song, from its start; game over ends with it. While high scores are entered, `game_sounds` plays `multiball_bgm` instead (new) |
 | `sound_system.yaml`, `sounds.yaml`, `sound_pools.yaml` | `config/media.yaml` `sound_system:`, `config/sounds.yaml` | copied as is: three tracks, 37 sounds, 7 pools; the music track's `events_when_*` are left out (nothing listened for them) |
@@ -49,12 +49,31 @@ branch's first commit.
 | `initialize`: drop target reset at ball start | mode `base` | pulses `c_drop_target` as each ball starts |
 | `initialize`: `spins` and `hole_score` counters, lane `light_player`; `hole_score` mode | mode `hole_score` | advance by inlanes, the target, every 5 spins; up to 10; lane colors; collect 50 / 500 / 5,000 / 50,000 |
 | `flash_score` | mode `flash_score` | 15 s; bumpers and spinner 1,000 instead of 100; spinner light; the `bumper_chase` show (new: one ring chases while the other two blink, in turn; MPF flashed all three with `bumper_flash`; the 72 ring LEDs are three light groups) |
-| `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends |
+| `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends. More in [Matching the playfield](#matching-the-playfield) |
 | `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
 | `cluster_bombs_a`, `cluster_bombs_b` | mode `cluster_bombs` | one mode taking turns: cluster A (top rollovers 1, 4, 7) then B (2, 3, 5, 6), 8 s each, all ball; lit ones orange, 5,000 instead of 500, posting MPF's `cluster_a_advance_bonus_hit` / `cluster_b_…` for the explosion bonus; the other cluster's fire a near gunshot |
 | `initialize`: the `explosion_bonus` counter and `explosion_bonus_advance` show; `explosion_bonus`, `explosion_multiplier` | mode `explosion_bonus` | the advance target and lit cluster bombs count 1 to 11; the explosion lights show it (the show's steps, in code: white behind, the newest blue); the gun lights the multiplier (red, 10x) for the ball; (count − 1) × 1,000 added as the ball ends, not after a tilt |
 | (none: COMBAT had no service mode) | vukery's built-in `Maintenance`, customized in `modes/maintenance/` | new: start + both flippers, held, between games (production only). The switch, coil and light tests; adjustments (volume, balls per game, warnings to tilt, free play, the resets); audits (games, balls, play time, high scores). The switch test plays `bullet_ping_pool` as each switch closes |
-| `tests/` | `tests/test_combat.py` | 129 specs for everything above; `vuk you` |
+| `tests/` | `tests/test_combat.py` | 151 specs for everything above; `vuk you` |
+
+## Matching the playfield
+
+What's printed on the playfield is what the game does. These are new here, from photos of the
+playfield and of Zaccaria's instruction card:
+
+| Printed | Now | Before, and in MPF |
+|---|---|---|
+| "BONUS BALL 10,000 points when lit" (outlanes) | lit during laser bombs until one is hit, once per game: 10,000 and an extra ball | 1,000; lit again by later laser bombs, with no ball to win |
+| "5,000 POINTS and X10 BONUS SCORE VALUE" (gun) | always 5,000 | 0 during laser bombs |
+| "BALL LEAVING HOLE" / "GUN SCORES FLASH SCORE ON BUMPERS" | each one starts the 15 s over | one while it ran did nothing |
+| "SAME PLAYER SHOOTS AGAIN when lit" | also lit while the player has an extra ball | the ball save only |
+| "SPECIAL when lit" (card: "gives 1 bonus ball") | 20,000, and an extra ball the first time each game | 20,000 |
+
+Two things are as they were. The spinner advances the missile every 5 spins ("ADVANCE HOLE SCORE"
+doesn't say how many): a good spin is 20 or more. And laser bombs lights the outlanes: the card seems
+to say the full missile lane did, but the photo is too blurry to be sure.
+
+The card says 5 balls on one machine and 3 on another. It's 3 here, and the operator can set 5.
 
 ## What's left out, and why
 
@@ -72,7 +91,7 @@ branch's first commit.
 
 ### Rules
 
-Every rule is migrated.
+Every rule is migrated but one: in MPF, the missile paid double during multiball.
 
 ### Media
 

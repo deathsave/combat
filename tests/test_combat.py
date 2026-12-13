@@ -213,6 +213,18 @@ def describe_combat():
             game.switch("s_bumper_1")
             expect(game.player.score).to_equal(5000 + 100)
 
+        # the playfield: "BALL LEAVING HOLE SCORES FLASH SCORE ON BUMPERS", and the gun's
+        @pytest.mark.parametrize("again", ["s_kicker_gun", "s_kicker_missile"])
+        def it_starts_its_15_seconds_over_on_either_kicker(game, again):
+            game.start_game()
+            game.switch("s_kicker_missile")
+            game.advance(13)
+            game.switch(again)
+            game.advance(14)
+            expect(game.mode("flash_score")).to_be_running()
+            game.advance(1)
+            expect(game.mode("flash_score")).to_be_stopped()
+
         def it_ends_with_the_ball(game):
             _plunged(game)
             game.switch("s_kicker_gun")
@@ -330,13 +342,49 @@ def describe_combat():
             game.switch("s_drop_target", times=5)
             expect(game.mode("bombs_dropped")).to_be_running()
 
-        def it_awards_an_extra_ball_on_an_outlane_once_per_game(game):
+        # the playfield: "BONUS BALL 10,000 points when lit"
+        @pytest.mark.parametrize("outlane", ["s_rollover_bonus_ball_1", "s_rollover_bonus_ball_2"])
+        def it_scores_10000_and_a_bonus_ball_for_a_lit_outlane(game, outlane):
+            game.start_game()
+            _drop_all(game)
+            game.switch(outlane)
+            expect(game.player.score).to_equal(5000 + 10000)
+            expect(game.player.extra_balls).to_equal(1)
+            for light in ("l_bonus_ball_1", "l_bonus_ball_2"):
+                expect(_color(game, light)).to_equal(OFF)
+
+        def it_lights_the_outlanes_once_per_game(game):
             game.start_game()
             _drop_all(game)
             game.switch("s_rollover_bonus_ball_1")
-            game.switch("s_rollover_bonus_ball_2")
-            expect(game.player.extra_balls).to_equal(1)
+            game.switch("s_rollover_bonus_ball_2")              # out: base's 1,000
+            expect(game.player.score).to_equal(5000 + 10000 + 1000)
+
+            game.machine.modes["bombs_dropped"].stop()
+            game.advance()
+            _drop_all(game)
+            expect(game.mode("bombs_dropped")).to_be_running()
+            expect(_color(game, "l_special")).to_equal((255, 0, 0))
             expect(_color(game, "l_bonus_ball_1")).to_equal(OFF)
+            game.switch("s_rollover_bonus_ball_1")
+            expect(game.player.extra_balls).to_equal(1)
+
+        # Zaccaria's instruction card: the red target, lit, gives a bonus ball
+        def it_awards_a_bonus_ball_for_the_first_torpedo_of_the_game(game):
+            game.start_game()
+            for _ in range(2):
+                _drop_all(game)
+                game.switch("s_stationary_special")
+            expect(game.player.extra_balls).to_equal(1)
+
+        # the playfield: "5,000 POINTS and X10 BONUS SCORE VALUE"
+        def it_still_scores_5000_for_the_gun(game):
+            _plunged(game)
+            _drop_all(game)
+            game.switch("s_kicker_gun")
+            expect(game.mode("multiball")).to_be_running()
+            expect(game.player.score).to_equal(5000 + 5000)
+            expect(_color(game, "l_bonus_multiplier")).to_equal((255, 0, 0))
 
     def describe_badges():   # new: the features running, along the top of the score
         def _badge(game, feature, plate="steady", part="color"):
@@ -431,6 +479,30 @@ def describe_combat():
             _lose_ball(game)
             expect(game.player.ball).to_equal(1)  # the same ball number, again
             expect(game).to_have_posted("ball_started", times=2)
+
+        # the playfield: "SAME PLAYER SHOOTS AGAIN when lit"
+        def it_lights_shoot_again_until_the_extra_ball_is_played(game):
+            _plunged(game)
+            game.advance(13)                                        # the ball save is over
+            expect(_color(game, "l_shoots_again")).to_equal(OFF)
+
+            game.machine.modes["base"].score(300_000)
+            game.advance()
+            expect(_color(game, "l_shoots_again")).to_equal((255, 165, 0))
+
+            _lose_ball(game)                                        # now it's the extra ball
+            game.advance(1)
+            expect(game.player.extra_balls).to_equal(0)
+            expect(_color(game, "l_shoots_again")).to_equal(OFF)
+
+        def it_calls_out_one_the_end_of_ball_bonus_wins(game):
+            _plunged(game)
+            game.switch("s_stationary_advance_bonus", times=10)    # a bonus of 10,000
+            game.player.score = 245_000
+            _lose_ball(game)
+            expect(game).to_have_posted("ball_started", times=2)
+            expect(game.player.ball).to_equal(1)
+            expect(game).to_have_played("extra_ball", times=1)
 
     def describe_cluster_bombs():  # MPF: cluster_bombs_a and cluster_bombs_b
         CLUSTER_A = ("l_rollover_top_1", "l_rollover_top_4", "l_rollover_top_7")
@@ -1144,3 +1216,29 @@ def describe_maintenance():
         _lose_ball(game)
         game.advance(3)
         expect(game).to_have_posted("game_ending", times=1)        # after one ball
+
+    def it_sets_a_five_ball_game(game):
+        _enter(game)
+        game.switch("s_flipper_2")
+        game.switch("s_start")                                      # ADJUSTMENTS
+        _step_to(game, "BALLS PER GAME")
+        game.switch("s_start")                                      # change it: 3…
+        game.switch("s_flipper_2", times=2)                         # …4, 5
+        game.switch("s_start")                                      # save it
+        expect(game.screen()[1:3]).to_equal(["BALLS PER GAME", "5"])
+        game.switch("s_flipper_1", "s_flipper_2", state="active")   # both flippers: out
+        game.advance(5)
+        game.switch("s_flipper_1", "s_flipper_2", state="inactive")
+        game.advance(1)
+        expect(game.machine.settings.get("balls_per_game")).to_equal(5)
+
+    def it_plays_five_balls_and_calls_out_the_last(game):
+        game.machine.settings.set("balls_per_game", 5)
+        _plunged(game)
+        for ball in range(1, 6):
+            expect(game.player.ball).to_equal(ball)
+            expect(game).not_to_have_played("game_ending_pool")
+            _lose_ball(game)
+            game.advance(3)
+        expect(game).to_have_played("game_ending_pool", times=1)
+        expect(game).to_have_posted("game_ending", times=1)

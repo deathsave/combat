@@ -74,6 +74,7 @@ class BaseSounds:
 
     @on.event("ball_will_end")
     def ball_ending(self, **_):
-        last_ball = self.player.ball == 3
+        # 3 balls, or what the operator set in the maintenance mode (balls per game)
+        last_ball = self.player.ball >= self.machine.game.balls_per_game
 
         self.play_sound("game_ending_pool" if last_ball else "ball_ending_pool")

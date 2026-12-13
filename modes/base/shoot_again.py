@@ -1,4 +1,9 @@
-"""The ball save's look: the shoot again light, "Torna in battaglia sailor!", and the callout.
+"""Shoot again: its light, for the ball save and for an extra ball, and their callouts.
+
+The playfield says "SAME PLAYER SHOOTS AGAIN when lit": the light blinks while the
+ball save runs, and stays on while the player has an extra ball to come. A saved ball
+gets "Torna in battaglia sailor!"; an extra ball, its own callout, whoever awarded it
+(score_levels, or laser bombs' outlanes and special).
 
 MPF: the initialize mode's show_player and widget_player on the default ball
 save's events, and base's sound_player. The ball save itself is the
@@ -9,9 +14,28 @@ from vukery import on
 
 from .scenes import score, shoot_again
 
+ORANGE = "ffa500"   # as in the ball save's shows
+
 
 class ShootAgain:
     """Mixed into Base, so these run while the ball does."""
+
+    def light_shoot_again(self):
+        """On while there's an extra ball to come. The ball save's shows blink over it."""
+        light = self.machine.lights["l_shoots_again"]
+
+        if self.player.extra_balls:
+            light.color(ORANGE)
+        else:
+            light.off()
+
+    @on.event("player_extra_balls")
+    def extra_balls_changed(self, change, **_):
+        self.light_shoot_again()
+
+        if change > 0:
+            self.play_sound("missile_advance_3_sfx")   # MPF: on extra_ball_awarded
+            self.play_sound("extra_ball")              # the callout
 
     @on.event("ball_save_default_timer_start")
     def shoot_again_lit(self, **_):
