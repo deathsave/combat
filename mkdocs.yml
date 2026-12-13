@@ -1,0 +1,25 @@
+site_name: Zaccaria « Combat »
+site_description: Zaccaria's 1977 pinball machine, brought back from the dead with vukery
+repo_url: https://github.com/deathsave/combat
+repo_name: deathsave/combat
+
+validation:
+  anchors: warn   # a link to a heading that isn't there fails --strict
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: custom
+    accent: custom
+
+nav:
+  - Home: index.md
+  - How to play: rules.md
+
+extra_css:
+  - stylesheets/mkdocs.css
+
+markdown_extensions:
+  - attr_list
+  - tables

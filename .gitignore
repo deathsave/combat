@@ -16,3 +16,6 @@ log/
 .pytest_cache/
 .coverage
 data/
+
+# the docs site, as built
+site/
