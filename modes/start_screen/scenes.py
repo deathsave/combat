@@ -12,7 +12,7 @@ from ..base.theme import CREAM, GOLD, RED, backdrop  # the cabinet's colors
 @scene
 def title():
     # MPF: the title widget with scroll_right, from x -1920 to 2768 every 4 seconds
-    name = Text("Zaccaria “Combat”", x=-1.0, y=0.835, size=0.25, color=RED)
+    name = Text("Zaccaria « Combat »", x=-1.0, y=0.835, size=0.22, color=RED)
 
     # MPF: the company widget, two lines that pulsate_slow together, so one scene that blinks
     company = Scene(
@@ -23,6 +23,6 @@ def title():
     return Scene(
         backdrop(),
         name.moves(x=1.44, seconds=4, repeat=True),
-        Text("Saved by:", y=0.477, size=0.167, color=GOLD),
+        Text("Saved by:", y=0.477, size=0.13, color=GOLD),
         company.blinks(every=0.5, fade=True),
     )

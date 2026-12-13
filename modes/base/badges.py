@@ -3,7 +3,7 @@ inserts.
 
 Each feature has its own place, dark while it's off and lit while it's on. A
 badge can flash between two colors and say something else while it's lit:
-flash score flashes white and blue, "HIT THE FLASHING POPS".
+flash score flashes white and blue, "HIT THE POPS".
 
 Each badge is two plates in the same place, the second blinking over the
 first; a badge that doesn't flash has the same plate twice. They're published
@@ -27,10 +27,10 @@ class Badge:
 
 
 BADGES = {
-    "flash_score": Badge("FLASH SCORE", (WHITE, BLUE), lit="HIT THE FLASHING POPS", width=1.4),
-    "laser_bombs": Badge("LASER BOMBS", (RED,)),
+    "flash_score": Badge("FLASH SCORE", (WHITE, BLUE), lit="HIT THE POPS", width=1.2),
+    "laser_bombs": Badge("LASER BOMBS", (RED,), width=1.25),
     "multiball": Badge("MULTIBALL", (PINK,)),
-    "bonus_x10": Badge("BONUS X10", (GOLD,)),
+    "bonus_x10": Badge("BONUS X10", (GOLD,), width=1.1),
 }
 # the modes that are features: laser bombs is the bombs_dropped mode
 MODES = {"flash_score": "flash_score", "laser_bombs": "bombs_dropped", "multiball": "multiball"}

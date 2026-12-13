@@ -20,11 +20,11 @@ def enter_initials():
 
 @scene
 def award():
-    name = Text("{high_score.name}", y=0.8, size=0.19, color=GOLD)
+    name = Text("{high_score.name}", y=0.8, size=0.16, color=GOLD)
 
     return Scene(
         backdrop(),
         name.blinks(every=0.05),
-        Text("{high_score.value:02,}", y=0.5, size=0.19, color=CREAM),
-        Text("{high_score.award}", y=0.2, size=0.19, color=SKY),
+        Text("{high_score.value:02,}", y=0.5, size=0.16, color=CREAM),
+        Text("{high_score.award}", y=0.2, size=0.16, color=SKY),
     )

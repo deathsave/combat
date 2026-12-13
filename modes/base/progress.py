@@ -14,6 +14,7 @@ from .theme import CREAM, DARK, DIM, GOLD, backdrop, text_on
 
 SECONDS = 2.0                      # up for this long after the last hit
 ROW_LEFT, ROW_RIGHT = 0.06, 0.94   # the plates' row, across the display
+LETTERS = {1: 0.5, 2: 0.32, 3: 0.24}      # a label's size on its plate, by its length
 
 
 def progress_slide(mode, title, labels):
@@ -23,7 +24,7 @@ def progress_slide(mode, title, labels):
 
     for number, label in enumerate(labels, start=1):
         value = f"{mode}.progress_{number}"
-        text = Text(label, size=0.5, color=f"{{{value}_text}}")
+        text = Text(label, size=LETTERS[len(label)], color=f"{{{value}_text}}")
         plate = Scene(text, background=f"{{{value}_color}}")
 
         plates.append(
@@ -35,8 +36,8 @@ def progress_slide(mode, title, labels):
             ),
         )
 
-    heading = Text(title, y=0.8, size=0.2, color=GOLD)
-    caption = Text(f"{{{mode}.progress_caption}}", y=0.15, size=0.15, color=CREAM)
+    heading = Text(title, y=0.8, size=0.17, color=GOLD)
+    caption = Text(f"{{{mode}.progress_caption}}", y=0.15, size=0.13, color=CREAM)
 
     return Scene(backdrop(), heading, *plates, caption)
 

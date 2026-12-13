@@ -8,16 +8,16 @@ from .progress import progress_slide
 from .theme import CREAM, GOLD, ORANGE, SKY, backdrop
 
 # the badges' row, between the top corners' scores
-BADGES_LEFT, BADGES_RIGHT, BADGES_Y = 0.2, 0.8, 0.9
+BADGES_LEFT, BADGES_RIGHT, BADGES_Y = 0.21, 0.79, 0.9
 
 
 def corner_scores():
     """MPF: p1_score to p4_score, one per corner; empty until that player is in the game."""
     return (
-        Text("{players[1].score:02,}", x=0.03, y=0.9, size=0.08, color=CREAM, anchor="left"),
-        Text("{players[2].score:02,}", x=0.97, y=0.9, size=0.08, color=CREAM, anchor="right"),
-        Text("{players[3].score:02,}", x=0.03, y=0.1, size=0.08, color=CREAM, anchor="left"),
-        Text("{players[4].score:02,}", x=0.97, y=0.1, size=0.08, color=CREAM, anchor="right"),
+        Text("{players[1].score:02,}", x=0.03, y=0.9, size=0.07, color=CREAM, anchor="left"),
+        Text("{players[2].score:02,}", x=0.97, y=0.9, size=0.07, color=CREAM, anchor="right"),
+        Text("{players[3].score:02,}", x=0.03, y=0.1, size=0.07, color=CREAM, anchor="left"),
+        Text("{players[4].score:02,}", x=0.97, y=0.1, size=0.07, color=CREAM, anchor="right"),
     )
 
 
@@ -35,7 +35,7 @@ def badges():
         plates = []
         for plate in PLATES:
             value = f"base.badge_{feature}_{plate}"
-            label = Text(f"{{{value}_label}}", y=0.45, size=0.5, color=f"{{{value}_text}}")
+            label = Text(f"{{{value}_label}}", y=0.5, size=0.33, color=f"{{{value}_text}}")
             plates.append(Scene(label, background=f"{{{value}_color}}"))
         steady, flash = (
             plate.placed(x=left + width / 2, y=BADGES_Y, width=width * 0.95, height=0.11)
@@ -54,7 +54,7 @@ def score():
         "Marinaio {player.number} Avanti",
         x=0.03,
         y=0.25,
-        size=0.1,
+        size=0.085,
         color=SKY,
         anchor="left",
     )
@@ -62,7 +62,7 @@ def score():
         "Boccia: {player.ball}",
         x=0.97,
         y=0.25,
-        size=0.1,
+        size=0.085,
         color=ORANGE,
         anchor="right",
     )
@@ -80,7 +80,7 @@ def score():
 @scene
 def shoot_again():
     """The score, with MPF's shoot_again widget over it until the saved ball is back in play."""
-    back_in_battle = Text("Torna in battaglia sailor!", y=0.4, size=0.1, color=CREAM)
+    back_in_battle = Text("Torna in battaglia sailor!", y=0.4, size=0.085, color=CREAM)
 
     return Scene(
         score(),

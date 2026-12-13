@@ -2,8 +2,8 @@
 
 The apron's navy behind everything, with the cabinet's sunburst as a
 halftone print (assets/images/sunburst.jpg, from scripts/sunburst.py); old
-white, cream, mustard and the cabinet's orange-red for text, and condensed
-poster caps (Bebas Neue, in assets/fonts) like the playfield's lettering.
+white, cream, mustard and the cabinet's orange-red for text, and wide,
+squared letters like the titles on Zaccaria's apron cards (assets/fonts: Michroma, thickened).
 """
 
 from vukery.media.scenes import Image

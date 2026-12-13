@@ -43,7 +43,7 @@ def _pulses(game, coil):
     return game.machine.coils[coil].pulses
 
 
-TITLE = ["Zaccaria “Combat”", "Saved by:", "Pinball Plaid and the", "Death Save Pinball Cult"]
+TITLE = ["Zaccaria « Combat »", "Saved by:", "Pinball Plaid and the", "Death Save Pinball Cult"]
 OFF = (0, 0, 0)
 WHITE = (255, 255, 255)
 BLUE = (0, 41, 222)    # flash score's blue, 0029DE
@@ -62,7 +62,7 @@ def describe_combat():
 
         def it_pulsates_who_saved_it(game):  # MPF: pulsate_slow
             game.advance(0.5)
-            expect(game.screen()).to_equal(["Zaccaria “Combat”", "Saved by:"])
+            expect(game.screen()).to_equal(["Zaccaria « Combat »", "Saved by:"])
 
         def it_has_two_balls_in_the_trough(game):
             expect(game.machine.trough().balls).to_equal(2)
@@ -445,7 +445,7 @@ def describe_combat():
             expect(_badge(game, "flash_score", part="label")).to_equal("FLASH SCORE")
             game.switch("s_kicker_missile")   # starts flash score
 
-            expect(_badge(game, "flash_score", part="label")).to_equal("HIT THE FLASHING POPS")
+            expect(_badge(game, "flash_score", part="label")).to_equal("HIT THE POPS")
             expect(_badge(game, "flash_score", "steady")).to_equal("f4ecd8")
             expect(_badge(game, "flash_score", "flash")).to_equal("2c4a9e")
 
