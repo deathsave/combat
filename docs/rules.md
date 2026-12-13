@@ -5,6 +5,9 @@ Zaccaria Combat!
 
 ![The display between games](images/screens/attract.jpg)
 
+Between games, the display has the replay score, the best score of the day, and the last game's scores,
+each in its player's corner.
+
 Brought back from the dead by [unrared](https://unrared.com/), Steve and Josiah. Rescued from the basement by Death Save Pinball Cult. Thanks to the guys at [FAST](http://fastpinballdev.gdsocial.com/) and the [Mission Pinball Project](https://github.com/missionpinball) for all the support.
 
 Learn more about this game [here on IPDB](http://www.ipdb.org/machine.cgi?id=3609).

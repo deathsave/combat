@@ -1,4 +1,4 @@
-"""Between games: the title and "PRESS START" on the backbox display, and MPF's
+"""Between games: the title, the scores to beat and the last game's on the backbox display, MPF's
 attract light shows (the YAML files in this folder), and flash score's bumper chase."""
 
 from vukery import Mode

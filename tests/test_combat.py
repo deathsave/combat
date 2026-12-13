@@ -43,7 +43,16 @@ def _pulses(game, coil):
     return game.machine.coils[coil].pulses
 
 
-TITLE = ["Zaccaria « Combat »", "Saved by:", "Pinball Plaid and the", "Death Save Pinball Cult"]
+NAMES = ["Saved by Pinball Plaid", "& Death Save Pinball Cult"]
+
+
+def _title(*last_game, best="00"):
+    """The start screen's words: the scores to beat, then the last game's, a corner each."""
+    corners = [*last_game, "", "", "", ""][:4]
+    to_beat = ["REPLAY AT", "290,000", "TODAY'S BEST", best]
+    return ["Zaccaria « Combat »", *to_beat, *NAMES, *corners]
+
+
 OFF = (0, 0, 0)
 WHITE = (255, 255, 255)
 BLUE = (0, 41, 222)    # flash score's blue, 0029DE
@@ -53,7 +62,7 @@ def describe_combat():
     def describe_at_power_on():
         def it_shows_the_title_and_who_saved_it(game):  # MPF: the attract widgets
             expect(game.mode("attract")).to_be_running()
-            expect(game.screen()).to_equal(TITLE)
+            expect(game.screen()).to_equal(_title())
 
         def it_scrolls_the_title_to_the_right(game):  # MPF: scroll_right, every 4 seconds
             x = game.display.texts("dmd")[0].x
@@ -62,7 +71,7 @@ def describe_combat():
 
         def it_pulsates_who_saved_it(game):  # MPF: pulsate_slow
             game.advance(0.5)
-            expect(game.screen()).to_equal(["Zaccaria « Combat »", "Saved by:"])
+            expect(game.screen()).to_equal([line for line in _title() if line not in NAMES])
 
         def it_has_two_balls_in_the_trough(game):
             expect(game.machine.trough().balls).to_equal(2)
@@ -1183,7 +1192,7 @@ def describe_combat():
             expect(game.game).not_to_be_none()                     # the song's still playing
             game.advance(1.5)
             expect(game.game).to_be_none()
-            expect(game.screen()).to_equal(TITLE)
+            expect(game.screen()).to_equal(_title("00"))
 
         def it_scrolls_the_high_scores_by_round_and_round(game):
             _three_balls(game)
@@ -1210,6 +1219,55 @@ def describe_combat():
             game.switch("s_start")
             playing = [m for m in game.machine.media.playing() if m["sound"] == "high_score_bgm"]
             expect(playing).to_equal([])
+
+    def describe_scoreboard():  # the start screen's scores
+        def _play(game, *scores):
+            """A game of one ball each, ending with these scores, then back to the start screen."""
+            game.machine.settings.set("balls_per_game", 1)
+            game.start_game(players=len(scores))
+            for score in scores:
+                game.player.score = score
+                _lose_ball(game)
+            game.advance(5)                                        # the match
+            game.switch("s_start")                                 # skips game over
+            expect(game.game).to_be_none()
+
+        def it_keeps_the_last_games_scores_in_their_corners(game):
+            _play(game, 31_200, 4_570, 0, 12_310)
+            last = ["31,200", "4,570", "00", "12,310"]
+            expect(game.screen()).to_equal(_title(*last, best="31,200"))
+
+            during = [(text.x, text.y) for text in game.display.texts("dmd")[-4:]]
+            game.start_game(players=4)
+            expect([(text.x, text.y) for text in game.display.texts("dmd")[-4:]]).to_equal(during)
+
+        def it_clears_the_corners_of_players_who_werent_in_the_last_game(game):
+            _play(game, 31_200, 4_570)
+            _play(game, 2_000)
+            expect(game.screen()).to_equal(_title("2,000", best="31,200"))
+
+        def it_starts_todays_best_over_when_the_day_does(game):
+            _play(game, 31_200)
+            game.machine.variables.set("best_today_date", "1977-06-01")
+            game.advance(60)
+            expect(game.screen()).to_equal(_title("31,200"))
+
+            _play(game, 2_000)                                     # yesterday's doesn't count
+            expect(game.screen()).to_equal(_title("2,000", best="2,000"))
+
+        def it_remembers_both_after_a_restart(game, tmp_path):
+            first = GameRig(GAME, data_dir=tmp_path)
+            _play(first, 31_200, 4_570)
+            first.stop()
+
+            second = GameRig(GAME, data_dir=tmp_path)
+            expect(second.screen()).to_equal(_title("31,200", "4,570", best="31,200"))
+            second.stop()
+
+        def it_shows_the_replay_score_as_it_changes(game):
+            game.machine.variables.set("replay_games", 49)         # every 50 players
+            _play(game, 2_000)
+            expect(game.screen()).to_contain("260,000")
 
     def describe_match():  # vukery's built-in, with COMBAT's screen; modes/match_won
         def _ends(game, *scores):

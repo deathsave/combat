@@ -12,4 +12,4 @@ modes:                          # vukery's optional built-in modes, which run on
                                 # COMBAT's own modes need no entry: every folder in modes/ is one
                                 # (start_screen, base, hole_score, flash_score, bombs_dropped,
                                 # cluster_bombs, explosion_bonus, bonus_ball, multiball,
-                                # match_won, game_sounds, game_over). Attract and game are built in.
+                                # match_won, scoreboard, game_sounds, game_over). Attract and game are built in.

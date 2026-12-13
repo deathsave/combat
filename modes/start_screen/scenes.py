@@ -1,28 +1,42 @@
-"""Between games, as MPF's attract mode showed it: the title scrolling by, and who saved the game.
+"""Between games: the title scrolling by, the scores to beat, and who saved the game, with the last
+game's scores still in their corners.
 
-MPF placed these widgets in pixels on the 1920x720 display; here they're
-fractions of it (x=-1.0 is one display's width left of center).
+MPF's attract mode had the title, and who saved it.
 """
 
 from vukery.media.scenes import Scene, Text, scene
 
-from ..base.theme import CREAM, GOLD, RED, backdrop  # the cabinet's colors
+from ..base.scenes import corner_scores
+from ..base.theme import CREAM, GOLD, RED, SKY, backdrop  # the cabinet's colors
+
+
+def to_beat(label, value, x):
+    """A score to beat, under what it is."""
+    return (
+        Text(label, x=x, y=0.52, size=0.075, color=SKY),
+        Text(value, x=x, y=0.375, size=0.155, color=GOLD),
+    )
 
 
 @scene
 def title():
-    # MPF: the title widget with scroll_right, from x -1920 to 2768 every 4 seconds
-    name = Text("Zaccaria « Combat »", x=-1.0, y=0.835, size=0.22, color=RED)
+    # MPF: the title widget with scroll_right, every 4 seconds. Between the corners' scores and
+    # the ones to beat
+    name = Text("Zaccaria « Combat »", x=-1.0, y=0.735, size=0.21, color=RED)
 
-    # MPF: the company widget, two lines that pulsate_slow together, so one scene that blinks
+    # MPF: the company widget, which pulsates slowly. Between the bottom corners' scores
     company = Scene(
-        Text("Pinball Plaid and the", y=0.75, size=0.5, color=CREAM),
-        Text("Death Save Pinball Cult", y=0.25, size=0.5, color=CREAM),
-    ).placed(y=0.16, height=0.28)
+        Text("Saved by Pinball Plaid", y=0.75, size=0.45, color=CREAM),
+        Text("& Death Save Pinball Cult", y=0.25, size=0.45, color=CREAM),
+    ).placed(y=0.12, height=0.16)
+
+    last_game = [f"{{scoreboard.score{number}}}" for number in (1, 2, 3, 4)]
 
     return Scene(
         backdrop(),
         name.moves(x=1.44, seconds=4, repeat=True),
-        Text("Saved by:", y=0.477, size=0.13, color=GOLD),
+        *to_beat("REPLAY AT", "{replay.score:,}", x=0.27),
+        *to_beat("TODAY'S BEST", "{scoreboard.best}", x=0.73),
         company.blinks(every=0.5, fade=True),
+        *corner_scores(last_game),
     )

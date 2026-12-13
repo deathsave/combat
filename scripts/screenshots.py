@@ -55,6 +55,8 @@ def drop_the_bombs(game):
 
 @moment
 def attract(game):
+    last_game = {"score1": "31,200", "score2": "48,570", "score3": "9,810", "score4": "112,310"}
+    game.machine.modes["scoreboard"].publish(best="186,400", **last_game)
     game.advance(2.15)                # the title scrolls by: all of it's on now
 
 

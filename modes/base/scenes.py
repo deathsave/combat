@@ -11,13 +11,17 @@ from .theme import CREAM, GOLD, ORANGE, SKY, backdrop
 BADGES_LEFT, BADGES_RIGHT, BADGES_Y = 0.21, 0.79, 0.9
 
 
-def corner_scores():
-    """MPF: p1_score to p4_score, one per corner; empty until that player is in the game."""
-    return (
-        Text("{players[1].score:02,}", x=0.03, y=0.9, size=0.07, color=CREAM, anchor="left"),
-        Text("{players[2].score:02,}", x=0.97, y=0.9, size=0.07, color=CREAM, anchor="right"),
-        Text("{players[3].score:02,}", x=0.03, y=0.1, size=0.07, color=CREAM, anchor="left"),
-        Text("{players[4].score:02,}", x=0.97, y=0.1, size=0.07, color=CREAM, anchor="right"),
+# a corner for each player: x, y, and the side its text starts from
+CORNERS = ((0.03, 0.9, "left"), (0.97, 0.9, "right"), (0.03, 0.1, "left"), (0.97, 0.1, "right"))
+# MPF: p1_score to p4_score; empty until that player is in the game
+PLAYING = [f"{{players[{number}].score:02,}}" for number in (1, 2, 3, 4)]
+
+
+def corner_scores(scores=PLAYING):
+    """Each player's score in their corner: this game's, or the last one's (start_screen)."""
+    return tuple(
+        Text(score, x=x, y=y, size=0.07, color=CREAM, anchor=side)
+        for score, (x, y, side) in zip(scores, CORNERS, strict=True)
     )
 
 

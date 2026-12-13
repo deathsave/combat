@@ -40,7 +40,7 @@ branch's first commit.
 | `sound_system.yaml`, `sounds.yaml`, `sound_pools.yaml` | `config/media.yaml` `sound_system:`, `config/sounds.yaml` | copied as is: three tracks, 37 sounds, 7 pools; the music track's `events_when_*` are left out (nothing listened for them) |
 | `sound_player` in `base`, `hole_score`, `flash_score`, `bombs_dropped`, `attract` | `play_sound` in those modes (`modes/base/sounds.py` for base's) | the music per ball (`start_at`), a sound per target, the callouts with their delays |
 | `config/common/sound_player.yaml` | mode `game_sounds` | the game starting, a second player, the missile kicker |
-| attract widgets (`title`, `credit`, `company`) | mode `start_screen`, scene `title` | the title scrolling right, "Saved by:", the company pulsating slowly; MPF's named colors |
+| attract widgets (`title`, `credit`, `company`) | mode `start_screen`, scene `title` | the title scrolling right, the company pulsating slowly. New: the replay score, today's best and the last game's scores (mode `scoreboard`) |
 | game widgets (`current_score`, `player_up`, `ball_count`, `p1_score` to `p4_score`) | mode `base`, scene `score` | the score pulsating fast (at least two digits), "Marinaio N Avanti", "Boccia: N", each player's score in a corner |
 | `animations.yaml` (`scroll_right`, `pulsate_fast`, `pulsate_slow`) | `.moves(...)`, `.blinks(..., fade=True)` | |
 | attract `show_player` | mode `start_screen` | `hole_score_lane_sweep`, `explosion_sweep`, `target_triplet`, `rollover_top_swap` (copied as is), looping between games, and flash score's `bumper_chase` (new: MPF's attract flashed the rings with `bumper_flash`) |
