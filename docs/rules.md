@@ -122,6 +122,15 @@ Collected at end of ball, unless you tilt.
 
 'Same Player Shoots Again' blinks during the ball save, and stays lit while you have an extra ball.
 
+### Match
+
+![Drawing the number](images/screens/match.jpg)
+
+![Player 2 matched](images/screens/match-won.jpg)
+
+After the last ball (and any high scores), a number is drawn: your lucky number, if your score ends in
+it. A match knocks. It doesn't win a game, as COMBAT is on free play.
+
 ### Multiball
 
 ![Multiball on the display](images/screens/multiball.jpg)

@@ -141,6 +141,28 @@ def replay(game):
     game.player.score = 291_400
 
 
+def end_game(game, *picks):
+    """A two-player game's end, with what the match draws."""
+    game.random(*picks)
+    game.machine.settings.set("balls_per_game", 1)
+    game.start_game(players=2)
+    for points in (48_210, 31_770):
+        game.player.score = points
+        game.machine.ball_saves["default"].disable()
+        game.drain()
+
+
+@moment
+def match(game):
+    end_game(game, False, 40)
+
+
+@moment
+def match_won(game):
+    end_game(game, True, 70)
+    game.advance(1.5)
+
+
 @moment
 def tilt_warning(game):
     play(game, score=51_000)

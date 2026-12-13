@@ -7,6 +7,7 @@ held the game's end until stop_game_over. Here use_wait_queue does that.
 - It starts as the game ends, but after a high score: while players enter
   their initials (and see their awards), game_sounds plays the multiball
   music, and game over begins when high score is done.
+- The match is first, too (modes/match/): it holds game_ending for 5 seconds.
 - The song (high_score_bgm) plays once from the start, the scrolls go round,
   and game over ends with the song. Start ends it early.
 """

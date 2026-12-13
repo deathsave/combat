@@ -31,7 +31,7 @@ branch's first commit.
 | `images/`, `sounds/` | `assets/images/`, `assets/sounds/` | the attract image isn't kept: MPF only preloaded it, and never showed it, no slide showed it (`Image("attract")` would) |
 | `keyboard.yaml` | `config/keyboard.yaml` | copied as is: 19 keys for switches; `o` starts game over. `q` (`start_high_score`) does nothing: vukery's high score starts as a game ends |
 | `high_score` mode (MPF's built-in, configured) | vukery's built-in `HighScore`, customized in `modes/high_score/` | the categories, Italian labels, default tables, 45 s for initials, 4 s per award, and the initials and award screens; the tables are kept in `data/high_scores.yaml` |
-| `game_over` mode and the `game_ending` queue relay | mode `game_over` (`use_wait_queue`) | every player's score and GAME OVER, with the `high_scores_scroll_dmd` show as four scrolling scenes going round, for as long as its song plays (`high_score_bgm`, once: 92.4 s; MPF: 46 s, while the song played on, twice), or until start. After a high score, it begins once the initials are in |
+| `game_over` mode and the `game_ending` queue relay | mode `game_over` (`use_wait_queue`) | every player's score and GAME OVER, with the `high_scores_scroll_dmd` show as four scrolling scenes going round, for as long as its song plays (`high_score_bgm`, once: 92.4 s; MPF: 46 s, while the song played on, twice), or until start. After a high score, it begins once the initials are in, and always after the match (new) |
 | `tilt` mode (MPF's built-in, configured) | vukery's built-in `Tilt`, customized in `modes/tilt/` | 3 warnings, 500 ms between them, 5 s to settle; "Pericolo!", "Attenzione, pericolo!" and TILT. `base`'s own `tilt:` section isn't migrated: MPF only read the tilt mode's |
 | `playfields.yaml` | `playfields:` | as is: ball search on, 15 s, 250 ms between coils, 10 s between rounds. The ball devices take part with their own `ball_search_order`: the gun 1, the missile 2, the trough 3 |
 | `ball_saves.yaml` | `ball_saves:` | 10 s from the plunge (MPF: the first playfield switch), a 2 s hurry-up and grace period, one ball |
@@ -54,7 +54,7 @@ branch's first commit.
 | `cluster_bombs_a`, `cluster_bombs_b` | mode `cluster_bombs` | one mode taking turns: cluster A (top rollovers 1, 4, 7) then B (2, 3, 5, 6), 8 s each, all ball; lit ones orange, 5,000 instead of 500, posting MPF's `cluster_a_advance_bonus_hit` / `cluster_b_…` for the explosion bonus; the other cluster's fire a near gunshot |
 | `initialize`: the `explosion_bonus` counter and `explosion_bonus_advance` show; `explosion_bonus`, `explosion_multiplier` | mode `explosion_bonus` | the advance target and lit cluster bombs count 1 to 11; the explosion lights show it (the show's steps, in code: white behind, the newest blue); the gun lights the multiplier (red, 10x) for the ball; (count − 1) × 1,000 added as the ball ends, not after a tilt |
 | (none: COMBAT had no service mode) | vukery's built-in `Maintenance`, customized in `modes/maintenance/` | new: start + both flippers, held, between games (production only). The switch, coil and light tests; adjustments (volume, balls per game, warnings to tilt, free play, the resets); audits (games, balls, play time, high scores). The switch test plays `bullet_ping_pool` as each switch closes |
-| `tests/` | `tests/test_combat.py` | 158 specs for everything above; `vuk you` |
+| `tests/` | `tests/test_combat.py` | 160 specs for everything above; `vuk you` |
 
 ## Matching the playfield
 
@@ -76,7 +76,8 @@ Where the two leave something open, or disagree:
 - **What moves the lit outlane** isn't on the card ("light alternately"): the slingshots do here.
 - **A full lane** pays the playfield's 50,000. The card says 5,000.
 - **Balls per game:** there are cards for 3 and for 5. It's 3 here, and the operator can set 5.
-- **A match** ("matching last number gives 1 replay") isn't in the game.
+- **A match** ("matching last number gives 1 replay") only knocks and says who won: the game is on
+  free play. It's vukery's built-in `Match`, customized in `modes/match/`, with `modes/match_won/`.
 
 ## What's left out, and why
 

@@ -1156,13 +1156,14 @@ def describe_combat():
             game.switch("s_drop_target_behind", times=targets)   # 500 each
             for _ in range(3):
                 _lose_ball(game)
+            game.advance(5)                                        # the match is first
 
         def it_shows_every_score_then_ends_the_game_with_the_song(game):
             _three_balls(game)
             expect(game.mode("game_over")).to_be_running()
             expect(game.game).not_to_be_none()                     # held until game over is done
             expect(game.screen()[:2]).to_equal(["GAME OVER", "00"])
-            game.advance(91)                                       # it began as the ball drained
+            game.advance(91)                                       # it began after the match
             expect(game.game).not_to_be_none()                     # the song's still playing
             game.advance(1.5)
             expect(game.game).to_be_none()
@@ -1194,6 +1195,39 @@ def describe_combat():
             playing = [m for m in game.machine.media.playing() if m["sound"] == "high_score_bgm"]
             expect(playing).to_equal([])
 
+    def describe_match():  # vukery's built-in, with COMBAT's screen; modes/match_won
+        def _ends(game, *scores):
+            """A game of one ball each, ending with these scores."""
+            game.machine.settings.set("balls_per_game", 1)
+            game.start_game(players=len(scores))
+            for score in scores:
+                game.player.score = score
+                _lose_ball(game)
+
+        def it_draws_a_number_before_game_over(game):
+            game.random(False, 40)
+            _ends(game, 12_310, 9_770)
+            expect(game.screen()).to_equal(["Numero fortunato", "40", "10  70"])
+            expect(game.mode("game_over")).to_be_stopped()
+
+            game.advance(5)
+            expect(game.mode("game_over")).to_be_running()
+            expect(_pulses(game, "c_knocker")).to_equal(0)
+
+        def it_knocks_and_says_who_won(game):
+            game.random(True, 70)
+            _ends(game, 12_370, 9_810, 4_570)
+            expect(game.scene()).to_equal("match")
+            expect(_pulses(game, "c_knocker")).to_equal(0)        # a moment to look at it
+
+            game.advance(1.5)
+            expect(game.screen()).to_equal(["70: Hai vinto!", "Marinaio 1 + 3"])
+            expect(_pulses(game, "c_knocker")).to_equal(1)
+
+            game.advance(3.5)
+            expect(game.scene()).to_equal("grand_champion")
+            expect(game.mode("match_won")).to_be_stopped()
+
     def describe_high_score():  # vukery's built-in, with COMBAT's tables (MPF: high_score.yaml)
         def it_asks_for_initials_in_italian_when_a_score_makes_the_table(game):
             _plunged(game)
@@ -1212,7 +1246,9 @@ def describe_combat():
             game.switch("s_start", times=3)                       # AAA
             expect(game.screen()).to_equal(["AAA", "55,000", "PUNTEGGIO ELEVATO 4"])
             game.advance(4)
-            expect(game.scene()).not_to_equal("award")
+            expect(game.scene()).to_equal("match")                # then the match
+            game.advance(5)
+            expect(game.scene()).to_equal("grand_champion")
             game.advance(92.5)
             expect(game.game).to_be_none()
 
@@ -1228,8 +1264,8 @@ def describe_combat():
             expect(game).not_to_have_played("high_score_bgm")
             expect(game.scene()).not_to_equal("grand_champion")
 
-            game.switch("s_start", times=3)                       # AAA, then the award (4 s)
-            game.advance(4)
+            game.switch("s_start", times=3)                       # AAA, the award (4 s), the match
+            game.advance(4 + 5)
             expect(game).to_have_played("high_score_bgm", times=1)
             playing = [m["sound"] for m in game.machine.media.playing()]
             expect(playing).not_to_contain("multiball_bgm")
@@ -1281,6 +1317,7 @@ def describe_maintenance():
                 ("BALLS PER GAME", "3"),
                 ("WARNINGS TO TILT", "3"),
                 ("FREE PLAY", "ON"),
+                ("MATCH PERCENTAGE", "10%"),
                 ("REPLAY AUTO PERCENTAGE", "10%"),
                 ("RESET SETTINGS", "START RESETS"),
                 ("RESET HIGH SCORES", "START RESETS"),
