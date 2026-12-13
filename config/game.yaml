@@ -6,8 +6,6 @@ game:
   balls_per_game: 3             # the operator can set 1 to 5 in the maintenance mode
 
 player_vars:
-  score_level:
-    initial_value: 0
   hole_score_count:
     initial_value: 0
   multiball_score:              # what the player scored in multiball (its high score table)

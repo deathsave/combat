@@ -455,22 +455,40 @@ def describe_combat():
             expect(game.scene()).to_equal("bombs_progress")
             expect(_caption(game, "base")).to_equal("3 TO GO")
 
-    def describe_score_levels():
-        def it_awards_an_extra_ball_and_fires_the_knocker_at_250000(game):
+    def describe_replay():  # vukery's built-in, with COMBAT's score and screen
+        def it_awards_an_extra_ball_at_290000_and_knocks(game):
             game.start_game()
-            game.machine.modes["base"].score(249_000)
+            game.machine.modes["base"].score(289_000)
             game.advance()
-            expect(game.player.extra_balls).to_equal(0)
+            expect(game.player.extra_balls).to_equal(0)                # none at 250,000 now
+            expect(_pulses(game, "c_knocker")).to_equal(0)
+
             game.switch("s_stationary_thousand")
             expect(game.player.extra_balls).to_equal(1)
             expect(_pulses(game, "c_knocker")).to_equal(1)
 
-        def it_only_does_it_once(game):
+        def it_says_so_for_three_seconds(game):
             game.start_game()
             game.machine.modes["base"].score(300_000)
             game.advance()
-            game.switch("s_stationary_thousand")
+            expect(game.screen()).to_equal(["Replay!", "Marinaio 1"])
+            game.advance(3)
+            expect(game.scene()).to_equal("score")
+
+        def it_only_does_it_once_a_game(game):
+            game.start_game()
+            game.machine.modes["base"].score(300_000)
+            game.advance()
+            game.machine.modes["base"].score(300_000)
+            game.advance()
             expect(game.player.extra_balls).to_equal(1)
+
+        def it_sets_its_score_by_how_many_earn_one(game):   # every 50 players
+            game.machine.variables.set("replay_games", 49)
+            game.start_game()
+            game.machine.game.end_game()
+            game.advance(1)
+            expect(game.mode("replay").replay_at).to_equal(260_000)
 
         def it_plays_the_extra_ball(game):
             game.start_game()
@@ -498,11 +516,12 @@ def describe_combat():
         def it_calls_out_one_the_end_of_ball_bonus_wins(game):
             _plunged(game)
             game.switch("s_stationary_advance_bonus", times=10)    # a bonus of 10,000
-            game.player.score = 245_000
+            game.player.score = 285_000
             _lose_ball(game)
             expect(game).to_have_posted("ball_started", times=2)
             expect(game.player.ball).to_equal(1)
             expect(game).to_have_played("extra_ball", times=1)
+            expect(_pulses(game, "c_knocker")).to_equal(1)
 
     def describe_cluster_bombs():  # MPF: cluster_bombs_a and cluster_bombs_b
         CLUSTER_A = ("l_rollover_top_1", "l_rollover_top_4", "l_rollover_top_7")
@@ -800,9 +819,9 @@ def describe_combat():
                 _plunged(game)
                 game.switch("s_drop_target", times=5)
 
-            def it_calls_out_the_extra_ball_at_250000(game):
+            def it_calls_out_a_replays_extra_ball(game):
                 game.start_game()
-                game.machine.modes["base"].score(249_000)
+                game.machine.modes["base"].score(289_000)
                 game.advance()
                 expect(game).not_to_have_played("extra_ball")
                 game.switch("s_stationary_thousand")
@@ -1205,6 +1224,7 @@ def describe_maintenance():
                 ("BALLS PER GAME", "3"),
                 ("WARNINGS TO TILT", "3"),
                 ("FREE PLAY", "ON"),
+                ("REPLAY AUTO PERCENTAGE", "10%"),
                 ("RESET SETTINGS", "START RESETS"),
                 ("RESET HIGH SCORES", "START RESETS"),
             ]

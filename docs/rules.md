@@ -101,7 +101,7 @@ ball: up to 100,000.
 
 Collected at end of ball, unless you tilt.
 
-### Extra Ball / Ball Save
+### Extra Ball / Replay / Ball Save
 
 ![Ball Saves](https://github.com/deathsave/combat/raw/main/docs/outlane-save.png)
 
@@ -110,10 +110,13 @@ Collected at end of ball, unless you tilt.
 **How to get it:**
 
 * Extra Ball, each once per game:
-  * Exceed 250k points
   * Roll over a lit outlane during Laser-guided Bombs
   * Hit the lit 'Special' during Laser-guided Bombs
+* Replay: pass the replay score for an extra ball, once per game. It starts at 290,000, then goes up
+  or down a tenth every 50 players, so that about 1 in 10 earns one
 * Ball Save: drain within 12 seconds of the plunge (once per ball)
+
+![A replay](images/screens/replay.jpg)
 
 'Same Player Shoots Again' blinks during the ball save, and stays lit while you have an extra ball.
 

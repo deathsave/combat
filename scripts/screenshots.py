@@ -136,6 +136,12 @@ def ball_saved(game):
 
 
 @moment
+def replay(game):
+    play(game, score=285_000)
+    game.player.score = 291_400
+
+
+@moment
 def tilt_warning(game):
     play(game, score=51_000)
     hit(game, "s_tilt")

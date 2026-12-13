@@ -23,7 +23,7 @@ branch's first commit.
 | `multiball` mode | `config/game.yaml` `multiballs:` and mode `multiball` | `multi_bombs`, 2 balls, no shoot again; its scoring (bumpers and spinner 10x, the rest 2x) and `multiball_score`, its music (base's stops and comes back at 16 s), the bumper flash and the spinner light |
 | `config/common/devices/autofire_coils.yaml` | `config/coils.yaml` `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset (not vukery's `drop_targets:`, see below) |
 | `game.yaml` | `config/game.yaml` `game:` | 4 players, 3 balls |
-| `variables.yaml` | `config/game.yaml` `player_vars:` | `score_level`, `hole_score_count` |
+| `variables.yaml` | `config/game.yaml` `player_vars:` | `hole_score_count` (`score_level` went with the 250,000 extra ball) |
 | `displays.yaml` (`dmd`, 1920×720) | `config/media.yaml` `displays: dmd` | text only (below) |
 | `production/{hardware,fast}.yaml` | `config/environments/production.yaml` | the Nano's NET loop (pf3208, pf0804, bb0804) and RGB port |
 | `monitor/monitor.yaml` | `config/dashboard.yaml` `playfield:` | 140 positions for `vuk me`; `y` flipped (vukery measures from the bottom) |
@@ -50,11 +50,11 @@ branch's first commit.
 | `initialize`: `spins` and `hole_score` counters, lane `light_player`; `hole_score` mode | mode `hole_score` | advance by inlanes, the target, every 5 spins; up to 10; lane colors; collect 50 / 500 / 5,000 / 50,000 |
 | `flash_score` | mode `flash_score` | 15 s; bumpers and spinner 1,000 instead of 100; spinner light; the `bumper_chase` show (new: one ring chases while the other two blink, in turn; MPF flashed all three with `bumper_flash`; the 72 ring LEDs are three light groups) |
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red lights; outlane extra ball once per game; drop targets reset when it ends. More in [Matching the playfield](#matching-the-playfield) |
-| `initialize`: `track_score_levels` | mode `score_levels` | extra ball and knocker at 250,000, once |
+| `initialize`: `track_score_levels` (an extra ball at 250,000) | vukery's built-in `Replay`, customized in `modes/replay/` | new: an extra ball and the knocker at the replay score, once per game. It starts at 290,000, as on Zaccaria's card, and sets itself (the `replay_auto` setting) |
 | `cluster_bombs_a`, `cluster_bombs_b` | mode `cluster_bombs` | one mode taking turns: cluster A (top rollovers 1, 4, 7) then B (2, 3, 5, 6), 8 s each, all ball; lit ones orange, 5,000 instead of 500, posting MPF's `cluster_a_advance_bonus_hit` / `cluster_b_…` for the explosion bonus; the other cluster's fire a near gunshot |
 | `initialize`: the `explosion_bonus` counter and `explosion_bonus_advance` show; `explosion_bonus`, `explosion_multiplier` | mode `explosion_bonus` | the advance target and lit cluster bombs count 1 to 11; the explosion lights show it (the show's steps, in code: white behind, the newest blue); the gun lights the multiplier (red, 10x) for the ball; (count − 1) × 1,000 added as the ball ends, not after a tilt |
 | (none: COMBAT had no service mode) | vukery's built-in `Maintenance`, customized in `modes/maintenance/` | new: start + both flippers, held, between games (production only). The switch, coil and light tests; adjustments (volume, balls per game, warnings to tilt, free play, the resets); audits (games, balls, play time, high scores). The switch test plays `bullet_ping_pool` as each switch closes |
-| `tests/` | `tests/test_combat.py` | 151 specs for everything above; `vuk you` |
+| `tests/` | `tests/test_combat.py` | 153 specs for everything above; `vuk you` |
 
 ## Matching the playfield
 
@@ -91,7 +91,8 @@ The card says 5 balls on one machine and 3 on another. It's 3 here, and the oper
 
 ### Rules
 
-Every rule is migrated but one: in MPF, the missile paid double during multiball.
+Every rule is migrated but two: in MPF, the missile paid double during multiball, and 250,000
+points gave an extra ball (a replay does now).
 
 ### Media
 

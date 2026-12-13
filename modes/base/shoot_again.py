@@ -3,7 +3,7 @@
 The playfield says "SAME PLAYER SHOOTS AGAIN when lit": the light blinks while the
 ball save runs, and stays on while the player has an extra ball to come. A saved ball
 gets "Torna in battaglia sailor!"; an extra ball, its own callout, whoever awarded it
-(score_levels, or laser bombs' outlanes and special).
+(a replay, or laser bombs' outlanes and special). A replay knocks, too.
 
 MPF: the initialize mode's show_player and widget_player on the default ball
 save's events, and base's sound_player. The ball save itself is the
@@ -36,6 +36,10 @@ class ShootAgain:
         if change > 0:
             self.play_sound("missile_advance_3_sfx")   # MPF: on extra_ball_awarded
             self.play_sound("extra_ball")              # the callout
+
+    @on.event("replay_awarded")
+    def knock(self, **_):
+        self.machine.coils["c_knocker"].pulse()
 
     @on.event("ball_save_default_timer_start")
     def shoot_again_lit(self, **_):
