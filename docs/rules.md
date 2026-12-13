@@ -84,6 +84,10 @@ Fuel up the missile and launch it!
 
 ![Fully lit: 50,000](images/screens/missile-ready.jpg)
 
+Collect 5,000 or more, and the missile flies over the display.
+
+![Missile away](images/screens/missile-launch.jpg)
+
 Filling the lane also lights an outlane: 10,000 and a bonus ball, once per game. It stays lit for the
 rest of the ball, and changes sides each time a slingshot fires.
 
