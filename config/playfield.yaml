@@ -1,4 +1,4 @@
-# combat-vukery: the playfield and what balls go through: ball devices and drop targets.
+# combat: the playfield and what balls go through: ball devices and drop targets.
 # vuk it --organize keeps each config section in its file.
 
 # MPF's ball_devices.yaml, as is

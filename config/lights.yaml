@@ -1,4 +1,4 @@
-# combat-vukery: lights and light groups.
+# combat: lights and light groups.
 # vuk it --organize keeps each config section in its file.
 
 lights:                         # MPF's light tags are light groups (light_groups: below)
