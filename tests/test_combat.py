@@ -558,6 +558,18 @@ def describe_combat():
             expect(game.player.extra_balls).to_equal(0)
             expect(_color(game, "l_shoots_again")).to_equal(OFF)
 
+        def it_saves_the_game_ending_callout_for_the_last_ball_played(game):
+            game.machine.settings.set("balls_per_game", 1)
+            _plunged(game)
+            game.player.extra_balls = 1
+            _lose_ball(game)
+            expect(game).to_have_played("ball_ending_pool", times=1)
+            expect(game).not_to_have_played("game_ending_pool")
+
+            game.advance(1)                                         # the extra ball, then it's over
+            _lose_ball(game)
+            expect(game).to_have_played("game_ending_pool", times=1)
+
         def it_calls_out_one_the_end_of_ball_bonus_wins(game):
             _plunged(game)
             game.switch("s_stationary_advance_bonus", times=10)    # a bonus of 10,000

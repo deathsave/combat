@@ -150,6 +150,10 @@ sounds:
   ############
   # as if called on deck, with waves: scripts/sea_callouts.py makes them from
   # the dry recordings in git
+  # (what each one says is above it, in Italian and English)
+
+  # “Spazza il campo minato!”
+  # (Sweep the minefield!)
   flash_score:
     file: flash-score-steve-it.ogg
     track: voice
@@ -159,24 +163,38 @@ sounds:
       attenuation: -5db
       release_point: 1s
       release: 6s
+  # “Rinforzi pronti”
+  # (Reinforcements ready)
   multiball_ready:
     file: multiball-ready-steve-it.ogg
     track: voice
+  # “Paralizza i nostri nemici!”
+  # (Cripple our enemies!)
   multiball_begins:
     file: multiball-begins-jasmine-it.ogg
     track: voice
+  # “Sembrava doloroso.”
+  # (That looked painful.)
   ball_ending_1:
     file: ball-ending-1-jeremyr-it.ogg
     track: voice
+  # “Medico!”
+  # (Medic!)
   ball_ending_2:
     file: ball-ending-2-jeremyf-it.ogg
     track: voice
+  # “Riposa in pace.”
+  # (Rest in peace.)
   game_ending_1:
     file: game-ending-1-jeremyf-it.ogg
     track: voice
+  # “Abbiamo perso la battaglia, ma vinceremo la guerra.”
+  # (We've lost the battle, but we'll win the war.)
   game_ending_2:
     file: game-ending-2-christian-it.ogg
     track: voice
+  # “Torna in battaglia Sailor!”
+  # (Get back into battle, sailor!)
   ball_saved:
     file: ball-saved-mari-it.ogg
     track: voice
@@ -186,6 +204,8 @@ sounds:
       attenuation: -5db
       release_point: 1s
       release: 6s
+  # “Sgancia le bombe”
+  # (Drop the bombs)
   playfield_active_ball_1:
     file: playfield-active-ball-1-mike-it.ogg
     track: voice
@@ -195,9 +215,13 @@ sounds:
       attenuation: -5db
       release_point: 1s
       release: 6s
-  bombs_full:                    # “shoot the gun to start the assault”
+  # “Spara con la pistola per iniziare l'assalto!”
+  # (Shoot the gun to begin the onslaught!)
+  bombs_full:
     file: bombs-full-jeremyr-it.ogg
     track: voice
+  # “Bombe a guida laser attivate”
+  # (Laser guided bombs activated)
   special_bombs:
     file: special-bombs-spencer-it.ogg
     track: voice
@@ -207,18 +231,28 @@ sounds:
       attenuation: -5db
       release_point: 1s
       release: 6s
+  # “Questo è un bel vantaggio”
+  # (That's a nice bonus)
   bonus-max:
     file: bonus-max-mike-it.ogg
     track: voice
+  # “Missili schierati!”
+  # (Missiles deployed!)
   hole_score_redeem:
     file: hole-score-redeem-mari-it.ogg
     track: voice
+  # “Preparati per il lancio!”
+  # (Prepare for launch!)
   hole_score_full:
     file: hole-score-full-spencer-it.ogg
     track: voice
+  # “Sbarramento missilistico completo!”
+  # (Complete missile barrage!)
   hole_score_redeem_max:
     file: hole-score-redeem-max-jasmine-it.ogg
     track: voice
+  # “Palla in più”
+  # (Extra ball)
   extra_ball:
     file: extra-ball-christian-it.ogg
     track: voice
