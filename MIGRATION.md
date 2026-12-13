@@ -6,8 +6,8 @@ COMBAT ran on the [Mission Pinball Framework](https://missionpinball.org)
 vukery can't do yet is left out and listed below, so nothing is lost
 quietly.
 
-The MPF version is still in git history (before this branch's first
-commit) and in the original `deathsave/combat` repo.
+The MPF version is on the `mpf` branch, and in git history before this
+branch's first commit.
 
 ## What's migrated
 
