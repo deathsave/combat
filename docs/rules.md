@@ -3,7 +3,7 @@ Zaccaria Combat!
 
 [![Combat! Pinball](https://github.com/deathsave/combat/actions/workflows/python-app.yml/badge.svg)](https://github.com/deathsave/combat)
 
-![DMD Splash](https://github.com/deathsave/combat/raw/main/splash.png)
+![The display between games](images/screens/attract.jpg)
 
 Brought back from the dead by [unrared](https://unrared.com/), Steve and Josiah. Rescued from the basement by Death Save Pinball Cult. Thanks to the guys at [FAST](http://fastpinballdev.gdsocial.com/) and the [Mission Pinball Project](https://github.com/missionpinball) for all the support.
 
@@ -12,6 +12,8 @@ Learn more about this game [here on IPDB](http://www.ipdb.org/machine.cgi?id=360
 ### Flash Score Hurry Up
 
 ![Flash Score Hurry Up](https://github.com/deathsave/combat/raw/main/docs/flash-score.png)
+
+![Flash Score on the display](images/screens/flash-score.jpg)
 
 **How to activate:**
 
@@ -28,6 +30,10 @@ Learn more about this game [here on IPDB](http://www.ipdb.org/machine.cgi?id=360
 ### Laser-guided Bombs
 
 ![Bombs Drop Target](https://github.com/deathsave/combat/raw/main/docs/drop-target.png)
+
+![Three of the five B.O.M.B.S. down](images/screens/bombs.jpg)
+
+![Laser-guided bombs starting](images/screens/laser-bombs.jpg)
 
 **How to activate:**
 
@@ -61,6 +67,8 @@ Fuel up the missile and launch it!
 
 ![Inlane Advance](https://github.com/deathsave/combat/raw/main/docs/inlane-hole-advance.png)
 
+![Seven advances: 5,000 to collect](images/screens/missile.jpg)
+
 **How to collect:**
 
 * Roll into the saucer at the peak of the missile lane.
@@ -72,9 +80,13 @@ Fuel up the missile and launch it!
 * 5,000 points when up to 90% lit
 * 50,000 points when **fully** lit
 
+![Fully lit: 50,000](images/screens/missile-ready.jpg)
+
 ### Explosion (End of Ball) Bonus
 
 ![Explosion Bonus](https://github.com/deathsave/combat/raw/main/docs/explosion-bonus.png)
+
+![The explosion bonus so far](images/screens/explosion-bonus.jpg)
 
 **How to advance:**
 
@@ -87,12 +99,16 @@ Collected at end of ball.
 
 ![Ball Saves](https://github.com/deathsave/combat/raw/main/docs/outlane-save.png)
 
+![A saved ball: back into battle, sailor!](images/screens/ball-saved.jpg)
+
 **How to get it:**
 
 * Extra Ball: Exceed 250k points **for the first time**
 * Ball Saves: Roll over outlanes (when lit)
 
 ### Multiball
+
+![Multiball on the display](images/screens/multiball.jpg)
 
 **How to activate:**
 

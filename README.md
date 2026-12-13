@@ -37,4 +37,6 @@ vuk on                       # on the machine: run it from boot, as a service (v
   production environments;
 - `modes/`: the rules, one mode per folder;
 - `assets/`: sounds and images;
-- `tests/`: the specs.
+- `tests/`: the specs;
+- `scripts/screenshots.py`: takes the pictures of the display in
+  [the rules](docs/rules.md) again, after a screen changes.
