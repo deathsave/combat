@@ -9,6 +9,14 @@ Thanks to the guys at [FAST](http://fastpinballdev.gdsocial.com/) and the
 [Mission Pinball Project](https://github.com/missionpinball) for
 all the support.
 
+[![Watch: COMBAT at the Northwest Pinball and Arcade Show, 2017](https://i.ytimg.com/vi/88huQ837KaY/maxres1.jpg)](https://www.youtube.com/watch?v=88huQ837KaY)
+
+▶ [**Watch the story**](https://www.youtube.com/watch?v=88huQ837KaY): Josiah and Steve show COMBAT at
+the Northwest Pinball and Arcade Show in 2017, from a $50 find full of mold and rust to a game you can
+play again (Nic's Amazing Pinball Channel, 11 minutes).
+
+How to play it is in [the rules](docs/rules.md).
+
 ![DMD Splash](https://github.com/deathsave/combat/raw/main/splash.png)
 
 Running
