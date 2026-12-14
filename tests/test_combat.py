@@ -363,8 +363,44 @@ def describe_combat():
             game.start_game()
             _drop_all(game)
             game.switch("s_stationary_special")
+            game.advance(0.5)                            # the bank's up again, and still
             game.switch("s_drop_target", times=5)
             expect(game.mode("bombs_dropped")).to_be_running()
+
+        def it_takes_all_five_on_one_ball(game):
+            game.start_game()
+            game.switch("s_drop_target", times=4)
+            _lose_ball(game)
+            game.settle()
+            expect(game.player.ball).to_equal(2)
+            game.switch("s_drop_target", times=4)
+            expect(game.mode("bombs_dropped")).to_be_stopped()
+            game.switch("s_drop_target")
+            expect(game.mode("bombs_dropped")).to_be_running()
+
+        # raising the bank shakes its own switches
+        def it_ignores_the_bank_being_raised_for_the_next_ball(game):
+            game.start_game()
+            game.switch("s_drop_target", times=3)
+            coil = game.machine.coils["c_drop_target"].hw_driver
+            shakes = []
+
+            def shake(_driver):
+                shakes.append(game.player.ball)
+                for switch in ("s_drop_target", "s_drop_target_reset"):
+                    game.machine.clock.call_later(0.1, game.machine.set_switch, switch, 1)
+                    game.machine.clock.call_later(0.2, game.machine.set_switch, switch, 0)
+
+            game.machine.platform.on_driver_fired(coil, shake)
+            score = game.player.score
+            _lose_ball(game)
+            for _ in range(10):
+                game.advance(0.1)
+                expect(game.scene()).not_to_equal("bombs_progress")
+                expect(game.scene()).not_to_equal("bombs_away")
+            expect(shakes).to_contain(2)
+            expect(game.player.score).to_equal(score)
+            expect(game.mode("bombs_dropped")).to_be_stopped()
 
         # Zaccaria's instruction card: the red target, lit, gives a bonus ball
         def it_awards_a_bonus_ball_for_the_first_torpedo_of_the_game(game):

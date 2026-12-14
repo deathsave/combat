@@ -43,7 +43,7 @@ games, hold both flippers and start, then ADJUSTMENTS, BALLS PER GAME.
 
 **How to activate:**
 
-* Drop all five B.O.M.B.S. targets
+* Drop all five B.O.M.B.S. targets on one ball (they stand up again for the next)
 
 **What it does:**
 

@@ -57,10 +57,14 @@ class BaseSounds:
     @on.switch("s_rollover_bonus_ball_2")
     @on.switch("s_stationary_thousand")
     @on.switch("s_stationary_special")
-    @on.switch("s_drop_target")
     @on.switch("s_drop_target_behind")
     def explosion(self):
         self.play_sound("explosion_pool")
+
+    @on.switch("s_drop_target")
+    def bomb_explosion(self):
+        if not self.bank_settling:     # base's
+            self.play_sound("explosion_pool")
 
     @on.switch("s_shooter_lane", state="inactive")
     def first_shot(self):

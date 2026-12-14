@@ -13,6 +13,9 @@ from .shoot_again import ShootAgain  # its light, and the ball save's screen and
 from .sounds import BaseSounds  # the music and a sound per target, in a file next to this one
 from .theme import RED
 
+# after the bank's raised, its own switches shake: not bombs (MPF: initialize raised it, and base
+# started half a second later)
+BANK_SETTLES = 0.5
 BOMBS = 5  # one switch (s_drop_target) for all five B.O.M.B.S. drop targets
 
 
@@ -42,7 +45,7 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
         "s_rollover_advance_hole_2": 1000,
         "s_stationary_thousand": 1000,
         "s_stationary_special": 500,
-        "s_drop_target": 1000,
+        "s_drop_target": lambda mode: 0 if mode.bank_settling else 1000,
         "s_drop_target_behind": 500,
         "s_stationary_advance_bonus": 100,
         "s_stationary_advance_hole_score": 100,
@@ -50,7 +53,7 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
     }
 
     def mode_start(self, **_):
-        self.bombs_left = BOMBS
+        self.count_again()         # B.O.M.B.S. is all five on one ball
         self.machine.coils["c_drop_target"].pulse()   # stand the drop targets up for the new ball
 
         self.light_badges()
@@ -67,6 +70,8 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
     def bomb_dropped(self):
         if self.machine.modes["bombs_dropped"].active:
             return  # the count pauses while laser-guided bombs run
+        if self.bank_settling:
+            return
 
         self.bombs_left -= 1
         self._show_bombs()
@@ -83,8 +88,16 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
 
     @on.switch("s_drop_target_reset")
     def bombs_reset(self):
+        if self.bank_settling:
+            return
         self.post("bombs_complete")  # the reset switch starts it too (MPF: event_player)
 
     @on.event("mode_bombs_dropped_stopped")
     def count_again(self, **_):
+        """The bank's just been raised: five to go, once it's still."""
         self.bombs_left = BOMBS
+        self.bank_settling = True
+        self.delay("bank_settles", BANK_SETTLES, self._bank_settled)
+
+    def _bank_settled(self):
+        self.bank_settling = False

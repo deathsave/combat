@@ -46,7 +46,7 @@ branch's first commit.
 | attract `show_player` | mode `start_screen` | `hole_score_lane_sweep`, `explosion_sweep`, `target_triplet`, `rollover_top_swap` (copied as is), looping between games, and flash score's `bumper_chase` (new: MPF's attract flashed the rings with `bumper_flash`) |
 | `initialize`: `hole_score_collect` show at base start | mode `base` | `modes/base/hole_score_collect.yaml`, copied as is |
 | `base` mode: `variable_player`, `event_player`, `bombs` counter | mode `base` | every base score; 5 drop target hits (or the reset switch) post `bombs_complete` |
-| `initialize`: drop target reset at ball start | mode `base` | pulses `c_drop_target` as each ball starts |
+| `initialize`: drop target reset at ball start | mode `base` | pulses `c_drop_target` as each ball starts, and ignores the bank's switches for the half second MPF waited before starting base: raising it shakes them |
 | `initialize`: `spins` and `hole_score` counters, lane `light_player`; `hole_score` mode | mode `hole_score` | advance by inlanes, the target, every 5 spins; up to 10; lane colors; collect 50 / 500 / 5,000 / 50,000 |
 | `flash_score` | mode `flash_score` | 15 s; bumpers and spinner 1,000 instead of 100; spinner light; the `bumper_chase` show (new: one ring chases while the other two blink, in turn; MPF flashed all three with `bumper_flash`; the 72 ring LEDs are three light groups) |
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red light; drop targets reset when it ends. More in [Matching the playfield](#matching-the-playfield) |
