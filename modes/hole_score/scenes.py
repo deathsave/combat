@@ -3,12 +3,12 @@ launch, when it flies over the score (assets/images/missile.png, from scripts/mi
 
 from vukery.media.scenes import Image, Scene, scene
 
-from ..base.progress import progress_slide
-from ..base.scenes import score
+from ..shared.progress import progress_slide
+from ..shared.score import score
 
 LABELS = [str(number) for number in range(1, 11)]
 
-FLIGHT_SECONDS = 1.8     # as long as missile_launch.yaml's lights
+FLIGHT_SECONDS = 1.8     # as long as the missile_launch show's lights
 MISSILE_HEIGHT = 0.3     # of the display
 
 

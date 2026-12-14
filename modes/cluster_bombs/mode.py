@@ -42,45 +42,24 @@ class ClusterBombs(Mode):
         for switch in cluster
     }
 
-    def mode_start(self, **_):
+    def mode_start(self):
         self.cluster = "a"      # MPF: cluster A starts each ball
         self._light()
-
-    def mode_stop(self, **_):
-        for cluster in CLUSTERS.values():
-            for switch in cluster:
-                self.machine.lights[switch.replace("s_", "l_", 1)].off()
-
-    def _light(self):
-        for name, cluster in CLUSTERS.items():
-            for switch in cluster:
-                light = self.machine.lights[switch.replace("s_", "l_", 1)]
-                if name == self.cluster:
-                    light.color(LIT)
-                else:
-                    light.off()
-
-        self.delay("turn", SECONDS, self._next)
+        self.every("turn", SECONDS, self._next)
 
     def _next(self):
         self.cluster = "b" if self.cluster == "a" else "a"
         self._light()
 
-    @on.switch("s_rollover_top_1")
-    @on.switch("s_rollover_top_4")
-    @on.switch("s_rollover_top_7")
-    def cluster_a(self):
-        self._hit("a")
+    def _light(self):
+        for name, cluster in CLUSTERS.items():
+            lights = [switch.replace("s_", "l_", 1) for switch in cluster]
+            self.light(lights, LIT if name == self.cluster else None)
 
-    @on.switch("s_rollover_top_2")
-    @on.switch("s_rollover_top_3")
-    @on.switch("s_rollover_top_5")
-    @on.switch("s_rollover_top_6")
-    def cluster_b(self):
-        self._hit("b")
-
-    def _hit(self, cluster):
-        if cluster == self.cluster:
-            self.post(f"cluster_{cluster}_advance_bonus_hit")   # the explosion bonus counts these
+    @on.switch(*CLUSTERS["a"], *CLUSTERS["b"])
+    def rollover(self, switch):
+        if switch in CLUSTERS[self.cluster]:
+            # the explosion bonus counts these
+            self.post(f"cluster_{self.cluster}_advance_bonus_hit")
         else:
             self.play_sound("gun_shot_near_sfx")

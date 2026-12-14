@@ -6,8 +6,8 @@ MPF's attract mode had the title, and who saved it.
 
 from vukery.media.scenes import Scene, Text, scene
 
-from ..base.scenes import corner_scores
-from ..base.theme import CREAM, GOLD, RED, SKY, backdrop  # the cabinet's colors
+from ..shared.score import corner_scores
+from ..shared.theme import CREAM, GOLD, RED, SKY, backdrop  # the cabinet's colors
 
 
 def to_beat(label, value, x):

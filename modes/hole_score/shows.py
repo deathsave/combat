@@ -1,13 +1,10 @@
-# A big collect (5,000 or 50,000): a rocket climbs the hole score lanes, the
-# missile flashes, and the explosion lights burst out from the trough up.
-every: 0.05s
-lights: [hole_score_lanes, l_missile, explosions]   # 10 lanes, the missile, 10 explosions
-colors:
-  W: 'ffffff'
-  Y: 'ffff00'
-  O: 'ff8000'
-  R: 'ff0000'
-frames: |
+"""A big collect: 5,000 or 50,000."""
+
+from vukery.shows import frames, show
+
+COLORS = {"W": "ffffff", "Y": "ffff00", "O": "ff8000", "R": "ff0000"}
+
+LAUNCH = """
   Y......... . ..........
   OY........ . ..........
   ROY....... . ..........
@@ -44,3 +41,16 @@ frames: |
   .......... . ..........
   YYYYYYYYYY Y ..........
   .......... . ..........
+"""
+
+
+@show
+def missile_launch():
+    """A rocket climbs the 10 hole score lanes, the missile flashes, and the 10 explosion lights
+    burst out from the trough up."""
+    return frames(
+        LAUNCH,
+        lights=("hole_score_lanes", "l_missile", "explosions"),
+        every=0.05,
+        colors=COLORS,
+    )

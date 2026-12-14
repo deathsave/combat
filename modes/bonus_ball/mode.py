@@ -36,43 +36,30 @@ class BonusBall(Mode):
 
     scoring = {outlane: lit_points(outlane) for outlane in LIGHTS}
 
-    def mode_start(self, **_):
-        self.lit = None             # the switch of the outlane that's lit
+    player_vars = {"had_bonus_ball": False}      # once a game
 
-    def mode_stop(self, **_):
-        self._light(None)
+    def mode_start(self):
+        self.lit = None             # the switch of the outlane that's lit
 
     def _light(self, lit):
         self.lit = lit
 
-        for outlane, name in LIGHTS.items():
-            light = self.machine.lights[name]
-            if outlane == lit:
-                light.color(LIT)
-            else:
-                light.off()
+        for outlane, light in LIGHTS.items():
+            self.light(light, LIT if outlane == lit else None)
 
     @on.event("hole_score_full")
-    def light_one(self, **_):
-        if self.lit is None and not self.player.get("had_bonus_ball", False):
+    def light_one(self):
+        if self.lit is None and not self.player.had_bonus_ball:
             self._light(LEFT)
 
-    @on.switch("s_slingshot_1")
-    @on.switch("s_slingshot_2")
+    @on.switch("s_slingshot_1", "s_slingshot_2")
     def swap(self):
         if self.lit is not None:
             self._light(RIGHT if self.lit == LEFT else LEFT)
 
-    @on.switch("s_rollover_bonus_ball_1")
-    def left_outlane(self):
-        self._hit(LEFT)
-
-    @on.switch("s_rollover_bonus_ball_2")
-    def right_outlane(self):
-        self._hit(RIGHT)
-
-    def _hit(self, outlane):
-        if outlane != self.lit:
+    @on.switch(LEFT, RIGHT)
+    def outlane(self, switch):
+        if switch != self.lit:
             return
 
         self._light(None)

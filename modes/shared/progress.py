@@ -45,6 +45,8 @@ def progress_slide(mode, title, labels):
 class Progress:
     """Mixed into a mode whose feature builds up."""
 
+    slide_priority = 1             # just above the mode's own scenes
+
     def show_progress(self, slide, colors, caption):
         """Light the plates (a color each, or None for unlit), say ``caption``, and show the slide
         for SECONDS (from now: another hit keeps it up)."""
@@ -55,7 +57,4 @@ class Progress:
                 f"progress_{number}_text": text_on(color) if color else DIM,
             }
         self.publish(**values)
-
-        # just above the mode's own scenes, and gone again after a moment
-        self.show_scene(slide, priority=1)
-        self.delay("progress", SECONDS, lambda: self.remove_scene(slide))
+        self.show_scene(slide, priority=self.slide_priority, seconds=SECONDS)

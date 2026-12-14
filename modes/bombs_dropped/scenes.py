@@ -3,7 +3,7 @@ starts (assets/images/bomb.png, from scripts/bomb.py)."""
 
 from vukery.media.scenes import Image, Scene, scene
 
-from ..base.scenes import score
+from ..shared.score import score
 
 FALL_SECONDS = 1.2       # top to bottom, for each bomb
 BOMB_HEIGHT = 0.4        # of the display

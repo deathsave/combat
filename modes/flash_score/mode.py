@@ -7,6 +7,9 @@ and the spinner is lit.
 
 from vukery import Mode, Score, on
 
+from ..shared.shows import bumper_chase
+from .shows import flash_start
+
 FLASH_SECONDS = 15
 
 
@@ -21,18 +24,14 @@ class FlashScore(Mode):
         "s_spinner": Score(1000, block=True),
     }
 
-    def mode_start(self, **_):
+    def mode_start(self):
         self.start_clock()
-        self.machine.lights["l_spinner"].color("ffffff")
+        self.light("l_spinner")
 
-        self.play_show("flash_start", loops=3, priority=10)   # flash_start.yaml: 4 strobes, over…
-        self.play_show("bumper_chase")   # bumper_chase.yaml: the rings take turns, until it stops
+        self.play_show(flash_start, loops=3, priority=10)   # 4 strobes, over…
+        self.play_show(bumper_chase)      # …the rings taking turns, until it stops
         self.play_sound("flash_score", delay=1.0)   # the callout
 
-    @on.switch("s_kicker_gun")
-    @on.switch("s_kicker_missile")
+    @on.switch("s_kicker_gun", "s_kicker_missile")
     def start_clock(self):
         self.delay("over", FLASH_SECONDS, self.stop)   # it also ends with the ball
-
-    def mode_stop(self, **_):
-        self.machine.lights["l_spinner"].off()

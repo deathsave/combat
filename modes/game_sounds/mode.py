@@ -12,26 +12,25 @@ class GameSounds(Mode):
     priority = 10
     start_on = "reset_complete"
     game_mode = False
-    stop_on_ball_end = False
     entering = False   # someone's entering a high score
 
     @on.event("mode_game_started")
-    def game_started(self, **_):
+    def game_started(self):
         self.play_sound("gun_explosion_sfx")
 
     @on.event("player_added")
-    def second_player(self, number, **_):
+    def second_player(self, number):
         if number == 2:   # MPF: multiplayer_game
             self.play_sound("bullet_ping_pool")
 
     @on.event("high_score_enter_initials")
-    def high_score_music(self, **_):
+    def high_score_music(self):
         if not self.entering:   # once, however many players enter initials
             self.entering = True
             self.play_sound("multiball_bgm")
 
     @on.event("high_score_complete")
-    def high_score_music_over(self, **_):
+    def high_score_music_over(self):
         if self.entering:
             self.entering = False
             self.stop_sound("multiball_bgm")

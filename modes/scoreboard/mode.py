@@ -22,14 +22,14 @@ LAST, BEST, DAY = "last_scores", "best_today", "best_today_date"
 class Scoreboard(Mode):
     start_on = "reset_complete"
     game_mode = False         # between games too
-    stop_on_ball_end = False
 
-    def mode_start(self, **_):
+    def mode_start(self):
         self.show_last()
-        self.check_the_day()
+        self.show_best()
+        self.every("day", CHECK_EVERY, self.show_best)
 
     @on.event("game_will_end")   # after the last ball's bonus
-    def game_over(self, **_):
+    def game_over(self):
         scores = [player.score for player in self.machine.game.players]
         best = max(self.best(), *scores)
 
@@ -55,7 +55,3 @@ class Scoreboard(Mode):
 
     def show_best(self):
         self.publish(best=f"{self.best():02,}")
-
-    def check_the_day(self):
-        self.show_best()
-        self.delay("day", CHECK_EVERY, self.check_the_day)

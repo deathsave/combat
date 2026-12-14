@@ -4,18 +4,21 @@ MPF: the base mode's variable_player, event_player and bombs counter, plus
 the initialize mode's drop target reset at the start of each ball.
 """
 
-from vukery import Mode, on
+from vukery import BallHold, BallSave, Mode, on
 
+from ..shared.progress import Progress  # B.O.M.B.S. as it builds up
+from ..shared.score import score
+from ..shared.theme import RED
 from .badges import Badges  # the features running, along the top of the score
-from .progress import Progress  # B.O.M.B.S. as it builds up
-from .scenes import bombs_progress, score, shoot_again
+from .scenes import bombs_progress, shoot_again
 from .shoot_again import ShootAgain  # its light, and the ball save's screen and callouts
+from .shows import missile_glow
 from .sounds import BaseSounds  # the music and a sound per target, in a file next to this one
-from .theme import RED
 
 # after the bank's raised, its own switches shake: not bombs (MPF: initialize raised it, and base
 # started half a second later)
 BANK_SETTLES = 0.5
+GUN_HOLDS = 1.0     # seconds the gun keeps a ball
 BOMBS = 5  # one switch (s_drop_target) for all five B.O.M.B.S. drop targets
 
 
@@ -24,6 +27,21 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
     start_on = "ball_started"
 
     scenes = (score, shoot_again, bombs_progress)
+
+    ball_save = BallSave(
+        name="default",
+        active_time=10,
+        hurry_up_time=2,              # part of active_time
+        grace_period=2,               # and this is after it, so 12 seconds in all
+        auto_launch=False,
+        # the plunge, and not the first switch hit: the drop targets' switch flickers as the bank's
+        # raised, before the ball's even out (seen on the machine, 2026-11-28)
+        timer_start_events="s_shooter_lane_inactive",
+    )
+
+    gun = BallHold("bd_gun", balls_to_hold=1, name="gun_hold")   # laser bombs has its own
+
+    player_vars = {"launch_called_out": False}                   # each player's first (sounds.py)
 
     scoring = {                       # MPF: variable_player
         "s_bumper_1": 100,
@@ -52,23 +70,19 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
         "s_kicker_gun": 5000,
     }
 
-    def mode_start(self, **_):
+    def mode_start(self):
         self.count_again()         # B.O.M.B.S. is all five on one ball
         self.machine.coils["c_drop_target"].pulse()   # stand the drop targets up for the new ball
 
         self.light_badges()
         self.light_shoot_again()   # an extra ball may be left from the last ball
         self.show_scene(score)
-        # the missile light pulses red to yellow (hole_score_collect.yaml)
-        self.play_show("hole_score_collect")
+        self.play_show(missile_glow)
         self.start_music()
-
-    def mode_stop(self, **_):
-        self.machine.lights["l_shoots_again"].off()
 
     @on.switch("s_drop_target")
     def bomb_dropped(self):
-        if self.machine.modes["bombs_dropped"].active:
+        if self.is_running("bombs_dropped"):
             return  # the count pauses while laser-guided bombs run
         if self.bank_settling:
             return
@@ -93,7 +107,7 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
         self.post("bombs_complete")  # the reset switch starts it too (MPF: event_player)
 
     @on.event("mode_bombs_dropped_stopped")
-    def count_again(self, **_):
+    def count_again(self):
         """The bank's just been raised: five to go, once it's still."""
         self.bombs_left = BOMBS
         self.bank_settling = True
@@ -101,3 +115,17 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
 
     def _bank_settled(self):
         self.bank_settling = False
+
+    # --- the gun's ball: kicked out a second after it lands, unless laser bombs wants it
+
+    @on.event("ball_hold_gun_hold_full")
+    def kick_out(self):
+        self.delay("kick_out", GUN_HOLDS, self.gun.release_one)
+
+    @on.event("mode_bombs_dropped_started")
+    def leave_gun_to_laser_bombs(self):
+        self.gun.disable()
+
+    @on.event("mode_bombs_dropped_stopped")
+    def take_gun_back(self):
+        self.gun.enable()

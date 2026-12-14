@@ -19,11 +19,11 @@ branch's first commit.
 | light tags (`tag_hole_score`) | `config/lights.yaml` `light_groups: hole_score_lanes` | plus `bumper1_ring`, `bumper2_ring`, `bumper3_ring` for the bumper flash |
 | `config/common/devices/flippers.yaml` | `config/coils.yaml` `flippers:` | as is: dual-wound, with EOS (main coil cut by EOS, hold coil holds) |
 | `ball_devices.yaml` | `config/playfield.yaml` `ball_devices:` | as is: the trough (with its jam switch, jam pulse and timeouts), the shooter lane (`mechanical_eject`; in `vuk me` the ball waits there until you click `s_shooter_lane`), and the gun and missile kickers (entrance switches) |
-| the `ball_holds` of `initialize` and `bombs_dropped` | `config/game.yaml` `ball_holds:` | `missile_hold`, `gun_hold` and `gun_multi`; each also names when its mode would have stopped |
-| `multiball` mode | `config/game.yaml` `multiballs:` and mode `multiball` | `multi_bombs`, 2 balls, no shoot again; its scoring (bumpers and spinner 10x, the rest 2x) and `multiball_score`, its music (base's stops and comes back at 16 s), the bumper flash and the spinner light |
+| the `ball_holds` of `initialize` and `bombs_dropped` | modes `hole_score`, `base` and `bombs_dropped` (`BallHold`) | `missile_hold`, `gun_hold` and `gun_multi`, each on its mode |
+| `multiball` mode | mode `multiball` (`Multiball`) | `multi_bombs`, 2 balls, no shoot again; its scoring (bumpers and spinner 10x, the rest 2x) and `multiball_score`, its music (base's stops and comes back at 16 s), the bumper flash and the spinner light |
 | `config/common/devices/autofire_coils.yaml` | `config/coils.yaml` `autofire_coils:` | both slingshots, three pop bumpers, the drop target reset (not vukery's `drop_targets:`, see below) |
 | `game.yaml` | `config/game.yaml` `game:` | 4 players, 3 balls |
-| `variables.yaml` | `config/game.yaml` `player_vars:` | `hole_score_count` (`score_level` went with the 250,000 extra ball) |
+| `variables.yaml` | `player_vars` on the mode each belongs to | `hole_score_count` (`score_level` went with the 250,000 extra ball) |
 | `displays.yaml` (`dmd`, 1920×720) | `config/media.yaml` `displays: dmd` | text only (below) |
 | `production/{hardware,fast}.yaml` | `config/environments/production.yaml` | the Nano's NET loop (pf3208, pf0804, bb0804) and RGB port |
 | `monitor/monitor.yaml` | `config/dashboard.yaml` `playfield:` | 140 positions for `vuk me`; `y` flipped (vukery measures from the bottom) |
@@ -34,7 +34,7 @@ branch's first commit.
 | `game_over` mode and the `game_ending` queue relay | mode `game_over` (`use_wait_queue`) | every player's score and GAME OVER, with the `high_scores_scroll_dmd` show as four scrolling scenes going round, for as long as its song plays (`high_score_bgm`, once: 92.4 s; MPF: 46 s, while the song played on, twice), or until start. After a high score, it begins once the initials are in, and always after the match (new) |
 | `tilt` mode (MPF's built-in, configured) | vukery's built-in `Tilt`, customized in `modes/tilt/` | 3 warnings, 500 ms between them, 5 s to settle; "Pericolo!", "Attenzione, pericolo!" and TILT. `base`'s own `tilt:` section isn't migrated: MPF only read the tilt mode's |
 | `playfields.yaml` | `playfields:` | as is: ball search on, 15 s, 250 ms between coils, 10 s between rounds. The ball devices take part with their own `ball_search_order`: the gun 1, the missile 2, the trough 3 |
-| `ball_saves.yaml` | `ball_saves:` | 10 s from the plunge (MPF: the first playfield switch), a 2 s hurry-up and grace period, one ball |
+| `ball_saves.yaml` | mode `base` (`BallSave`) | 10 s from the plunge (MPF: the first playfield switch), a 2 s hurry-up and grace period, one ball |
 | the shoot again shows, widget and callout | mode `base` (`modes/base/shoot_again.py`) | the light blinks while the save runs (faster in the hurry-up), "Torna in battaglia sailor!" over the score after a save, `ball_saved` |
 | `high_score_bgm` | mode `game_over` | game over's song, from its start; game over ends with it. While high scores are entered, `game_sounds` plays `multiball_bgm` instead (new) |
 | `sound_system.yaml`, `sounds.yaml`, `sound_pools.yaml` | `config/media.yaml` `sound_system:`, `config/sounds.yaml` | copied as is: three tracks, 37 sounds, 7 pools; the music track's `events_when_*` are left out (nothing listened for them) |
@@ -43,8 +43,8 @@ branch's first commit.
 | attract widgets (`title`, `credit`, `company`) | mode `start_screen`, scene `title` | the title scrolling right, the company pulsating slowly. New: the replay score, today's best and the last game's scores (mode `scoreboard`) |
 | game widgets (`current_score`, `player_up`, `ball_count`, `p1_score` to `p4_score`) | mode `base`, scene `score` | the score pulsating fast (at least two digits), "Marinaio N Avanti", "Boccia: N", each player's score in a corner |
 | `animations.yaml` (`scroll_right`, `pulsate_fast`, `pulsate_slow`) | `.moves(...)`, `.blinks(..., fade=True)` | |
-| attract `show_player` | mode `start_screen` | `hole_score_lane_sweep`, `explosion_sweep`, `target_triplet`, `rollover_top_swap` (copied as is), looping between games, and flash score's `bumper_chase` (new: MPF's attract flashed the rings with `bumper_flash`) |
-| `initialize`: `hole_score_collect` show at base start | mode `base` | `modes/base/hole_score_collect.yaml`, copied as is |
+| attract `show_player` | mode `start_screen` | `lane_sweep`, `explosion_sweep`, `target_triplet`, `rollover_swap` (in Python, the same steps), looping between games, and flash score's `bumper_chase` (new: MPF's attract flashed the rings with `bumper_flash`) |
+| `initialize`: `hole_score_collect` show at base start | mode `base` | `missile_glow` in `modes/base/shows.py`, the same steps |
 | `base` mode: `variable_player`, `event_player`, `bombs` counter | mode `base` | every base score; 5 drop target hits (or the reset switch) post `bombs_complete` |
 | `initialize`: drop target reset at ball start | mode `base` | pulses `c_drop_target` as each ball starts, and ignores the bank's switches for the half second MPF waited before starting base: raising it shakes them |
 | `initialize`: `spins` and `hole_score` counters, lane `light_player`; `hole_score` mode | mode `hole_score` | advance by inlanes, the target, every 5 spins; up to 10; lane colors; collect 50 / 500 / 5,000 / 50,000 |
@@ -54,7 +54,7 @@ branch's first commit.
 | `cluster_bombs_a`, `cluster_bombs_b` | mode `cluster_bombs` | one mode taking turns: cluster A (top rollovers 1, 4, 7) then B (2, 3, 5, 6), 8 s each, all ball; lit ones orange, 5,000 instead of 500, posting MPF's `cluster_a_advance_bonus_hit` / `cluster_b_…` for the explosion bonus; the other cluster's fire a near gunshot |
 | `initialize`: the `explosion_bonus` counter and `explosion_bonus_advance` show; `explosion_bonus`, `explosion_multiplier` | mode `explosion_bonus` | the advance target and lit cluster bombs count 1 to 11; the explosion lights show it (the show's steps, in code: white behind, the newest blue); the gun lights the multiplier (red, 10x) for the ball; (count − 1) × 1,000 added as the ball ends, not after a tilt |
 | (none: COMBAT had no service mode) | vukery's built-in `Maintenance`, customized in `modes/maintenance/` | new: start + both flippers, held, between games (production only). The switch, coil and light tests; adjustments (volume, balls per game, warnings to tilt, free play, the resets); audits (games, balls, play time, high scores). The switch test plays `bullet_ping_pool` as each switch closes |
-| `tests/` | `tests/test_combat.py` | 160 specs for everything above; `vuk you` |
+| `tests/` | `tests/` | a file per feature; `vuk you` |
 
 ## Matching the playfield
 
@@ -127,9 +127,9 @@ points gave an extra ball (a replay does now).
   spinner (`flash_start`); a 5,000 or 50,000 missile collect launches a
   rocket up the hole score lanes into an explosion (`missile_launch`, twice
   for 50,000); laser bombs sweeps a red laser over the top rollovers and the
-  explosion lights (`laser_bombs`); multiball flashes everything red and
+  explosion lights (`laser_sweep`); multiball flashes everything red and
   white as it starts (`multiball_start`), then the bumper rings turn like
-  red alarm beacons until it ends (`multiball_alarm`, in place of MPF's
+  red alarm beacons until it ends (`alarm`, in place of MPF's
   `bumper_flash`). Two light groups help: `explosions` (from the trough up)
   and `rollover_tops`.
 - **Light shows:** all ten are migrated; `explosion_bonus_advance` is code
