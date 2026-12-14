@@ -13,7 +13,7 @@ from vukery import BallHold, Mode, Score, on
 from .scenes import SECONDS, bombs_away
 from .shows import laser_sweep
 
-LIT = "ff0000"
+LIT = "red"
 GUN_CALLOUT = 5.0   # seconds in: special_bombs starts at 2 and lasts 2.9
 
 

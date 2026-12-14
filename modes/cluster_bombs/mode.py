@@ -13,12 +13,13 @@ other on their 8-second timers all ball long. Here they're one mode.
 
 from vukery import Mode, Score, on
 
+from ..shared.theme import LAMP_ORANGE
+
 CLUSTERS = {
     "a": ("s_rollover_top_1", "s_rollover_top_4", "s_rollover_top_7"),
     "b": ("s_rollover_top_2", "s_rollover_top_3", "s_rollover_top_5", "s_rollover_top_6"),
 }
 SECONDS = 8          # MPF: timers counting up from 0 to 8
-LIT = "ff8000"       # orange
 
 
 def lit_points(switch):
@@ -54,7 +55,7 @@ class ClusterBombs(Mode):
     def _light(self):
         for name, cluster in CLUSTERS.items():
             lights = [switch.replace("s_", "l_", 1) for switch in cluster]
-            self.light(lights, LIT if name == self.cluster else None)
+            self.light(lights, LAMP_ORANGE if name == self.cluster else None)
 
     @on.switch(*CLUSTERS["a"], *CLUSTERS["b"])
     def rollover(self, switch):

@@ -20,6 +20,8 @@ PINK = "d9688f"        # the playfield's sunset (SPECIAL)
 SKY = "93b4d6"         # the playfield's sky
 GREEN = "6fae3c"       # the first missile lanes
 
+LAMP_ORANGE = "ff8000"     # for the playfield's lights, which need more than the print
+
 # plates (the badges, the progress slides): lit like the playfield's inserts, or dark
 DARK, DIM = "232b5e", "59609a"   # an unlit plate, and its letters
 

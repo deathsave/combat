@@ -16,7 +16,7 @@ from vukery import Mode, Score, on
 
 LIGHTS = {"s_rollover_bonus_ball_1": "l_bonus_ball_1", "s_rollover_bonus_ball_2": "l_bonus_ball_2"}
 LEFT, RIGHT = LIGHTS
-LIT = "ff0000"
+LIT = "red"
 
 
 def lit_points(outlane):

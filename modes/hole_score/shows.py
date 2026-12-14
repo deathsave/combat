@@ -2,7 +2,9 @@
 
 from vukery.shows import frames, show
 
-COLORS = {"W": "ffffff", "Y": "ffff00", "O": "ff8000", "R": "ff0000"}
+from ..shared.theme import LAMP_ORANGE
+
+COLORS = {"W": "white", "Y": "yellow", "O": LAMP_ORANGE, "R": "red"}
 
 LAUNCH = """
   Y......... . ..........
