@@ -4,7 +4,7 @@ from vukery.shows import show, step
 
 from ..shared.shows import CHASE, CHASE_EVERY
 
-WHITE = "ffffff"
+WHITE = "white"
 FLASH_FOR = 0.12
 
 

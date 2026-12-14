@@ -2,7 +2,7 @@
 
 from vukery.shows import frames, show
 
-RED, DIM = "ff0000", "600000"
+RED, DIM = "red", "600000"
 
 SWEEP = """
   ....... ..........

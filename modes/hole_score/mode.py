@@ -26,8 +26,8 @@ MAX = 10
 SPINS_PER_ADVANCE = 5
 HOLDS = 1.0               # seconds the saucer keeps a ball
 LANES = [f"l_hole_score_lane_{number}" for number in range(1, MAX + 1)]
-GREEN, PINK, YELLOW, ORANGE = "56a20a", "ff69b4", "ffff00", "ff8000"
-LANE_COLORS = [GREEN] * 3 + [PINK] * 3 + [YELLOW] * 3 + [ORANGE]
+GREEN, PINK, YELLOW = "56a20a", "ff69b4", "yellow"
+LANE_COLORS = [GREEN] * 3 + [PINK] * 3 + [YELLOW] * 3 + [theme.LAMP_ORANGE]
 SLIDE_COLORS = [theme.GREEN] * 3 + [theme.PINK] * 3 + [theme.GOLD] * 3 + [theme.ORANGE]
 
 

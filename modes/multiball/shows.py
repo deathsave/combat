@@ -4,7 +4,7 @@ from vukery.shows import show, step
 
 from ..shared.shows import BUMPERS, RING, ring_light
 
-RED, WHITE = "ff0000", "ffffff"
+RED, WHITE = "red", "white"
 EVERYTHING = (
     "bumper1_ring",
     "bumper2_ring",
@@ -16,7 +16,7 @@ EVERYTHING = (
     "l_special",
 )
 
-BEAM = ("ff0000", "ff0000", "800000", "800000", "200000", "200000")     # bright at the front
+BEAM = ("red", "red", "800000", "800000", "200000", "200000")     # bright at the front
 APART = len(RING) // len(BUMPERS)
 
 

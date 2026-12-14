@@ -20,7 +20,7 @@ from .scenes import explosion_progress
 
 MOST = 11          # MPF: count_complete_value; it stops there
 LIGHTS = [f"l_explosion_{number}" for number in range(1, 11)]
-WHITE, BLUE, RED = "ffffff", "0029de", "ff0000"
+WHITE, BLUE, RED = "white", "0029de", "red"
 
 
 class ExplosionBonus(Progress, Mode):

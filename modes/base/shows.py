@@ -2,7 +2,7 @@
 
 from vukery.shows import show, step
 
-RED_TO_YELLOW = ("ff0000", "ff1900", "ff3300", "ff4d00", "ff6600", "ff8000", "ff9900", "ffb300")
+RED_TO_YELLOW = ("red", "ff1900", "ff3300", "ff4d00", "ff6600", "ff8000", "ff9900", "ffb300")
 YELLOW = "ffcc00"
 
 
