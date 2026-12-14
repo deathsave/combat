@@ -121,6 +121,8 @@ points gave an extra ball (a replay does now).
   `s_rollover_advance_hole_score_1` and `_2`, which aren't COMBAT's
   switches, so those gun shots never played. Here they play on
   `s_rollover_advance_hole_1` and `_2`.
+- **A pop bumper that's hit** flashes its ring white, then a light goes around it once
+  (mode `bumper_lights`).
 - **New shows** for the big moments: flash score strobes the rings and
   spinner (`flash_start`); a 5,000 or 50,000 missile collect launches a
   rocket up the hole score lanes into an explosion (`missile_launch`, twice

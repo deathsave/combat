@@ -99,3 +99,9 @@ switches:
   s_stationary_advance_hole_score:
     number: pf3208-8
     tags: playfield_active
+
+switch_groups:
+  bumpers:                      # in the order of their rings: bumper1_ring…
+    - s_bumper_1
+    - s_bumper_2
+    - s_bumper_3

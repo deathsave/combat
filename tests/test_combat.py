@@ -179,6 +179,41 @@ def describe_combat():
             game.switch("s_bumper_1")
             expect(game.game).to_equal(None)
 
+    def describe_bumper_lights():
+        def it_flashes_the_bumpers_ring_then_goes_around_once(game):
+            game.start_game()
+            game.switch("s_bumper_2")
+            ring = game.machine.light_groups["bumper2_ring"]
+            expect({light.current_color() for light in ring}).to_equal({WHITE})
+
+            game.advance(0.12 + 0.58)                         # on row 15
+            expect(_color(game, "l_bumper2_15")).to_equal(BLUE)
+            expect(_color(game, "l_bumper2_1")).to_equal((0, 0, 0))
+            game.advance(1)
+            expect({light.current_color() for light in ring}).to_equal({(0, 0, 0)})
+
+        def it_leaves_the_other_bumpers_alone(game):
+            game.start_game()
+            game.switch("s_bumper_2")
+            expect(_color(game, "l_bumper1_1")).to_equal((0, 0, 0))
+            expect(_color(game, "l_bumper3_1")).to_equal((0, 0, 0))
+
+        def it_starts_over_when_its_hit_again(game):
+            game.start_game()
+            game.switch("s_bumper_1")
+            game.advance(0.5)
+            game.switch("s_bumper_1")
+            expect(_color(game, "l_bumper1_20")).to_equal(WHITE)
+
+        def it_shows_over_flash_score_which_carries_on(game):
+            game.start_game()
+            game.switch("s_kicker_gun")
+            game.advance(1)
+            game.switch("s_bumper_3")
+            expect(_color(game, "l_bumper3_1")).to_equal(WHITE)
+            game.advance(1.5)                                 # 2.5 s in: ring 3's turn to chase
+            expect(_color(game, "l_bumper3_15")).to_equal(BLUE)
+
     def describe_flash_score():  # MPF: flash_score
         def it_starts_when_the_gun_or_missile_kicker_is_hit(game):
             game.start_game()
