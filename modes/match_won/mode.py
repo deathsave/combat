@@ -12,7 +12,6 @@ class MatchWon(Mode):
     start_on = "match_has_match"
     stop_on = "mode_match_stopped"
     game_mode = False         # it runs as the game ends
-    stop_on_ball_end = False
     scenes = (match_won,)
 
     def mode_start(self, winner_number=0, **numbers):

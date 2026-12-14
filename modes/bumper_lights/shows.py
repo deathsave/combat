@@ -2,11 +2,10 @@
 
 from vukery.shows import show, step
 
-WHITE = "ffffff"
-CHASE = ("0029DE", "00145F", "000628")   # flash score's chase: the head, then its fading tail
+from ..shared.shows import CHASE, CHASE_EVERY
 
+WHITE = "ffffff"
 FLASH_FOR = 0.12
-EVERY = 0.04                             # a lap of the 24 lights is about a second, as that one's
 
 
 @show
@@ -18,4 +17,4 @@ def bumper_hit(lights):
         for behind, color in enumerate(CHASE):
             if 0 <= head - behind < len(lights):
                 ring[lights[head - behind]] = color
-        yield step(EVERY, lights=ring)
+        yield step(CHASE_EVERY, lights=ring)

@@ -11,30 +11,13 @@ for the score scene as {base.badge_<feature>_<plate>_label}, _color and _text,
 the plates being "steady" and "flash".
 """
 
-from dataclasses import dataclass
-
 from vukery import on
 
-from .theme import BLUE, DARK, DIM, GOLD, PINK, RED, WHITE, text_on
+from ..shared.score import BADGES, PLATES
+from ..shared.theme import DARK, DIM, text_on
 
-
-@dataclass(frozen=True)
-class Badge:
-    label: str
-    colors: tuple[str, ...]      # lit: one color, or two to flash between
-    lit: str | None = None       # what it says lit, if not its label
-    width: float = 1.0           # its share of the row
-
-
-BADGES = {
-    "flash_score": Badge("FLASH SCORE", (WHITE, BLUE), lit="HIT THE POPS", width=1.2),
-    "laser_bombs": Badge("LASER BOMBS", (RED,), width=1.25),
-    "multiball": Badge("MULTIBALL", (PINK,)),
-    "bonus_x10": Badge("BONUS X10", (GOLD,), width=1.1),
-}
 # the modes that are features: laser bombs is the bombs_dropped mode
 MODES = {"flash_score": "flash_score", "laser_bombs": "bombs_dropped", "multiball": "multiball"}
-PLATES = ("steady", "flash")
 
 
 class Badges:
@@ -43,28 +26,23 @@ class Badges:
     def light_badges(self):
         """Every badge as it is now (a new ball: the multiplier is out, a feature may run on)."""
         self.lit = {
-            feature: feature in MODES and self._running(MODES[feature])
+            feature: feature in MODES and self.is_running(MODES[feature])
             for feature in BADGES
         }
         self._publish_badges()
 
-    @on.event("mode_flash_score_started")
-    @on.event("mode_flash_score_stopped")
-    @on.event("mode_bombs_dropped_started")
-    @on.event("mode_bombs_dropped_stopped")
-    @on.event("mode_multiball_started")
-    @on.event("mode_multiball_stopped")
-    def feature_changed(self, **_):
+    @on.event(
+        "mode_flash_score_started",
+        "mode_flash_score_stopped",
+        "mode_bombs_dropped_started",
+        "mode_bombs_dropped_stopped",
+        "mode_multiball_started",
+        "mode_multiball_stopped",
+    )
+    def feature_changed(self):
         for feature, mode in MODES.items():
-            self.lit[feature] = self._running(mode)
+            self.lit[feature] = self.is_running(mode)
         self._publish_badges()
-
-    def _running(self, name):
-        """Started and not on its way out (it's still active while mode_<name>_stopped is
-        posted)."""
-        mode = self.machine.modes[name]
-
-        return mode.active and not mode.stopping
 
     @on.switch("s_kicker_gun")
     def multiplier_lit(self):

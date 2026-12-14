@@ -24,10 +24,9 @@ class GameOver(Mode):
     start_on = ("game_ending", "start_game_over")  # start_game_over: the o key, for trying it
     use_wait_queue = True                          # the game ends when this mode stops
     game_mode = False
-    stop_on_ball_end = False
     scenes = SCROLLS
 
-    def mode_start(self, **_):
+    def mode_start(self):
         high_score = self.machine.modes.modes.get("high_score")
         self.waiting = high_score is not None and bool(high_score.awards())
 
@@ -35,7 +34,7 @@ class GameOver(Mode):
             self.begin()
 
     @on.event("high_score_complete")
-    def high_score_done(self, **_):
+    def high_score_done(self):
         if self.waiting:
             self.waiting = False
             self.begin()
@@ -47,9 +46,7 @@ class GameOver(Mode):
 
     def scroll(self, index):
         """Each scroll in turn, round again, until the song ends (MPF: high_scores_scroll_dmd)."""
-        self.remove_scene(SCROLLS[(index - 1) % len(SCROLLS)])
-
-        self.show_scene(SCROLLS[index % len(SCROLLS)])
+        self.show_scene(SCROLLS[index % len(SCROLLS)], seconds=SCROLL_SECONDS)
         self.delay("scroll", SCROLL_SECONDS, lambda: self.scroll(index + 1))
 
     @on.switch("s_start")

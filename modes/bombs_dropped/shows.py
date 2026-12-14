@@ -1,11 +1,10 @@
-# Laser bombs is lit (multiball's ready: shoot the gun): a red laser sweeps across
-# the top rollovers, down the explosion lights, and back.
-every: 0.03s
-lights: [rollover_tops, explosions]   # 7 rollovers, then 10 explosions
-colors:
-  R: 'ff0000'
-  r: '600000'
-frames: |
+"""Laser bombs is lit."""
+
+from vukery.shows import frames, show
+
+RED, DIM = "ff0000", "600000"
+
+SWEEP = """
   ....... ..........
   r...... ..........
   Rr..... ..........
@@ -48,3 +47,15 @@ frames: |
   Rr..... ..........
   r...... ..........
   ....... ..........
+"""
+
+
+@show
+def laser_sweep():
+    """A red laser across the 7 top rollovers, down the 10 explosion lights, and back."""
+    return frames(
+        SWEEP,
+        lights=("rollover_tops", "explosions"),
+        every=0.03,
+        colors={"R": RED, "r": DIM},
+    )

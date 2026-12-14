@@ -6,7 +6,7 @@ and every player's score), since a display shows one scene at a time.
 
 from vukery.media.scenes import Scene, Text, scene
 
-from ..base.theme import CREAM, GOLD, ORANGE, RED, backdrop  # the cabinet's colors
+from ..shared.theme import CREAM, GOLD, ORANGE, RED, backdrop  # the cabinet's colors
 
 SCROLL_SECONDS = 10      # MPF: wide_scroll_left, from x 4200 to -4200
 START, END = 2.2, -2.2   # one and a bit display widths either side of the middle

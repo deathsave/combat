@@ -2,7 +2,7 @@
 
 from vukery.media.scenes import Scene, Text, scene
 
-from ..base.theme import CREAM, RED, backdrop  # the cabinet's colors
+from ..shared.theme import CREAM, RED, backdrop  # the cabinet's colors
 
 
 @scene

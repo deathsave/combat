@@ -15,14 +15,17 @@ MPF: the initialize mode's spins and hole_score counters and light_player,
 plus the hole_score mode. Multiball's double award isn't migrated.
 """
 
-from vukery import Mode, on
+from vukery import BallHold, Mode, on
 
-from ..base import theme  # the slide's colors (the lanes' are below)
-from ..base.progress import Progress
+from ..shared import theme  # the slide's colors (the lanes' are below)
+from ..shared.progress import Progress
 from .scenes import FLIGHT_SECONDS, missile_away, missile_progress
+from .shows import missile_launch
 
 MAX = 10
 SPINS_PER_ADVANCE = 5
+HOLDS = 1.0               # seconds the saucer keeps a ball
+LANES = [f"l_hole_score_lane_{number}" for number in range(1, MAX + 1)]
 GREEN, PINK, YELLOW, ORANGE = "56a20a", "ff69b4", "ffff00", "ff8000"
 LANE_COLORS = [GREEN] * 3 + [PINK] * 3 + [YELLOW] * 3 + [ORANGE]
 SLIDE_COLORS = [theme.GREEN] * 3 + [theme.PINK] * 3 + [theme.GOLD] * 3 + [theme.ORANGE]
@@ -47,17 +50,19 @@ class HoleScore(Progress, Mode):
 
     scenes = (missile_progress, missile_away)
 
-    def mode_start(self, **_):
+    player_vars = {"hole_score_count": 0}
+    saucer = BallHold("bd_missile", balls_to_hold=1, name="missile_hold")
+
+    def mode_start(self):
         self.spins = 0
         self.player.hole_score_count = 0
         self.show_lanes()
 
-    def mode_stop(self, **_):
-        self.lanes.off()
-
-    @on.switch("s_rollover_advance_hole_1")
-    @on.switch("s_rollover_advance_hole_2")
-    @on.switch("s_stationary_advance_hole_score")
+    @on.switch(
+        "s_rollover_advance_hole_1",
+        "s_rollover_advance_hole_2",
+        "s_stationary_advance_hole_score",
+    )
     def advance(self):
         if self.player.hole_score_count < MAX:
             self.player.hole_score_count += 1
@@ -79,6 +84,8 @@ class HoleScore(Progress, Mode):
 
     @on.switch("s_kicker_missile")
     def collect(self):
+        self.delay("kick_out", HOLDS, self.saucer.release_one)
+
         count = self.player.hole_score_count
         points = collect_points(count)
         event = "hole_score_redeem_max" if count >= MAX else "hole_score_redeem"
@@ -87,11 +94,11 @@ class HoleScore(Progress, Mode):
         self.post(event, count=count)
 
         # a big one (5,000 or 50,000): the missile flies over, with the callout (the event's name)
-        # and missile_launch.yaml, twice for the full 50,000. A small one is just game_sounds'
+        # and missile_launch, twice for the full 50,000. A small one is just game_sounds'
         # missile_collect_sfx: the saucer's hit too often to call each one out.
         if points >= 5_000:
             self.play_sound(event, delay=0.5)
-            self.play_show("missile_launch", loops=1 if count >= MAX else 0)
+            self.play_show(missile_launch, priority=10, loops=1 if count >= MAX else 0)
             self._launch()
 
         self.player.hole_score_count = 0
@@ -100,8 +107,7 @@ class HoleScore(Progress, Mode):
     def _launch(self):
         """The missile flies over the score, instead of the progress slide if that's still up."""
         self.remove_scene(missile_progress)
-        self.show_scene(missile_away)
-        self.delay("missile_away", FLIGHT_SECONDS, lambda: self.remove_scene(missile_away))
+        self.show_scene(missile_away, seconds=FLIGHT_SECONDS)
 
     def _show(self):
         """The progress slide: the lanes lit so far, and what the saucer pays now."""
@@ -112,16 +118,10 @@ class HoleScore(Progress, Mode):
 
         self.show_progress(missile_progress, colors, caption)
 
-    @property
-    def lanes(self):
-        return self.machine.light_groups["hole_score_lanes"]   # MPF: tag_hole_score
-
     def show_lanes(self):
         """Light one lane per advance, in its color."""
-        lit = self.player.hole_score_count
+        count = self.player.hole_score_count
 
-        for lane, (light, color) in enumerate(zip(self.lanes, LANE_COLORS, strict=True), start=1):
-            if lane <= lit:
-                light.color(color)
-            else:
-                light.off()
+        self.light(LANES[count:], None)
+        for lane, color in zip(LANES[:count], LANE_COLORS, strict=False):
+            self.light(lane, color)

@@ -1,4 +1,4 @@
-/* the display's colors (modes/base/theme.py) and lettering */
+/* the display's colors (modes/shared/theme.py) and lettering */
 @font-face {
   font-family: "Michroma Combat";
   src: url("../fonts/MichromaCombat-Bold.ttf");

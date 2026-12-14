@@ -14,8 +14,8 @@ bonus as the ball ended) and the explosion_multiplier mode.
 
 from vukery import Mode, on
 
-from ..base import theme  # the slide's colors (the lights' are below)
-from ..base.progress import Progress
+from ..shared import theme  # the slide's colors (the lights' are below)
+from ..shared.progress import Progress
 from .scenes import explosion_progress
 
 MOST = 11          # MPF: count_complete_value; it stops there
@@ -24,25 +24,21 @@ WHITE, BLUE, RED = "ffffff", "0029de", "ff0000"
 
 
 class ExplosionBonus(Progress, Mode):
-    priority = 200
+    priority = 120              # its lights go under the other features' shows
+    slide_priority = 81         # but its slide over theirs
     start_on = "ball_started"   # MPF: the counter restarted with base
 
     scenes = (explosion_progress,)
 
-    def mode_start(self, **_):
+    def mode_start(self):
         self.count = 1
         self.multiplier = False
         self.called_out = False
         self._light()
 
-    def mode_stop(self, **_):
-        for light in (*LIGHTS, "l_bonus_multiplier"):
-            self.machine.lights[light].off()
-
     @on.switch("s_stationary_advance_bonus")
-    @on.event("cluster_a_advance_bonus_hit")
-    @on.event("cluster_b_advance_bonus_hit")
-    def advance(self, **_):
+    @on.event("cluster_a_advance_bonus_hit", "cluster_b_advance_bonus_hit")
+    def advance(self):
         if self.count >= MOST:
             return
 
@@ -57,20 +53,17 @@ class ExplosionBonus(Progress, Mode):
     def _light(self):
         """MPF's explosion_bonus_advance show, step by count: the lights behind white, the newest
         blue."""
-        for number, light in enumerate(LIGHTS, start=1):
-            match self.count - 1 - number:
-                case 0:
-                    self.machine.lights[light].color(BLUE)
-                case behind if behind > 0:
-                    self.machine.lights[light].color(WHITE)
-                case _:
-                    self.machine.lights[light].off()
+        steps = self.count - 1
+        if steps > 0:
+            *behind, newest = LIGHTS[:steps]
+            self.light(behind, WHITE)
+            self.light(newest, BLUE)
 
     @on.switch("s_kicker_gun")
     def light_multiplier(self):
         newly = not self.multiplier
         self.multiplier = True
-        self.machine.lights["l_bonus_multiplier"].color(RED)
+        self.light("l_bonus_multiplier", RED)
 
         if newly:
             self._show()
@@ -106,6 +99,6 @@ class ExplosionBonus(Progress, Mode):
         return (self.count - 1) * 1000 * multiplier
 
     @on.event("ball_will_end")
-    def award(self, **_):
+    def award(self):
         if not self.machine.game.tilted:
             self.player.score += self.bonus   # as MPF's: straight to the score

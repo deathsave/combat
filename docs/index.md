@@ -43,7 +43,8 @@ vuk on                       # on the machine: run it from boot, as a service (v
   `sounds.yaml`…, the rest in `machine.yaml`; `vuk it --organize` keeps them
   that way), the dashboard layout (`dashboard.yaml`) and the development and
   production environments;
-- `modes/`: the rules, one mode per folder;
+- `modes/`: the rules, one mode per folder, and what several of them use in
+  `modes/shared/` (the colors, the score's screen);
 - `assets/`: sounds and images;
 - `tests/`: the specs;
 - `scripts/screenshots.py`: takes the pictures of the display in
