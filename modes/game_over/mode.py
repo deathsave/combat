@@ -27,8 +27,10 @@ class GameOver(Mode):
     scenes = SCROLLS
 
     def mode_start(self):
+        # waits for the initials only while they're being entered: after the match, they're in,
+        # and high_score_complete has been and gone (awards() still counts a grand champion's)
         high_score = self.machine.modes.modes.get("high_score")
-        self.waiting = high_score is not None and bool(high_score.awards())
+        self.waiting = high_score is not None and self.is_running("high_score")
 
         if not self.waiting:
             self.begin()

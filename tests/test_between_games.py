@@ -198,6 +198,21 @@ def describe_high_score():  # vukery's built-in, with COMBAT's tables (MPF: high
         game.advance(92.5)
         expect(game.game).to_be_none()
 
+    def it_ends_the_game_after_a_grand_champions_initials(game):   # it went black, then nothing
+        game.start_game(players=2)
+        game.settle()
+        game.plunge()
+        game.switch("s_kicker_gun", times=33)                 # 165,000: the grand champion
+        game.advance(2)
+        for _ in range(6):                                     # three balls each
+            lose_ball(game)
+        game.switch("s_start", times=3)                       # AAA, the award (4 s), the match
+        game.advance(4 + 5)
+        expect(game.scene()).not_to_be_none()                 # not a black screen
+        expect(game).to_have_played("high_score_bgm", times=1)  # game over began
+        game.advance(93)
+        expect(game.game).to_be_none()
+
     def it_plays_the_multiball_music_until_the_scores_are_in_then_game_over(game):
         plunged(game)
         game.switch("s_kicker_gun", times=11)
