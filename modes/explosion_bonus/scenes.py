@@ -9,4 +9,4 @@ LABELS = [f"{thousands}K" for thousands in range(1, 11)]   # 1,000 to 10,000, to
 
 @scene
 def explosion_progress():
-    return progress_slide("explosion_bonus", "EXPLOSION BONUS", LABELS)
+    return progress_slide("explosion_bonus", "BONUS ESPLOSIONE", LABELS)

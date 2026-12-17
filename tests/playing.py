@@ -34,5 +34,21 @@ def lose_ball(game):
     game.drain(saves=False)
 
 
+def bonus_paid(game):
+    """The ball drains for good, and its bonus is counted out: the next ball's started."""
+    lose_ball(game)
+    game.advance(BONUS_SECONDS)
+
+
+BONUS_SECONDS = 8    # the longest: the bonus esplosione, then X10, then the total
+
+
+def high_scores_out_of_reach(game):
+    """Before a game: the main table's entries too high for a spec to pass, so no battleship rams
+    through one over what the spec's looking at (modes/passing_high_scores/)."""
+    high_score = game.machine.modes["high_score"]
+    high_score.tables["score"] = [("ZZZ", 10_000_000)] * len(high_score.tables["score"])
+
+
 def color(game, light):
     return game.lights(light).current_color()

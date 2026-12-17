@@ -87,6 +87,12 @@ Fuel up the missile and launch it!
 
 ![Fully lit: 50,000](images/screens/missile-ready.jpg)
 
+One advance short of full, the sonar sweeps up the missile lane every 10 seconds and pings at the
+saucer, and every third sweep the display shows a radar finding its target, until the missile's
+full or launched.
+
+![One more for 50,000](images/screens/sonar.jpg)
+
 Collect 5,000 or more, and the missile flies over the display.
 
 ![Missile away](images/screens/missile-launch.jpg)
@@ -94,7 +100,7 @@ Collect 5,000 or more, and the missile flies over the display.
 Filling the lane also lights an outlane: 10,000 and a bonus ball, once per game. It stays lit for the
 rest of the ball, and changes sides each time a slingshot fires.
 
-### Explosion (End of Ball) Bonus
+### Bonus Esplosione (End of Ball Bonus)
 
 ![Explosion Bonus](https://github.com/deathsave/combat/raw/main/docs/explosion-bonus.png)
 
@@ -108,7 +114,23 @@ rest of the ball, and changes sides each time a slingshot fires.
 Each is worth 1,000, up to 10,000. Fire the gun (northeast kicker) to make it 10x for the rest of the
 ball: up to 100,000.
 
-Collected at end of ball, unless you tilt.
+Collected at end of ball, unless you tilt: the explosion lights go out one by one as the bonus
+counts up, then the 10x, then the total. Hold both flippers to hurry it along. A bonus that takes you
+past the replay score still earns the replay.
+
+![The bonus, 10 times over](images/screens/bonus.jpg)
+
+### Passing a High Score
+
+Pass a score in the high score table mid-game, and a battleship rams through it: the entry's card,
+the ship's mast rising behind it, then the bow tearing through, and the entry struck out. The
+champion's is all in gold. Only the main table: not the multiball one.
+
+![About to pass it](images/screens/high-score-card.jpg)
+
+![Rammed](images/screens/high-score-torn.jpg)
+
+![Passed](images/screens/high-score-passed.jpg)
 
 ### Extra Ball / Replay / Ball Save
 

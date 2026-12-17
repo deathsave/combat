@@ -126,6 +126,21 @@ sounds:
     priority: 125
     file: missile_advance_3.ogg
     track: sfx
+  sonar_ping_sfx:                # one short of the full missile (scripts/sonar_ping.py)
+    priority: 125
+    file: sonar_ping.ogg
+    track: sfx
+    volume: 0.7
+  ship_horn_sfx:                 # a high score passed: the ship bears down (scripts/ramming_sounds.py)
+    priority: 150
+    file: ship_horn.ogg
+    track: sfx
+    volume: 0.8
+  hull_tear_sfx:                 # and rams through the card
+    priority: 150
+    file: hull_tear.ogg
+    track: sfx
+    volume: 0.9
   bullet_ping_1_sfx:
     max_queue_time: 1s
     priority: 125

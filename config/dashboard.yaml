@@ -8,7 +8,7 @@ dashboard:
   # needs (at most 33%); the backbox and displays take the rest.
   panes:
     list:
-      width: 41.7
+      width: 30.9
     backbox:
       height: 55.0
     dmd:
@@ -151,4 +151,4 @@ dashboard:
     l_shoots_again: [0.47, 0.184]
     l_special: [0.57, 0.501]
     l_spinner: [0.301, 0.508]
-    l_missile: [0.103, 0.834]
+    l_missile: [0.115, 0.713]
