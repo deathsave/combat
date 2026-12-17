@@ -12,6 +12,7 @@ fast:
   net:
     controller: nano
     port: auto
+    debug: true                 # every message to and from the Nano (for now)
     io_loop:
       pf3208:                   # under the playfield: trough
         model: FP-I/O-3208
@@ -32,3 +33,11 @@ fast:
 # off (enabled: false), so a player can't open it with that combo.
 maintenance:
   enabled: true
+
+# Everything, for now, but the LED port's messages: in a game, each light's change is logged by
+# name instead, and attract's shows would be hundreds a second. 50 MB files, 20 of them, so a game
+# you want to read is still there days later.
+logging:
+  level: debug
+  max_file_mb: 50
+  backups: 20
