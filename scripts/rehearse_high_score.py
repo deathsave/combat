@@ -7,7 +7,7 @@
 It starts a game if there isn't one, plunges, and puts the score 40,000 under the main table's
 lowest entry. Then it fills the missile lane (the sonar sweeps at 9), and collects the 50,000
 missile, which passes the entry: the battleship rams through it. It prints what the display shows
-as it goes, and the score. It needs a vukery with vuk with (after 0.0.107).
+as it goes, and the score. It needs vukery 0.0.108 or later, for vuk with.
 """
 
 TAP = 0.05          # seconds a switch is held
