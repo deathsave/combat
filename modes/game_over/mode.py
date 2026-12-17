@@ -21,7 +21,7 @@ SONG_SECONDS = 92.4   # assets/sounds/high_score_bgm.ogg, once through
 
 class GameOver(Mode):
     priority = 10                                  # as attract; high score (500) shows over it
-    start_on = ("game_ending", "start_game_over")  # start_game_over: the o key, for trying it
+    start_on = ("game_ending", "start_game_over")  # start_game_over: shift+o, for trying it
     use_wait_queue = True                          # the game ends when this mode stops
     game_mode = False
     scenes = SCROLLS

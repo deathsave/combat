@@ -51,3 +51,26 @@ vuk on                       # on the machine: run it from boot, as a service (v
   the rules again, after a screen changes;
 - `docs/`: the docs site. `uv run mkdocs serve` shows it on your computer, and
   `uv run mkdocs build --strict` checks it.
+
+Keys in `vuk me`
+----------------
+
+From `config/keyboard.yaml`. Where both games have the switch, the key is the same as in
+[Grand Prix '86](https://github.com/deathsave/grand-prix).
+
+| Key | |
+|---|---|
+| `s` | start a game |
+| `l` | the shooter lane |
+| `z` and `/` | the flippers |
+| `1`, `2` | a ball in the trough (each press flips it) |
+| `4` | the trough jam |
+| `x` | tilt |
+| `,` | the spinner |
+| `[`, `]` and `\` | the pop bumpers |
+| `'` and `;` | the slingshots |
+| `r` | the first top rollover |
+| `d` | the B.O.M.B.S. drop targets |
+| `a`, `h` and `e` | the advance bonus, missile launch and special targets |
+| `g` and `m` | the gun and missile holes |
+| `shift+o` | game over |

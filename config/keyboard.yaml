@@ -1,60 +1,73 @@
-# vuk me's keys: MPF's keyboard.yaml, copied as is. Keys work while the vuk me
-# window has focus. o starts game over; q (start_high_score) does nothing, since
-# vukery's high score starts as a game ends (MIGRATION.md).
-# For external control / debugging
-#
-# Press p->d to simulate beginning play
-# (plunge -> switch hit)
-#
-# To expire ball save, press 1
-# (trough drain) then p->d again
+# combat: vuk me's keys. Keys work while the vuk me window has focus.
+# The keys both machines have are grand-prix's: s starts, l is the shooter lane,
+# x tilts, the numbers are the trough, and the punctuation is the pops, slings
+# and spinner.
+
 keyboard:
-  # Left Flipper
-  z:
-    switch: s_flipper_1
-  # Right Flipper
-  "/":
-    switch: s_flipper_2
-  # Start Button
-  s:
-    switch: s_start
-  # hit a switch (make the playfield active)
-  l:
-    switch: s_rollover_top_1
+  ####################
+  ## Trough / Drain ##
+  ####################
   1:
     switch: s_trough_1
     toggle: true
-    # event: ball_drain
-    # params:
-    #   balls: 1
-    #   device: s_trough_1
   2:
     switch: s_trough_2
     toggle: true
-  3:
+  4:
     switch: s_trough_jam
     toggle: true
-  p:
+
+  #############
+  ## Control ##
+  #############
+  s:
+    switch: s_start
+  l:
     switch: s_shooter_lane
+
+  # Flippers
+  z:
+    switch: s_flipper_1
+  "/":
+    switch: s_flipper_2
+
+  ########################
+  ## Switches / Targets ##
+  ########################
+  x:
+    switch: s_tilt
+
+  ",":
+    switch: s_spinner
+
+  "[":
+    switch: s_bumper_1
+  "]":
+    switch: s_bumper_2
+  "\\":
+    switch: s_bumper_3
+  ";":
+    switch: s_slingshot_2
+  "'":
+    switch: s_slingshot_1
+
+  r:
+    switch: s_rollover_top_1
   a:
     switch: s_stationary_advance_bonus
+  h:
+    switch: s_stationary_advance_hole_score
+  e:
+    switch: s_stationary_special
   d:
     switch: s_drop_target
   g:
     switch: s_kicker_gun
   m:
     switch: s_kicker_missile
-  h:
-    switch: s_stationary_advance_hole_score
-  b:
-    switch: s_bumper_1
-  c:
-    switch: s_stationary_special
-  n:
-    switch: s_spinner
-  t:
-    switch: s_tilt
-  q:
-    event: start_high_score
-  o:
+
+  #####################
+  ## MODE ACTIVATION ##
+  #####################
+  shift+o:
     event: start_game_over
