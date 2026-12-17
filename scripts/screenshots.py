@@ -18,7 +18,15 @@ GAME = Path(__file__).parents[1]
 OUT = GAME / "docs" / "images" / "screens"
 DISPLAY, WIDTH, HEIGHT = "dmd", 640, 240          # the docs show them this wide
 MOMENTS = {}
-MOVING = ("attract", "laser-bombs", "missile-launch")      # taken at once: what moves would be gone
+# taken at once: what moves would be gone
+MOVING = (
+    "attract",
+    "laser-bombs",
+    "missile-launch",
+    "sonar",
+    "high-score-card",
+    "high-score-torn",
+)
 
 
 def moment(function):
@@ -100,6 +108,13 @@ def missile_ready(game):
 
 
 @moment
+def sonar(game):
+    play(game, score=46_300)
+    hit(game, *["s_stationary_advance_hole_score"] * 9)
+    game.advance(2.4)                 # the radar's sweep round to the blip
+
+
+@moment
 def missile_launch(game):
     play(game, score=48_100)
     hit(game, *["s_stationary_advance_hole_score"] * 10, "s_kicker_missile")
@@ -116,6 +131,15 @@ def explosion_bonus(game):
 def explosion_bonus_x10(game):
     play(game, score=74_800)
     hit(game, "s_kicker_gun", *["s_stationary_advance_bonus"] * 8)
+
+
+@moment
+def bonus(game):
+    play(game, score=57_300)
+    hit(game, *["s_stationary_advance_bonus"] * 7, "s_kicker_gun")
+    game.advance(2)                   # the gun kicks the ball back out
+    game.machine.game.end_ball()
+    game.advance(1.2 * 3 + 0.1)       # counted out, and X10
 
 
 @moment
@@ -142,6 +166,25 @@ def ball_saved(game):
     game.advance(3)
     game.player.score = 3_200
     game.drain()
+
+
+@moment
+def high_score_card(game):
+    play(game, score=48_100)
+    game.player.score = 152_400       # past RIA's 150,000
+    game.advance(0.9)                 # the ship's mast over the card
+
+
+@moment
+def high_score_torn(game):
+    high_score_card(game)
+    game.advance(0.3)                 # the ship's through, the pieces flying
+
+
+@moment
+def high_score_passed(game):
+    high_score_card(game)
+    game.advance(2.2)
 
 
 @moment

@@ -1,6 +1,6 @@
 """The bonus ball, the cluster bombs, the explosion bonus and the replay."""
 
-from playing import OFF, color, lose_ball, plunged
+from playing import OFF, bonus_paid, color, high_scores_out_of_reach, lose_ball, plunged
 from vukery.testing import expect
 
 
@@ -145,48 +145,28 @@ def describe_explosion_bonus():
         game.switch("s_rollover_top_1")                       # cluster A is lit
         expect(game.lights("l_explosion_1")).to_have_color(BLUE)
 
-    def it_adds_1000_an_advance_as_the_ball_ends(game):
-        game.start_game()
-        _advance(game, 3)
-        score = game.player.score
-        lose_ball(game)
-        expect(game.game.players[0].score - score).to_equal(3000)
-
     def it_stops_at_10_advances(game):
         game.start_game()
         _advance(game, 12)
         expect(game).to_have_posted("explosion_bonus_complete", times=1)
         expect(game.lights("l_explosion_10")).to_have_color(BLUE)
-        score = game.player.score
-        lose_ball(game)
-        expect(game.game.players[0].score - score).to_equal(10000)
+        expect(game.player.explosion_bonus).to_equal(10)
 
-    def it_is_10_times_as_much_once_the_gun_lights_the_multiplier(game):
+    def it_lights_the_multiplier_on_the_gun(game):
         plunged(game)
-        _advance(game, 2)
-        game.switch("s_kicker_gun")   # 5,000 from base, and the multiplier
+        game.switch("s_kicker_gun")
         expect(game.lights("l_bonus_multiplier")).to_have_color((255, 0, 0))
-        game.advance(2)                                       # the gun kicks the ball back out
-        score = game.player.score
-        lose_ball(game)
-        expect(game.game.players[0].score - score).to_equal(20000)
+        expect(game.player.bonus_multiplier).to_equal(10)
 
     def it_starts_over_each_ball(game):
-        game.start_game()
+        plunged(game)
         _advance(game, 3)
-        lose_ball(game)
+        game.switch("s_kicker_gun")
+        game.advance(2)                                       # the gun kicks the ball back out
+        bonus_paid(game)
         expect(game.lights("l_explosion_1")).to_have_color(OFF)
-        score = game.player.score
-        lose_ball(game)
-        expect(game.game.players[0].score - score).to_equal(0)
-
-    def it_gives_nothing_after_a_tilt(game):
-        game.start_game()
-        _advance(game, 3)
-        score = game.player.score
-        game.game.tilted = True
-        lose_ball(game)
-        expect(game.game.players[0].score - score).to_equal(0)
+        expect(game.player.explosion_bonus).to_equal(0)
+        expect(game.player.bonus_multiplier).to_equal(1)
 
 
 def describe_replay():  # vukery's built-in, with COMBAT's score and screen
@@ -202,6 +182,7 @@ def describe_replay():  # vukery's built-in, with COMBAT's score and screen
         expect(game.coils("c_knocker")).to_have_pulsed(times=1)
 
     def it_says_so_for_three_seconds(game):
+        high_scores_out_of_reach(game)
         game.start_game()
         game.machine.modes["base"].score(300_000)
         game.advance()
@@ -263,7 +244,7 @@ def describe_replay():  # vukery's built-in, with COMBAT's score and screen
         plunged(game)
         game.switch("s_stationary_advance_bonus", times=10)    # a bonus of 10,000
         game.player.score = 285_000
-        lose_ball(game)
+        bonus_paid(game)
         expect(game).to_have_posted("ball_started", times=2)
         expect(game.player.ball).to_equal(1)
         expect(game).to_have_played("extra_ball", times=1)

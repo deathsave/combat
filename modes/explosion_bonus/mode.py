@@ -1,26 +1,28 @@
-"""The explosion bonus: up to 10,000 at the end of each ball, 10 times that with the multiplier.
+"""The explosion bonus: advance it in play, and it's paid as the ball ends, 10 times over with the
+multiplier: the bonus esplosione (modes/bonus/).
 
 MPF: the initialize mode's explosion_bonus counter and its
 explosion_bonus_advance show, the explosion_bonus mode (which added the
 bonus as the ball ended) and the explosion_multiplier mode.
 
-- The bonus advance target and the lit cluster bombs rollovers advance it,
-  from 1 up to 11 (MPF's counter starts at 1: 2 is 1,000).
+- The bonus advance target and the lit cluster bombs rollovers advance it, up to 10 times: 1,000
+  each.
 - The explosion lights show it: the ones behind white, the newest blue.
 - The gun kicker lights the multiplier (red) for the rest of the ball: the
   bonus is 10 times as much.
-- As the ball ends, it adds (count - 1) x 1,000, unless the ball was tilted.
+- It starts over every ball.
 """
 
 from vukery import Mode, on
 
-from ..shared import theme  # the slide's colors (the lights' are below)
+from ..shared import theme  # the slide's colors (the lights' are in shared/explosions.py)
+from ..shared.explosions import LIGHTS, POINTS, light_explosions
 from ..shared.progress import Progress
 from .scenes import explosion_progress
 
-MOST = 11          # MPF: count_complete_value; it stops there
-LIGHTS = [f"l_explosion_{number}" for number in range(1, 11)]
-WHITE, BLUE, RED = "white", "0029de", "red"
+MOST = len(LIGHTS)  # advances: it stops there
+MULTIPLIER = 10
+RED = "red"
 
 
 class ExplosionBonus(Progress, Mode):
@@ -30,39 +32,40 @@ class ExplosionBonus(Progress, Mode):
 
     scenes = (explosion_progress,)
 
+    # what the bonus pays: bonus_multiplier is the bonus mode's (vukery's built-in)
+    player_vars = {"explosion_bonus": 0}
+
     def mode_start(self):
-        self.count = 1
-        self.multiplier = False
+        self.player.explosion_bonus = 0
+        self.player.bonus_multiplier = 1    # a tilted ball's bonus never got to put it back
         self.called_out = False
-        self._light()
+
+    @property
+    def advances(self):
+        return self.player.explosion_bonus
+
+    @property
+    def multiplied(self):
+        return self.player.bonus_multiplier == MULTIPLIER
 
     @on.switch("s_stationary_advance_bonus")
     @on.event("cluster_a_advance_bonus_hit", "cluster_b_advance_bonus_hit")
     def advance(self):
-        if self.count >= MOST:
+        if self.advances >= MOST:
             return
 
-        self.count += 1
-        self._light()
+        self.player.explosion_bonus += 1
+        light_explosions(self, self.advances)
         self._show()
 
-        if self.count == MOST:
+        if self.advances == MOST:
             self.post("explosion_bonus_complete")
             self._call_out()
 
-    def _light(self):
-        """MPF's explosion_bonus_advance show, step by count: the lights behind white, the newest
-        blue."""
-        steps = self.count - 1
-        if steps > 0:
-            *behind, newest = LIGHTS[:steps]
-            self.light(behind, WHITE)
-            self.light(newest, BLUE)
-
     @on.switch("s_kicker_gun")
     def light_multiplier(self):
-        newly = not self.multiplier
-        self.multiplier = True
+        newly = not self.multiplied
+        self.player.bonus_multiplier = MULTIPLIER
         self.light("l_bonus_multiplier", RED)
 
         if newly:
@@ -71,16 +74,16 @@ class ExplosionBonus(Progress, Mode):
 
     def _show(self):
         """The progress slide: the lights as on the playfield, and the bonus so far."""
-        steps = self.count - 1
+        steps = self.advances
         colors = [
             theme.BLUE if number == steps else theme.WHITE if number < steps else None
-            for number in range(1, 11)
+            for number in range(1, MOST + 1)
         ]
-        match self.bonus, self.multiplier:
+        match self.bonus, self.multiplied:
             case 0, True:
-                caption = "BONUS X10 LIT"
+                caption = f"BONUS X{MULTIPLIER} LIT"
             case bonus, True:
-                caption = f"BONUS {bonus:,}  (X10)"
+                caption = f"BONUS {bonus:,}  (X{MULTIPLIER})"
             case bonus, False:
                 caption = f"BONUS {bonus:,}"
 
@@ -88,17 +91,10 @@ class ExplosionBonus(Progress, Mode):
 
     def _call_out(self):
         """As big as it gets (full, and the multiplier lit), once a ball."""
-        if self.count == MOST and self.multiplier and not self.called_out:
+        if self.advances == MOST and self.multiplied and not self.called_out:
             self.called_out = True
             self.play_sound("bonus-max")
 
     @property
     def bonus(self):
-        multiplier = 10 if self.multiplier else 1
-
-        return (self.count - 1) * 1000 * multiplier
-
-    @on.event("ball_will_end")
-    def award(self):
-        if not self.machine.game.tilted:
-            self.player.score += self.bonus   # as MPF's: straight to the score
+        return self.advances * POINTS * self.player.bonus_multiplier

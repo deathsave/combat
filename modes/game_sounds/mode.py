@@ -1,5 +1,7 @@
 """Sounds for the whole game, not one mode's: a game starting, a second player, the missile kicker,
-and the multiball music while high scores are entered (game over plays its own song after).
+an extra ball (whoever awarded it: a replay, the bonus ball, or laser bombs' special) and a replay's
+knock, even in the end-of-ball bonus, and the multiball music while high scores are entered (game
+over plays its own song after).
 
 MPF: config/common/sound_player.yaml. Always running, like MPF's machine-wide
 sound_player.
@@ -22,6 +24,16 @@ class GameSounds(Mode):
     def second_player(self, number):
         if number == 2:   # MPF: multiplayer_game
             self.play_sound("bullet_ping_pool")
+
+    @on.event("player_extra_balls")
+    def extra_ball(self, change):
+        if change > 0:
+            self.play_sound("missile_advance_3_sfx")   # MPF: on extra_ball_awarded
+            self.play_sound("extra_ball")              # the callout
+
+    @on.event("replay_awarded")
+    def knock(self):
+        self.machine.coils["c_knocker"].pulse()
 
     @on.event("high_score_enter_initials")
     def high_score_music(self):

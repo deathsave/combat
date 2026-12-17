@@ -70,6 +70,9 @@ class HoleScore(Progress, Mode):
             self.play_sound("missile_advance_pool")
             self._show()
 
+            if self.player.hole_score_count == MAX - 1:
+                self.post("hole_score_one_to_go", points=collect_points(MAX))   # modes/sonar/
+
             if self.player.hole_score_count == MAX:
                 self.play_sound("hole_score_full")   # the callout: ready to launch
                 self.post("hole_score_full")         # lights the bonus ball (modes/bonus_ball/)

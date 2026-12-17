@@ -52,7 +52,7 @@ branch's first commit.
 | `bombs_dropped` | mode `bombs_dropped` | drops 10,000; torpedo 20,000 and ends; red light; drop targets reset when it ends. More in [Matching the playfield](#matching-the-playfield) |
 | `initialize`: `track_score_levels` (an extra ball at 250,000) | vukery's built-in `Replay`, customized in `modes/replay/` | new: an extra ball and the knocker at the replay score, once per game. It starts at 290,000, as on Zaccaria's card, and sets itself (the `replay_auto` setting) |
 | `cluster_bombs_a`, `cluster_bombs_b` | mode `cluster_bombs` | one mode taking turns: cluster A (top rollovers 1, 4, 7) then B (2, 3, 5, 6), 8 s each, all ball; lit ones orange, 5,000 instead of 500, posting MPF's `cluster_a_advance_bonus_hit` / `cluster_b_…` for the explosion bonus; the other cluster's fire a near gunshot |
-| `initialize`: the `explosion_bonus` counter and `explosion_bonus_advance` show; `explosion_bonus`, `explosion_multiplier` | mode `explosion_bonus` | the advance target and lit cluster bombs count 1 to 11; the explosion lights show it (the show's steps, in code: white behind, the newest blue); the gun lights the multiplier (red, 10x) for the ball; (count − 1) × 1,000 added as the ball ends, not after a tilt |
+| `initialize`: the `explosion_bonus` counter and `explosion_bonus_advance` show; `explosion_bonus`, `explosion_multiplier` | mode `explosion_bonus` | the advance target and lit cluster bombs count 0 to 10 advances (MPF's counter: 1 to 11), kept in player variables for the bonus; the explosion lights show it (the show's steps, in code: white behind, the newest blue); the gun lights the multiplier (red, 10x) for the ball. As the ball ends, vukery's built-in `Bonus` (`modes/bonus/`) pays it as the bonus esplosione: 1,000 an advance, × 10, not after a tilt (MPF: added straight to the score) |
 | (none: COMBAT had no service mode) | vukery's built-in `Maintenance`, customized in `modes/maintenance/` | new: start + both flippers, held, between games (production only). The switch, coil and light tests; adjustments (volume, balls per game, warnings to tilt, free play, the resets); audits (games, balls, play time, high scores). The switch test plays `bullet_ping_pool` as each switch closes |
 | `tests/` | `tests/` | a file per feature; `vuk you` |
 
@@ -121,6 +121,24 @@ points gave an extra ball (a replay does now).
   `s_rollover_advance_hole_score_1` and `_2`, which aren't COMBAT's
   switches, so those gun shots never played. Here they play on
   `s_rollover_advance_hole_1` and `_2`.
+- **New, the sonar:** one advance short of the full missile, every 10 seconds a lime green sweep goes up
+  the nine lit missile inserts, bottom up, and pings at the saucer (`sonar_ping`, made by
+  `scripts/sonar_ping.py`), which flares; and, with every third sweep, the radar on the display for a moment (`assets/videos/radar.mp4`, made by
+  `scripts/radar.py`). It stops once the missile's full, collected or the ball's over (mode
+  `sonar`). It scores nothing.
+- **New, the bonus counted out:** the bonus esplosione, the only end-of-ball bonus on Zaccaria's
+  card, is counted on the display and the playfield (mode `bonus_tally`): the explosion lights go
+  out one at a time, a ricochet each (`bullet_ping_pool`), as the points climb; then X10, the
+  multiplier light strobing with `gun_explosion_sfx`; then TOTALE, with `explosion_pool`. Both
+  flipper buttons hurry it. A replay it wins knocks and calls out: those moved from base to
+  `game_sounds`, which runs on after the ball. No other bonus lines: the card has none.
+- **New, a high score passed mid-game:** each time a player's score goes past an entry in the main
+  high score table (as it was when the game started), its card shows with the ship's horn
+  (`ship_horn`), a battleship's mast rising behind it (`assets/videos/ramming_approach.mp4`), then
+  the ship rams through, tearing it in three (`ramming.mp4`, `card_*.png`, `hull_tear`), the
+  playfield flashing, and the entry's struck out (mode `passing_high_scores`). The champion's is
+  gold. Made by `scripts/ramming.py` and `scripts/ramming_sounds.py`. Not for the multiball table
+  (a TODO in `modes/high_score/`).
 - **A pop bumper that's hit** flashes its ring white, then a light goes around it once
   (mode `bumper_lights`).
 - **New shows** for the big moments: flash score strobes the rings and

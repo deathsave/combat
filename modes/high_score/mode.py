@@ -19,6 +19,8 @@ class CombatHighScore(HighScore):
             "PUNTEGGIO ELEVATO 3",
             "PUNTEGGIO ELEVATO 4",
         ],
+        # TODO: passing one of these mid-game could get its own moment, as the score's will (a
+        # boat tearing through the initials it passes: planned, for "score" only)
         "multiball_score": ["DUE PALLE CAMPIONE", "SECONDO DUE PALLE"],
     }
     defaults = {

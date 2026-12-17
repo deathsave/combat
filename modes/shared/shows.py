@@ -1,9 +1,21 @@
-"""The pop bumper rings: 24 lights each, numbered round."""
+"""The pop bumper rings: 24 lights each, numbered round; and everything on the playfield at once,
+for the biggest moments."""
 
 from vukery.shows import show, step
 
 BUMPERS = (1, 2, 3)
 RING = range(1, 25)
+
+EVERYTHING = (
+    "bumper1_ring",
+    "bumper2_ring",
+    "bumper3_ring",
+    "hole_score_lanes",
+    "explosions",
+    "rollover_tops",
+    "l_missile",
+    "l_special",
+)
 
 # flash score's blue: a chase's head, and its fading tail
 CHASE = ("0029de", "00145f", "000628")

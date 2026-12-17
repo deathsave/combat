@@ -1,7 +1,7 @@
 """The missile launch (hole score)."""
 
 import pytest
-from playing import OFF, lose_ball
+from playing import OFF, high_scores_out_of_reach, lose_ball
 from vukery.testing import expect
 
 
@@ -46,6 +46,7 @@ def describe_hole_score():  # MPF: missile launch
 
     @pytest.mark.parametrize("advances", [7, 10])
     def it_flies_the_missile_over_the_score_for_a_big_one(game, advances):
+        high_scores_out_of_reach(game)
         game.start_game()
         game.switch("s_rollover_advance_hole_1", times=advances)
         game.switch("s_kicker_missile")
