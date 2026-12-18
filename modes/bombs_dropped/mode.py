@@ -37,6 +37,11 @@ class BombsDropped(Mode):
         "s_drop_target": Score(10000, block=True),
     }
 
+    def cue(self, cue):         # vuk me's mode list, and game.cue in specs
+        cue.start_game()
+        cue.plunge()
+        cue.switch("s_drop_target_reset")      # the bank's reset starts it, as all five down do
+
     def mode_start(self):
         self.light("l_special", LIT)
 

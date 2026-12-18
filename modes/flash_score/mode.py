@@ -24,6 +24,11 @@ class FlashScore(Mode):
         "s_spinner": Score(1000, block=True),
     }
 
+    def cue(self, cue):
+        cue.start_game()
+        cue.plunge()
+        cue.switch("s_kicker_gun")
+
     def mode_start(self):
         self.start_clock()
         self.light("l_spinner")
