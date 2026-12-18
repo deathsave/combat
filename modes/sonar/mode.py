@@ -20,6 +20,7 @@ PING_EVERY = 10.0     # seconds
 STEP = 0.12           # seconds from one insert to the next, up the lane
 RADAR_SECONDS = 2.6   # as long as assets/videos/radar.mp4
 RADAR_EVERY = 3       # sweeps
+CUE_ADVANCES = 9      # one short of the full missile, in its cue
 
 
 class Sonar(Mode):
@@ -28,6 +29,11 @@ class Sonar(Mode):
     stop_on = ("hole_score_full", "hole_score_redeem")
 
     scenes = (radar,)
+
+    def cue(self, cue):
+        cue.start_game()
+        cue.plunge()
+        cue.switch("s_rollover_advance_hole_1", times=CUE_ADVANCES)
 
     def mode_start(self, points):
         self.publish(points=f"{points:,}")

@@ -38,6 +38,11 @@ vuk on                       # on the machine: run it from boot, as a service (v
 `uv tool install "vukery @ git+https://github.com/vukery/vukery"`, or put
 `uv run` in front of each command instead.
 
+In `vuk me`, click a mode in the list to try it: its
+[cue](https://vukery.com/modes/#cues) plays the way there. Laser-guided bombs,
+flash score, multiball and the sonar each get there as a player would, and specs
+start the same way, with `game.cue("multiball")`.
+
 - `config/`: the machine, a file for each part (`switches.yaml`,
   `lights.yaml`, `coils.yaml`, `playfield.yaml`, `game.yaml`, `media.yaml`,
   `sounds.yaml`…, the rest in `machine.yaml`; `vuk it --organize` keeps them

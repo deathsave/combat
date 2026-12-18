@@ -54,6 +54,10 @@ class MultiballMode(Mode):
         "s_stationary_advance_hole_score": paid(200),
     }
 
+    def cue(self, cue):         # the gun locks the ball during laser-guided bombs
+        cue.mode("bombs_dropped")
+        cue.switch("s_kicker_gun")
+
     def mode_start(self):
         self.play_sound("multiball_sfx")
         self.play_sound("multiball_bgm")   # base stops its own for it (modes/base/sounds.py)
