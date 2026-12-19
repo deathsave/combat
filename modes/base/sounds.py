@@ -4,7 +4,7 @@ MPF: modes/base/config/sound_player.yaml. The sounds and pools themselves are
 in config/sounds.yaml.
 """
 
-from vukery import on
+from vukery import Music, on
 
 MUSIC_START = {1: 0, 2: 50, 3: 160}   # seconds into base_bgm, by ball (MPF: start_at)
 
@@ -12,18 +12,16 @@ MUSIC_START = {1: 0, 2: 50, 3: 160}   # seconds into base_bgm, by ball (MPF: sta
 class BaseSounds:
     """Mixed into Base, so these handlers run while it does."""
 
-    def start_music(self):
-        """The ball's music, with the sea under it (multiball too); both stop with the mode."""
+    # multiball's music takes over, and this one comes back 16 seconds in
+    music = Music(
+        "base_bgm",
+        start_at=lambda mode: MUSIC_START.get(mode.player.ball, 0),
+        resume_at=16,
+    )
+
+    def start_ambience(self):
+        """The sea, under the music (multiball's too): it stops with the mode."""
         self.play_sound("base_ambience")
-        self.play_sound("base_bgm", start_at=MUSIC_START.get(self.player.ball, 0))
-
-    @on.event("mode_multiball_started")
-    def multiball_music(self):
-        self.stop_sound("base_bgm")                  # multiball plays its own
-
-    @on.event("mode_multiball_stopped")
-    def music_after_multiball(self):
-        self.play_sound("base_bgm", start_at=16)
 
     @on.switch("s_kicker_gun")
     def gun_explosion(self):
