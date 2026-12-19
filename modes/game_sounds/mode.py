@@ -33,7 +33,7 @@ class GameSounds(Mode):
 
     @on.event("replay_awarded")
     def knock(self):
-        self.machine.coils["c_knocker"].pulse()
+        self.pulse("c_knocker")
 
     @on.event("high_score_enter_initials")
     def high_score_music(self):

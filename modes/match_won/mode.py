@@ -26,6 +26,6 @@ class MatchWon(Mode):
         self.delay("won", SUSPENSE, self.celebrate)
 
     def celebrate(self):
-        self.machine.coils["c_knocker"].pulse()
+        self.pulse("c_knocker")
         self.play_sound("missile_advance_3_sfx")
         self.show_scene(match_won)
