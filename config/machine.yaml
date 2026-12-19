@@ -5,7 +5,7 @@
 # Game logic lives in Python, in modes/.
 
 modes:                          # vukery's optional built-in modes, which run only when listed
-  - bonus                       # vukery's, the bonus esplosione (modes/bonus/, drawn by modes/bonus_tally/)
+  - bonus                       # vukery's, the bonus esplosione, counted out (modes/bonus/)
   - high_score                  # vukery's, with COMBAT's tables, labels and screens (modes/high_score/)
   - match                       # vukery's, with COMBAT's screen (modes/match/)
   - replay                      # vukery's, with COMBAT's starting score and screen (modes/replay/)
