@@ -43,7 +43,7 @@ class GameOver(Mode):
 
     def begin(self):
         self.play_sound("high_score_bgm")
-        self.delay("over", SONG_SECONDS, self.stop)
+        self.stop(after=SONG_SECONDS)
         self.scroll(0)
 
     def scroll(self, index):

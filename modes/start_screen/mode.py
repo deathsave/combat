@@ -21,7 +21,3 @@ class StartScreen(Mode):
         for show in (lane_sweep, explosion_sweep, target_triplet, rollover_swap, bumper_chase):
             self.play_show(show)
         self.play_sound("attract_bgm")
-
-    def mode_stop(self):
-        # MPF stopped it outright; it would otherwise play to its end
-        self.stop_sound("attract_bgm")

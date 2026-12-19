@@ -19,52 +19,32 @@ class BaseSounds:
         resume_at=16,
     )
 
+    # a sound for every target
+    sounds = {
+        "s_kicker_gun": "gun_explosion_sfx",
+        "s_bumper_1": "bullet_ping_pool",
+        "s_bumper_2": "bullet_ping_pool",
+        "s_bumper_3": "bullet_ping_pool",
+        "s_spinner": "shot_and_ping_pool",
+        # MPF named s_rollover_advance_hole_score_1 and _2 here, which aren't COMBAT's
+        # switches, so these two never played there (MIGRATION.md)
+        "s_rollover_advance_hole_1": "gun_shot_distant_sfx",
+        "s_rollover_advance_hole_2": "gun_shot_distant_sfx",
+        "s_stationary_advance_hole_score": "gun_shot_distant_sfx",
+        "s_stationary_advance_bonus": "machine_gun_pool",
+        "s_slingshot_1": "explosion_pool",
+        "s_slingshot_2": "explosion_pool",
+        "s_rollover_bonus_ball_1": "explosion_pool",
+        "s_rollover_bonus_ball_2": "explosion_pool",
+        "s_stationary_thousand": "explosion_pool",
+        "s_stationary_special": "explosion_pool",
+        "s_drop_target_behind": "explosion_pool",
+        "s_drop_target": lambda mode: None if mode.bank_settling else "explosion_pool",
+    }
+
     def start_ambience(self):
         """The sea, under the music (multiball's too): it stops with the mode."""
         self.play_sound("base_ambience")
-
-    @on.switch("s_kicker_gun")
-    def gun_explosion(self):
-        self.play_sound("gun_explosion_sfx")
-
-    @on.switch("s_bumper_1", "s_bumper_2", "s_bumper_3")
-    def bullet_ping(self):
-        self.play_sound("bullet_ping_pool")
-
-    @on.switch("s_spinner")
-    def shot_and_ping(self):
-        self.play_sound("shot_and_ping_pool")
-
-    # MPF named s_rollover_advance_hole_score_1 and _2 here, which aren't COMBAT's
-    # switches, so these two never played there (MIGRATION.md)
-    @on.switch(
-        "s_rollover_advance_hole_1",
-        "s_rollover_advance_hole_2",
-        "s_stationary_advance_hole_score",
-    )
-    def distant_gun_shot(self):
-        self.play_sound("gun_shot_distant_sfx")
-
-    @on.switch("s_stationary_advance_bonus")
-    def machine_gun(self):
-        self.play_sound("machine_gun_pool")
-
-    @on.switch(
-        "s_slingshot_1",
-        "s_slingshot_2",
-        "s_rollover_bonus_ball_1",
-        "s_rollover_bonus_ball_2",
-        "s_stationary_thousand",
-        "s_stationary_special",
-        "s_drop_target_behind",
-    )
-    def explosion(self):
-        self.play_sound("explosion_pool")
-
-    @on.switch("s_drop_target")
-    def bomb_explosion(self):
-        if not self.bank_settling:     # base's
-            self.play_sound("explosion_pool")
 
     @on.switch("s_shooter_lane", state="inactive")
     def first_shot(self):
