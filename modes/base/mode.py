@@ -37,6 +37,9 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
         # the plunge, and not the first switch hit: the drop targets' switch flickers as the bank's
         # raised, before the ball's even out (seen on the machine, 2026-11-28)
         timer_start_events="s_shooter_lane_inactive",
+        light="l_shoots_again",       # flashes while it runs, twice as fast for its last 2 seconds
+        light_color="ffa500",         # orange
+        light_flash=0.5,
     )
 
     gun = BallHold("bd_gun", balls_to_hold=1, name="gun_hold")   # laser bombs has its own
@@ -72,7 +75,7 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
 
     def mode_start(self):
         self.count_again()         # B.O.M.B.S. is all five on one ball
-        self.machine.coils["c_drop_target"].pulse()   # stand the drop targets up for the new ball
+        self.pulse("c_drop_target")   # stand the drop targets up for the new ball
 
         self.light_badges()
         self.light_shoot_again()   # an extra ball may be left from the last ball

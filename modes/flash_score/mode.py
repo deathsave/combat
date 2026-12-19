@@ -16,6 +16,7 @@ FLASH_SECONDS = 15
 class FlashScore(Mode):
     priority = 125              # above base (100), so its scores replace base's
     start_on = ("s_kicker_gun_active", "s_kicker_missile_active")
+    stop_after = FLASH_SECONDS  # a hurry up
 
     scoring = {                 # MPF: score: 1000|block
         "s_bumper_1": Score(1000, block=True),
@@ -30,7 +31,6 @@ class FlashScore(Mode):
         cue.switch("s_kicker_gun")
 
     def mode_start(self):
-        self.start_clock()
         self.light("l_spinner")
 
         self.play_show(flash_start, loops=3, priority=10)   # 4 strobes, over…
@@ -39,4 +39,4 @@ class FlashScore(Mode):
 
     @on.switch("s_kicker_gun", "s_kicker_missile")
     def start_clock(self):
-        self.delay("over", FLASH_SECONDS, self.stop)   # it also ends with the ball
+        self.stop(after=FLASH_SECONDS)    # from the last kicker; it also ends with the ball

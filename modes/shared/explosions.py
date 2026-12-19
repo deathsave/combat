@@ -9,9 +9,7 @@ WHITE, BLUE = "white", "0029de"
 def light_explosions(mode, advances, rest=None):
     """Light the first ``advances`` lights for ``mode``; the rest are ``rest`` (None: given back,
     to show what's under them)."""
-    mode.light(LIGHTS[advances:], rest)
+    mode.light(LIGHTS, WHITE, first=advances, rest=rest)
 
     if advances > 0:
-        *behind, newest = LIGHTS[:advances]
-        mode.light(behind, WHITE)
-        mode.light(newest, BLUE)
+        mode.light(LIGHTS[advances - 1], BLUE)     # the newest

@@ -57,7 +57,7 @@ class BombsDropped(Mode):
             self.play_sound("bombs_full")
 
     def mode_stop(self):
-        self.machine.coils["c_drop_target"].pulse()   # reset the drop targets
+        self.pulse("c_drop_target")   # reset the drop targets
 
     @on.event("sw_playfield_active")
     def let_locked_ball_go(self):

@@ -1,4 +1,4 @@
-"""The missile's light, and "same player shoots again" as the ball save runs."""
+"""The missile's light."""
 
 from vukery.shows import show, step
 
@@ -14,17 +14,3 @@ def missile_glow():
     for color in (*RED_TO_YELLOW, YELLOW, *falling):
         yield step(0.15, lights={"l_missile": color})
     yield step(1, lights={"l_missile": last})
-
-
-@show
-def shoot_again_lit():
-    yield step(1, lights={"l_shoots_again": "orange"})
-    yield step(0.5, lights={"l_shoots_again": "off"})
-
-
-@show
-def shoot_again_hurry():
-    """Faster, four times."""
-    for _ in range(4):
-        yield step(0.25, lights={"l_shoots_again": "orange"})
-        yield step(0.25, lights={"l_shoots_again": "off"})
