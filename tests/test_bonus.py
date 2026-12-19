@@ -22,7 +22,7 @@ def _ball_ends(game):
 
 
 def _shown(game):
-    values = game.display.values["bonus_tally"]
+    values = game.display.values["bonus"]
     return [values["title"], values["points"], values["sum"]]
 
 
@@ -54,7 +54,7 @@ def describe_bonus_esplosione():
         _advance(game, 3)
         lose_ball(game)
         expect(game).to_have_posted("ball_started", times=1)
-        expect(game.scene()).to_equal("bonus_tally")
+        expect(game.scene()).to_equal("bonus_esplosione")
 
         game.advance(BONUS_SECONDS)
         expect(game).to_have_posted("ball_started", times=2)
@@ -75,7 +75,7 @@ def describe_bonus_esplosione():
         expect(game.game.players[0].score - score).to_equal(0)
 
 
-def describe_bonus_tally():
+def describe_counting_it_out():
     def it_shows_the_lights_still_lit_first(game):
         plunged(game)
         _advance(game, 3)

@@ -127,7 +127,8 @@ points gave an extra ball (a replay does now).
   `scripts/radar.py`). It stops once the missile's full, collected or the ball's over (mode
   `sonar`). It scores nothing.
 - **New, the bonus counted out:** the bonus esplosione, the only end-of-ball bonus on Zaccaria's
-  card, is counted on the display and the playfield (mode `bonus_tally`): the explosion lights go
+  card, is counted on the display and the playfield (vukery's bonus, its steps overridden in
+  `modes/bonus/`): the explosion lights go
   out one at a time, a ricochet each (`bullet_ping_pool`), as the points climb; then X10, the
   multiplier light strobing with `gun_explosion_sfx`; then TOTALE, with `explosion_pool`. Both
   flipper buttons hurry it. A replay it wins knocks and calls out: those moved from base to

@@ -6,10 +6,10 @@ from ..shared.theme import CREAM, GOLD, SKY, backdrop
 
 
 @scene
-def bonus_tally():
+def bonus_esplosione():
     return Scene(
         backdrop(),
-        Text("{bonus_tally.title}", y=0.8, size=0.15, color=GOLD),
-        Text("{bonus_tally.points}", y=0.47, size=0.3, color=CREAM),
-        Text("{bonus_tally.sum}", y=0.15, size=0.1, color=SKY),
+        Text("{bonus.title}", y=0.8, size=0.15, color=GOLD),
+        Text("{bonus.points}", y=0.47, size=0.3, color=CREAM),
+        Text("{bonus.sum}", y=0.15, size=0.1, color=SKY),
     )
