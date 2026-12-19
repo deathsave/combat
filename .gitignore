@@ -19,3 +19,4 @@ data/
 
 # the docs site, as built
 site/
+tests/recordings/
