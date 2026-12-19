@@ -16,9 +16,10 @@ class GameSounds(Mode):
     game_mode = False
     entering = False   # someone's entering a high score
 
-    @on.event("mode_game_started")
-    def game_started(self):
-        self.play_sound("gun_explosion_sfx")
+    sounds = {
+        "mode_game_started": "gun_explosion_sfx",
+        "s_kicker_missile": "missile_collect_sfx",   # MPF: balldevice_bd_missile_ball_entered
+    }
 
     @on.event("player_added")
     def second_player(self, number):
@@ -46,7 +47,3 @@ class GameSounds(Mode):
         if self.entering:
             self.entering = False
             self.stop_sound("multiball_bgm")
-
-    @on.switch("s_kicker_missile")
-    def missile_collect(self):   # MPF: balldevice_bd_missile_ball_entered
-        self.play_sound("missile_collect_sfx")
