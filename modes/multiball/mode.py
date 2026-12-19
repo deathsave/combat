@@ -14,7 +14,7 @@ then, so there's no special during multiball.
 - It ends when a ball drains: no shoot again in COMBAT.
 """
 
-from vukery import Award, Mode, Multiball, Score, on
+from vukery import Award, Mode, Multiball, Music, Score, on
 
 from .shows import alarm, multiball_start
 
@@ -33,6 +33,7 @@ class MultiballMode(Mode):
     player_vars = {"multiball_score": 0}                 # its own high score table
     # no shoot again: you can camp in the shooter lane
     multiball = Multiball(ball_count=2, shoot_again=0, name="multi_bombs")
+    music = Music("multiball_bgm")        # instead of base's, while it runs
 
     scoring = {
         "s_bumper_1": paid(1000),            # the bumpers score 10x all day during multiball
@@ -60,7 +61,6 @@ class MultiballMode(Mode):
 
     def mode_start(self):
         self.play_sound("multiball_sfx")
-        self.play_sound("multiball_bgm")   # base stops its own for it (modes/base/sounds.py)
         self.play_sound("multiball_ready", delay=1.0)   # the callout: the second ball is coming
 
         self.play_show(multiball_start, loops=9, priority=10)   # 2 s of red and white, over…

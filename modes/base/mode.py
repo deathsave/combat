@@ -81,7 +81,7 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
         self.light_shoot_again()   # an extra ball may be left from the last ball
         self.show_scene(score)
         self.play_show(missile_glow)
-        self.start_music()
+        self.start_ambience()
 
     @on.switch("s_drop_target")
     def bomb_dropped(self):
