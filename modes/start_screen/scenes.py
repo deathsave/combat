@@ -34,9 +34,9 @@ def title():
 
     return Scene(
         backdrop(),
-        name.moves(x=1.44, seconds=4, does_repeat=True),
+        name.moves(x=1.44, seconds=4, will_repeat=True),
         *to_beat("REPLAY AT", "{replay.score:,}", x=0.27),
         *to_beat("TODAY'S BEST", "{scoreboard.best}", x=0.73),
-        company.blinks(every=0.5, does_fade=True),
+        company.blinks(every=0.5, will_fade=True),
         *corner_scores(last_game),
     )

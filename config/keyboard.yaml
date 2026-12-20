@@ -9,13 +9,13 @@ keyboard:
   ####################
   1:
     switch: s_trough_1
-    toggle: true
+    is_toggle: true
   2:
     switch: s_trough_2
-    toggle: true
+    is_toggle: true
   4:
     switch: s_trough_jam
-    toggle: true
+    is_toggle: true
 
   #############
   ## Control ##

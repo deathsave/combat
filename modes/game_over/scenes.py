@@ -18,7 +18,7 @@ def base():
 
     return Scene(
         backdrop(),
-        game_over.blinks(every=0.5, does_fade=True),
+        game_over.blinks(every=0.5, will_fade=True),
         Text("{players[1].score:02,}", x=0.05, y=0.9, size=0.1, color=CREAM, anchor="left"),
         Text("{players[2].score:02,}", x=0.95, y=0.9, size=0.1, color=CREAM, anchor="right"),
         Text("{players[3].score:02,}", x=0.05, y=0.1, size=0.1, color=CREAM, anchor="left"),

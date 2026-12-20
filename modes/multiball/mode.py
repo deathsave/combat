@@ -21,7 +21,7 @@ from .shows import alarm, multiball_start
 
 def paid(points):
     """MPF: score: points|block, plus multiball_score: points."""
-    return (Score(points, does_block=True), Award(multiball_score=points))
+    return (Score(points, will_block=True), Award(multiball_score=points))
 
 
 class MultiballMode(Mode):

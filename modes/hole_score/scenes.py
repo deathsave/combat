@@ -24,5 +24,5 @@ def missile_away():
 
     return Scene(
         score(),
-        missile.moves(x=1.2, seconds=FLIGHT_SECONDS, arch=0.7, does_turn=True),
+        missile.moves(x=1.2, seconds=FLIGHT_SECONDS, arch=0.7, will_turn=True),
     )

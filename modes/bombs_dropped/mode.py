@@ -33,8 +33,8 @@ class BombsDropped(Mode):
     gun = BallHold("bd_gun", balls=1, name="gun_multi")
 
     scoring = {
-        "s_stationary_special": Score(20000, does_block=True),
-        "s_drop_target": Score(10000, does_block=True),
+        "s_stationary_special": Score(20000, will_block=True),
+        "s_drop_target": Score(10000, will_block=True),
     }
 
     def cue(self, cue):         # vuk me's mode list, and game.cue in specs

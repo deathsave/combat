@@ -27,7 +27,7 @@ def lit_points(outlane):
     def points(mode):
         return 10000 if lit(mode) else 0
 
-    return Score(points, does_block=lit)
+    return Score(points, will_block=lit)
 
 
 class BonusBall(Mode):

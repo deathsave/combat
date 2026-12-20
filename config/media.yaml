@@ -23,8 +23,8 @@ sound_system:
     sfx:
       volume: 0.6
       simultaneous_sounds: 6
-      preload: yes
+      is_preloaded: yes
     voice:
       volume: 0.8
       simultaneous_sounds: 1
-      preload: yes
+      is_preloaded: yes

@@ -14,7 +14,7 @@ def enter_initials():
         Text("MARINAIO {high_score.player}", y=0.9, size=0.1, color=GOLD),
         Text("{high_score.award}", y=0.7, size=0.1, color=CREAM),
         Text("<  {high_score.letter}  >", y=0.5, size=0.1, color=ORANGE),   # MPF: the text_input
-        initials.blinks(every=0.3, does_fade=True),
+        initials.blinks(every=0.3, will_fade=True),
     )
 
 

@@ -12,10 +12,10 @@ ball_devices:
     jam_switch: s_trough_jam
     eject_coil_jam_pulse: 15ms
     ball_search_order: 3
-    debug: true
+    is_debugging: true
   bd_shooter_lane:              # the plunger lane: the ball waits here until it's shot
     ball_switches: s_shooter_lane
-    mechanical_eject: true
+    is_mechanical_eject: true
     # counted after 200ms on the switch, not 500: a quick plunge is often under half a second
     entrance_count_delay: 200ms
     eject_timeouts: 3s
@@ -26,7 +26,7 @@ ball_devices:
     eject_coil: c_kicker_gun
     eject_targets: playfield
     ball_search_order: 1
-    debug: true
+    is_debugging: true
   bd_missile:
     ball_capacity: 1
     entrance_switch: s_kicker_missile
@@ -34,14 +34,14 @@ ball_devices:
     eject_coil: c_kicker_missile
     eject_targets: playfield
     ball_search_order: 2
-    debug: true
+    is_debugging: true
 
 # MPF's playfields.yaml, as is: ball search
 playfields:
   playfield:
     tags: default
     default_source_device: bd_shooter_lane
-    enable_ball_search: true
+    is_ball_search_enabled: true
     ball_search_timeout: 15s
     ball_search_wait_after_iteration: 10s
     ball_search_interval: 250ms

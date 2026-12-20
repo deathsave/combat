@@ -10,4 +10,4 @@ def replay():
     words = Text("Replay!", y=0.6, size=0.4, color=GOLD)
     sailor = Text("Marinaio {replay.player}", y=0.22, size=0.14, color=CREAM)
 
-    return Scene(backdrop(), words.blinks(every=0.25, does_fade=True), sailor)
+    return Scene(backdrop(), words.blinks(every=0.25, will_fade=True), sailor)

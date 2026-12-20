@@ -12,14 +12,14 @@ coils:
     default_pulse_ms: 27
   c_flipper_hold_1:
     number: pf3208-7
-    allow_enable: true
+    can_enable: true
   c_flipper_main_2:
     number: pf3208-5
     default_hold_power: 0.5
     default_pulse_ms: 27
   c_flipper_hold_2:
     number: pf3208-4
-    allow_enable: true
+    can_enable: true
   c_bumper_1:
     number: pf0804-3
     default_hold_power: 0.1
@@ -64,7 +64,7 @@ flippers:                       # dual-wound, with EOS: MPF's flippers.yaml, as 
     activation_switch: s_flipper_1
     eos_switch: s_flipper_1_eos
     enable_events: ball_starting
-    use_eos: true
+    will_use_eos: true
     label: Left Flipper
   right_flipper:
     main_coil: c_flipper_main_2
@@ -72,7 +72,7 @@ flippers:                       # dual-wound, with EOS: MPF's flippers.yaml, as 
     activation_switch: s_flipper_2
     eos_switch: s_flipper_2_eos
     enable_events: ball_starting
-    use_eos: true
+    will_use_eos: true
     label: Right Flipper
 
 autofire_coils:                 # slingshots, pop bumpers and the drop target reset

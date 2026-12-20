@@ -14,7 +14,7 @@ def shoot_again():
 
     return Scene(
         score(),
-        back_in_battle.blinks(every=0.5, does_fade=True),   # MPF: pulsate_slow
+        back_in_battle.blinks(every=0.5, will_fade=True),   # MPF: pulsate_slow
     )
 
 
