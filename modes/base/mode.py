@@ -33,7 +33,7 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
         active_time=10,
         hurry_up_time=2,              # part of active_time
         grace_period=2,               # and this is after it, so 12 seconds in all
-        auto_launch=False,
+        does_auto_launch=False,
         # the plunge, and not the first switch hit: the drop targets' switch flickers as the bank's
         # raised, before the ball's even out (seen on the machine, 2026-11-28)
         timer_start_events="s_shooter_lane_inactive",
@@ -42,7 +42,7 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
         light_flash=0.5,
     )
 
-    gun = BallHold("bd_gun", balls_to_hold=1, name="gun_hold")   # laser bombs has its own
+    gun = BallHold("bd_gun", balls=1, name="gun_hold")   # laser bombs has its own
 
     player_vars = {"launch_called_out": False}                   # each player's first (sounds.py)
 

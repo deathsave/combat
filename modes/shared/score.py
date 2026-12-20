@@ -91,7 +91,7 @@ def score():
 
     return Scene(
         backdrop(),
-        current.blinks(every=0.25, fade=True),   # MPF: pulsate_fast
+        current.blinks(every=0.25, does_fade=True),   # MPF: pulsate_fast
         player_up,
         ball_count,
         *badges(),

@@ -8,7 +8,7 @@ def describe_keys():  # MPF: keyboard.yaml (config/keyboard.yaml), in vuk me's w
     def it_presses_the_start_button_with_s():
         from vukery.dashboard.keys import KeyboardInput
 
-        rig = GameRig(COMBAT, dashboard=True)
+        rig = GameRig(COMBAT, has_dashboard=True)
         try:
             def send(message):
                 rig.machine.media.handle(message, from_dashboard=True)

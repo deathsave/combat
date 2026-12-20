@@ -19,10 +19,10 @@ class FlashScore(Mode):
     stop_after = FLASH_SECONDS  # a hurry up
 
     scoring = {                 # MPF: score: 1000|block
-        "s_bumper_1": Score(1000, block=True),
-        "s_bumper_2": Score(1000, block=True),
-        "s_bumper_3": Score(1000, block=True),
-        "s_spinner": Score(1000, block=True),
+        "s_bumper_1": Score(1000, does_block=True),
+        "s_bumper_2": Score(1000, does_block=True),
+        "s_bumper_3": Score(1000, does_block=True),
+        "s_spinner": Score(1000, does_block=True),
     }
 
     def cue(self, cue):

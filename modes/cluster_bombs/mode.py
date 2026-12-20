@@ -30,7 +30,7 @@ def lit_points(switch):
     def points(mode):
         return 5000 if lit(mode) else 0
 
-    return Score(points, block=lit)
+    return Score(points, does_block=lit)
 
 
 class ClusterBombs(Mode):

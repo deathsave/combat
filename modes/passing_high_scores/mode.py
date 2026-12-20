@@ -38,7 +38,7 @@ class Entry:
 class PassingHighScores(Mode):
     priority = 600              # over the end-of-ball bonus (500), under the replay (900)
     start_on = "game_started"
-    stop_on_ball_end = False    # a bonus at the end of a ball can pass one too
+    does_stop_on_ball_end = False    # a bonus at the end of a ball can pass one too
 
     scenes = (high_score_card, high_score_torn, high_score_passed)
 

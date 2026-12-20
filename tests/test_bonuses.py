@@ -201,9 +201,9 @@ def describe_replay():  # vukery's built-in, with COMBAT's score and screen
     def it_sets_its_score_by_how_many_earn_one(game):   # every 50 players
         game.machine.variables.set("replay_games", 49)
         game.start_game()
-        game.machine.game.end_game()
+        game.machine.game.end()
         game.advance(1)
-        expect(game.mode("replay").replay_at).to_equal(260_000)
+        expect(game.mode("replay").current_score).to_equal(260_000)
 
     def it_plays_the_extra_ball(game):
         game.start_game()

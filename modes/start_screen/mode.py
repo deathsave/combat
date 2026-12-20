@@ -12,7 +12,7 @@ class StartScreen(Mode):
     priority = 10
     start_on = ("reset_complete", "game_ended")  # at power-on, and after every game
     stop_on = "game_start"
-    game_mode = False           # runs outside games
+    is_game = False           # runs outside games
 
     scenes = (title,)
 

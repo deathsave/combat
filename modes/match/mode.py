@@ -14,5 +14,5 @@ from .scenes import match
 
 
 class CombatMatch(Match):
-    match_seconds = 5
+    seconds = 5
     look = Match.Look(scene=match, sound="gun_explosion_sfx")

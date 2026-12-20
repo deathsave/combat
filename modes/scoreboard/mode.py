@@ -21,7 +21,7 @@ LAST, BEST, DAY = "last_scores", "best_today", "best_today_date"
 
 class Scoreboard(Mode):
     start_on = "reset_complete"
-    game_mode = False         # between games too
+    is_game = False         # between games too
 
     def mode_start(self):
         self.show_last()
@@ -33,9 +33,9 @@ class Scoreboard(Mode):
         scores = [player.score for player in self.machine.game.players]
         best = max(self.best(), *scores)
 
-        self.machine.variables.set(LAST, scores, persist=True)
-        self.machine.variables.set(BEST, best, persist=True)
-        self.machine.variables.set(DAY, date.today().isoformat(), persist=True)
+        self.machine.variables.set(LAST, scores, is_persistent=True)
+        self.machine.variables.set(BEST, best, is_persistent=True)
+        self.machine.variables.set(DAY, date.today().isoformat(), is_persistent=True)
         self.show_last()
         self.show_best()
 

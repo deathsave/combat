@@ -14,6 +14,6 @@ from .scenes import replay
 
 
 class CombatReplay(Replay):
-    replay_score = 290_000
+    starting_score = 290_000
     award_seconds = 3
     look = Replay.Look(scene=replay)

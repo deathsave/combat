@@ -21,7 +21,7 @@ from .shows import alarm, multiball_start
 
 def paid(points):
     """MPF: score: points|block, plus multiball_score: points."""
-    return (Score(points, block=True), Award(multiball_score=points))
+    return (Score(points, does_block=True), Award(multiball_score=points))
 
 
 class MultiballMode(Mode):
@@ -32,7 +32,7 @@ class MultiballMode(Mode):
 
     player_vars = {"multiball_score": 0}                 # its own high score table
     # no shoot again: you can camp in the shooter lane
-    multiball = Multiball(ball_count=2, shoot_again=0, name="multi_bombs")
+    multiball = Multiball(balls=2, shoot_again=0, name="multi_bombs")
     music = Music("multiball_bgm")        # instead of base's, while it runs
     sounds = {"ball_hold_gun_multi_balls_released": "multiball_begins"}   # the callout
 

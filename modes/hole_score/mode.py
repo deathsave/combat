@@ -51,7 +51,7 @@ class HoleScore(Progress, Mode):
     scenes = (missile_progress, missile_away)
 
     player_vars = {"hole_score_count": 0}
-    saucer = BallHold("bd_missile", balls_to_hold=1, name="missile_hold")
+    saucer = BallHold("bd_missile", balls=1, name="missile_hold")
 
     def mode_start(self):
         self.spins = 0

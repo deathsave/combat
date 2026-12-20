@@ -31,7 +31,7 @@ def plunged(game):
 
 def lose_ball(game):
     """The ball drains for good, whatever the ball save (on until 12 s of play) says."""
-    game.drain(saves=False)
+    game.drain(is_saved=False)
 
 
 def bonus_paid(game):

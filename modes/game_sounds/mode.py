@@ -13,7 +13,7 @@ from vukery import Mode, on
 class GameSounds(Mode):
     priority = 10
     start_on = "reset_complete"
-    game_mode = False
+    is_game = False
     entering = False   # someone's entering a high score
 
     sounds = {

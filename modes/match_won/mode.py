@@ -11,7 +11,7 @@ class MatchWon(Mode):
     priority = 450            # over the match itself (400)
     start_on = "match_has_match"
     stop_on = "mode_match_stopped"
-    game_mode = False         # it runs as the game ends
+    is_game = False         # it runs as the game ends
     scenes = (match_won,)
 
     def mode_start(self, winner_number=0, **numbers):

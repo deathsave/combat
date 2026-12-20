@@ -29,7 +29,7 @@ class CombatBonus(Bonus):
         ),
     )
     display_seconds = 1.2
-    skip_if_zero = True                   # no advances: straight on to the next ball
+    is_skipped_if_zero = True                   # no advances: straight on to the next ball
     look = Bonus.Look(scene=bonus_esplosione)
 
     # vukery's steps (super() does the counting), each with COMBAT's look

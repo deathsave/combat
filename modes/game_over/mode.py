@@ -2,7 +2,7 @@
 song plays; then the game ends.
 
 MPF: the game_over mode, started by a queue_relay_player on game_ending that
-held the game's end until stop_game_over. Here use_wait_queue does that.
+held the game's end until stop_game_over. Here does_use_wait_queue does that.
 
 - It starts as the game ends, but after a high score: while players enter
   their initials (and see their awards), game_sounds plays the multiball
@@ -22,8 +22,8 @@ SONG_SECONDS = 92.4   # assets/sounds/high_score_bgm.ogg, once through
 class GameOver(Mode):
     priority = 10                                  # as attract; high score (500) shows over it
     start_on = ("game_ending", "start_game_over")  # start_game_over: shift+o, for trying it
-    use_wait_queue = True                          # the game ends when this mode stops
-    game_mode = False
+    does_use_wait_queue = True                          # the game ends when this mode stops
+    is_game = False
     scenes = SCROLLS
 
     def mode_start(self):

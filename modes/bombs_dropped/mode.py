@@ -30,11 +30,11 @@ class BombsDropped(Mode):
 
     player_vars = {"special_bonus_ball": False}      # the special's extra ball, once a game
     # locks the ball that starts multiball, until the second one is plunged and hits a switch
-    gun = BallHold("bd_gun", balls_to_hold=1, name="gun_multi")
+    gun = BallHold("bd_gun", balls=1, name="gun_multi")
 
     scoring = {
-        "s_stationary_special": Score(20000, block=True),
-        "s_drop_target": Score(10000, block=True),
+        "s_stationary_special": Score(20000, does_block=True),
+        "s_drop_target": Score(10000, does_block=True),
     }
 
     def cue(self, cue):         # vuk me's mode list, and game.cue in specs
