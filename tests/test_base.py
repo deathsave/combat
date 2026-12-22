@@ -55,6 +55,12 @@ def describe_starting_a_game():
         game.switch("s_start")
         expect(len(game.game.players)).to_equal(4)
 
+    def it_pings_as_a_second_player_joins(game):
+        game.start_game()
+        expect(game).not_to_have_played("bullet_ping_pool")
+        game.switch("s_start")
+        expect(game).to_have_played("bullet_ping_pool", times=1)
+
     def it_shows_each_players_score_in_a_corner(game):  # MPF: p1_score to p4_score
         game.start_game(players=2)
         game.switch("s_kicker_gun")   # 5,000 for player 1
@@ -149,6 +155,14 @@ def describe_badges():   # new: the features running, along the top of the score
 
         game.switch("s_stationary_special")   # ends laser bombs
         expect(_badge(game, "laser_bombs")).to_equal("232b5e")
+
+    def it_letters_a_lit_badge_to_read_on_its_color(game):
+        plunged(game)
+        game.switch("s_kicker_gun")                        # gold: ink
+        game.advance(2)                                    # it kicks the ball back out
+        game.switch("s_drop_target_reset")                 # red: old white letters
+        expect(_badge(game, "laser_bombs", part="text")).to_equal("f4ecd8")
+        expect(_badge(game, "bonus_x10", part="text")).to_equal("16162a")
 
     def it_lights_the_bonus_multiplier_for_the_rest_of_the_ball(game):
         plunged(game)

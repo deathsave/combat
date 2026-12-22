@@ -130,3 +130,13 @@ def describe_counting_it_out():
 
         game.advance(1)                       # after the total's flash
         expect(game.lights("l_explosion_1")).to_have_color(OFF)
+
+    def it_stops_counting_the_lights_out_once_its_hurried(game):
+        plunged(game)
+        _advance(game, 10)
+        _ball_ends(game)
+        game.advance(1.25)
+        game.post("flipper_cancel")
+        pings = game.times_played("bullet_ping_pool")
+        game.advance(3)
+        expect(game.times_played("bullet_ping_pool")).to_equal(pings)   # one ping a light

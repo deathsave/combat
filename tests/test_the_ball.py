@@ -24,6 +24,16 @@ def describe_kickers():
         game.advance(1.1)
         expect(game.coils("c_kicker_gun")).to_have_pulsed(times=1)
 
+    def it_kicks_the_gun_out_after_a_second_again_once_laser_bombs_is_over(game):
+        plunged(game)
+        game.switch("s_drop_target", times=5)
+        game.switch("s_stationary_special")           # the torpedo: laser bombs is over
+        game.switch("s_kicker_gun")
+        game.advance(0.9)
+        expect(game.coils("c_kicker_gun")).not_to_have_pulsed()
+        game.advance(0.2)
+        expect(game.coils("c_kicker_gun")).to_have_pulsed(times=1)
+
 
 def describe_ball_save():  # MPF: ball_saves.yaml, and its tests/test_ball_saves.py
     def _in_play(game):

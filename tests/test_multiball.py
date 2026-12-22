@@ -29,6 +29,14 @@ def describe_multiball():  # MPF: the multiball mode, bombs_dropped's gun_multi 
         expect(game.coils("c_kicker_gun")).to_have_pulsed(times=1)
         expect(game.mode("bombs_dropped")).to_be_stopped()   # no extra balls during multiball
 
+    def it_kicks_a_ball_out_of_the_gun_during_it(game):
+        _locked(game)
+        _second_ball(game)
+        game.advance(2)
+        game.switch("s_kicker_gun")                   # either ball, back in the gun
+        game.advance(1.1)
+        expect(game.coils("c_kicker_gun")).to_have_pulsed(times=2)
+
     def it_scores_ten_times_as_much_and_keeps_its_own_score(game):
         _locked(game)
         _second_ball(game)
