@@ -5,7 +5,7 @@ from vukery.testing import expect
 
 
 def describe_shows():   # new: a show for each big moment
-    RED, YELLOW = (255, 0, 0), (255, 255, 0)
+    RED, DARK_RED, YELLOW = (255, 0, 0), (128, 0, 0), (255, 255, 0)
     TOPS = [f"l_rollover_top_{i}" for i in range(1, 8)]
 
     def _lit(game, lights):
@@ -31,6 +31,15 @@ def describe_shows():   # new: a show for each big moment
         expect(_lit(game, ["l_explosion_7", "l_explosion_5"])).not_to_equal([])  # it blows up
         game.advance(2)
         expect(game.lights("l_hole_score_lane_1")).to_have_color(OFF)    # back to the count: 0
+
+    def it_launches_it_in_red_in_multiball(game):
+        game.cue("multiball")
+        game.advance(3)                                               # its start's flashes
+        game.player.hole_score_count = 7
+        game.switch("s_kicker_missile")
+        expect(game.lights("l_hole_score_lane_1")).to_have_color(RED)    # the rocket sets off
+        game.advance(0.3)
+        expect([RED, DARK_RED]).to_contain(color(game, "l_hole_score_lane_6"))  # climbs, in red
 
     def it_doesnt_for_a_small_one(game):
         game.start_game()

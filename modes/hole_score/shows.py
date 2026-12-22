@@ -1,10 +1,12 @@
-"""A big collect: 5,000 or 50,000."""
+"""A big collect: 5,000 or 50,000, or double that in multiball."""
 
 from vukery.shows import frames, show
 
 from ..shared.theme import LAMP_ORANGE
 
 COLORS = {"W": "white", "Y": "yellow", "O": LAMP_ORANGE, "R": "red"}
+# multiball's red: a red rocket with a dark red trail, a red burst, the bumper rings' beam
+IN_MULTIBALL = {"W": "white", "Y": "red", "O": "800000", "R": "200000"}
 
 LAUNCH = """
   Y......... . ..........
@@ -47,12 +49,12 @@ LAUNCH = """
 
 
 @show
-def missile_launch():
+def missile_launch(colors=COLORS):
     """A rocket climbs the 10 hole score lanes, the missile flashes, and the 10 explosion lights
     burst out from the trough up."""
     return frames(
         LAUNCH,
         lights=("hole_score_lanes", "l_missile", "explosions"),
         every=0.05,
-        colors=COLORS,
+        colors=colors,
     )

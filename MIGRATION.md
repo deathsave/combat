@@ -95,8 +95,7 @@ Where the two leave something open, or disagree:
 
 ### Rules
 
-Every rule is migrated but two: in MPF, the missile paid double during multiball, and 250,000
-points gave an extra ball (a replay does now).
+Every rule is migrated but one: in MPF, 250,000 points gave an extra ball (a replay does now).
 
 ### Media
 
@@ -145,7 +144,8 @@ points gave an extra ball (a replay does now).
 - **New shows** for the big moments: flash score strobes the rings and
   spinner (`flash_start`); a 5,000 or 50,000 missile collect launches a
   rocket up the hole score lanes into an explosion (`missile_launch`, twice
-  for 50,000); laser bombs sweeps a red laser over the top rollovers and the
+  for 50,000), in red during multiball, when it pays double, with the display flashing red
+  and X2 (`missile_away_doubled`); laser bombs sweeps a red laser over the top rollovers and the
   explosion lights (`laser_sweep`); multiball flashes everything red and
   white as it starts (`multiball_start`), then the bumper rings turn like
   red alarm beacons until it ends (`alarm`, in place of MPF's

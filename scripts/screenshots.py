@@ -23,6 +23,7 @@ MOVING = (
     "attract",
     "laser-bombs",
     "missile-launch",
+    "missile-doubled",
     "sonar",
     "high-score-card",
     "high-score-torn",
@@ -119,6 +120,17 @@ def missile_launch(game):
     play(game, score=48_100)
     hit(game, *["s_stationary_advance_hole_score"] * 10, "s_kicker_missile")
     game.advance(0.5)
+
+
+@moment
+def missile_doubled(game):
+    play(game, score=212_400)
+    game.post("bombs_complete")
+    game.advance(4)
+    game.post("ball_hold_gun_multi_full")
+    game.advance(3)
+    hit(game, *["s_stationary_advance_hole_score"] * 7, "s_kicker_missile")
+    game.advance(0.55)        # a red flash, with X2
 
 
 @moment

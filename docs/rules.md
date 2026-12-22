@@ -84,6 +84,7 @@ Fuel up the missile and launch it!
 * 500 points when up to 60% lit
 * 5,000 points when up to 90% lit
 * 50,000 points when **fully** lit
+* Double during multiball
 
 ![Fully lit: 50,000](images/screens/missile-ready.jpg)
 
@@ -93,9 +94,12 @@ full or launched.
 
 ![One more for 50,000](images/screens/sonar.jpg)
 
-Collect 5,000 or more, and the missile flies over the display.
+Collect 5,000 or more, and the missile flies over the display. During multiball, the rocket and
+its burst on the playfield are red, like the bumper rings, and the display flashes red with an X2.
 
 ![Missile away](images/screens/missile-launch.jpg)
+
+![Missile away in multiball: double](images/screens/missile-doubled.jpg)
 
 Filling the lane also lights an outlane: 10,000 and a bonus ball, once per game. It stays lit for the
 rest of the ball, and changes sides each time a slingshot fires.
