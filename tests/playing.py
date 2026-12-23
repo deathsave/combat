@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from vukery.testing import expect
+
 COMBAT = Path(__file__).parents[1]
 
 OFF = (0, 0, 0)
@@ -52,3 +54,32 @@ def high_scores_out_of_reach(game):
 
 def color(game, light):
     return game.lights(light).current_color()
+
+
+def wait_for(game, is_there, most=60):
+    """Let time go by until ``is_there()``, for at most ``most`` seconds."""
+    waited = 0.0
+    while not is_there() and waited < most:
+        game.advance(0.5)
+        waited += 0.5
+    expect(is_there()).to_be_true()
+
+
+def plunge_ball(game, ball):
+    """Ball ``ball`` gets to the shooter lane, and goes."""
+    wait_for(game, lambda: game.game and game.player.ball == ball)
+    wait_for(game, lambda: game.machine.switches["s_shooter_lane"].state == 1)
+    game.plunge()
+    game.advance(1)
+
+
+def game_over(game):
+    """Each sailor who makes the high scores signs them (start, three times), then the start
+    screen."""
+    for _ in range(600):
+        if game.mode("start_screen").is_running():
+            return
+        if game.scene() == "enter_initials":
+            game.switch("s_start", times=3)
+        game.advance(0.5)
+    expect(game.mode("start_screen")).to_be_running()

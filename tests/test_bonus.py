@@ -70,7 +70,7 @@ def describe_bonus_esplosione():
         plunged(game)
         _advance(game, 3)
         score = game.player.score
-        game.game.tilted = True
+        game.game.is_tilted = True
         bonus_paid(game)
         expect(game.game.players[0].score - score).to_equal(0)
 

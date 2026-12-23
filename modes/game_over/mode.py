@@ -30,15 +30,15 @@ class GameOver(Mode):
         # waits for the initials only while they're being entered: after the match, they're in,
         # and high_score_complete has been and gone (awards() still counts a grand champion's)
         high_score = self.machine.modes.modes.get("high_score")
-        self.waiting = high_score is not None and self.is_running("high_score")
+        self.is_waiting = high_score is not None and self.is_running("high_score")
 
-        if not self.waiting:
+        if not self.is_waiting:
             self.begin()
 
     @on.event("high_score_complete")
     def high_score_done(self):
-        if self.waiting:
-            self.waiting = False
+        if self.is_waiting:
+            self.is_waiting = False
             self.begin()
 
     def begin(self):
@@ -53,5 +53,5 @@ class GameOver(Mode):
 
     @on.switch("s_start")
     def skip(self):
-        if not self.waiting:   # start enters initials, until high score is done
+        if not self.is_waiting:   # start enters initials, until high score is done
             self.stop()

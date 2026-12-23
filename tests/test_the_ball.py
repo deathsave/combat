@@ -137,7 +137,7 @@ def describe_tilt():  # vukery's built-in, with COMBAT's settings (MPF: modes/ti
         game.advance(1)
         game.switch("s_tilt")
         expect(game.screen()).to_equal(["TILT"])
-        expect(game.game.tilted).to_be_true()
+        expect(game.game.is_tilted).to_be_true()
 
     def it_lets_a_nudge_swing_the_bob_without_two_warnings(game):
         game.start_game()
