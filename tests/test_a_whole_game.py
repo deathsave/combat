@@ -5,7 +5,7 @@ leaves something behind for the next one, or a ball that goes missing between th
 Chance is seeded: the same game every time.
 """
 
-from playing import game_over, lose_ball, plunge_ball, wait_for
+from playing import lose_ball, plunge_ball
 from vukery.testing import expect
 
 SEED = 1977
@@ -28,7 +28,7 @@ def describe_a_whole_game():
         expect(game.mode("bombs_dropped")).to_be_running()
         game.switch("s_kicker_gun")                       # the gun locks it: multiball
         expect(game.mode("multiball")).to_be_running()
-        wait_for(game, lambda: game.machine.switches["s_shooter_lane"].state == 1)
+        game.wait_for(lambda: game.machine.switches["s_shooter_lane"].state == 1)
         game.plunge()
         game.switch("s_rollover_top_1")                   # in play: the gun lets go
         expect(game.coils("c_kicker_gun")).to_have_pulsed(times=1)
@@ -40,7 +40,7 @@ def describe_a_whole_game():
         game.advance(2)
 
         lose_ball(game)
-        wait_for(game, lambda: not game.mode("multiball").is_running())
+        game.wait_for(lambda: not game.mode("multiball").is_running())
         expect(game.game.balls_in_play).to_equal(1)
 
         game.switch("s_stationary_advance_bonus", times=3)
@@ -52,9 +52,10 @@ def describe_a_whole_game():
             game.switch("s_spinner", times=20)
             lose_ball(game)
 
-        game_over(game)
+        game.play_out()
         expect(game).to_have_posted("high_score_enter_initials")   # 100,000 and more
         expect(game.game).to_be_none()
+        expect(game.mode("start_screen")).to_be_running()
         expect(game.machine.ball_devices["bd_trough"].balls).to_equal(2)
 
     def it_takes_turns_with_two_players(game):
@@ -71,6 +72,6 @@ def describe_a_whole_game():
                 game.advance(2)
                 lose_ball(game)
 
-        game_over(game)
+        game.play_out()
         for player in players:
             expect(player.score).to_be_greater_than(14_999)   # 5,000 from the gun, every ball
