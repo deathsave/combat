@@ -14,6 +14,10 @@ class MatchWon(Mode):
     is_game = False         # it runs as the game ends
     scenes = (match_won,)
 
+    def cue(self, cue):         # vuk me's mode list, and game.cue in specs: player 1 matched
+        cue.start_game()
+        cue.post("match_has_match", winner_number=30, match_number0=30)
+
     def mode_start(self, winner_number=0, **numbers):
         players = range(1, self.machine.game.max_players + 1)
         winners = [

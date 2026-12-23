@@ -54,19 +54,24 @@ def badges():
 
     for feature, badge in BADGES.items():
         width = unit * badge.width
-        plates = []
-        for plate in PLATES:
-            value = f"base.badge_{feature}_{plate}"
-            label = Text(f"{{{value}_label}}", y=0.5, size=0.33, color=f"{{{value}_text}}")
-            plates.append(Scene(label, background=f"{{{value}_color}}"))
         steady, flash = (
             plate.placed(x=left + width / 2, y=BADGES_Y, width=width * 0.95, height=0.11)
-            for plate in plates
+            for plate in _plates(feature)
         )
 
         placed += [steady, flash.blinks(every=0.25)]
         left += width
     return tuple(placed)
+
+
+def _plates(feature):
+    """A badge's steady plate and its flash plate, each its label on its color."""
+    plates = []
+    for plate in PLATES:
+        value = f"base.badge_{feature}_{plate}"
+        label = Text(f"{{{value}_label}}", y=0.5, size=0.33, color=f"{{{value}_text}}")
+        plates.append(Scene(label, background=f"{{{value}_color}}"))
+    return plates
 
 
 @scene

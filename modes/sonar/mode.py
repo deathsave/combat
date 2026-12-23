@@ -13,6 +13,7 @@ from functools import partial
 
 from vukery import Mode
 
+from ..shared.cues import in_play
 from .scenes import radar
 from .shows import LANES, passing, ping_at_the_saucer
 
@@ -31,9 +32,7 @@ class Sonar(Mode):
     scenes = (radar,)
 
     def cue(self, cue):
-        cue.start_game()
-        cue.plunge()
-        cue.switch("s_rollover_advance_hole_1", times=CUE_ADVANCES)
+        in_play(cue, "s_rollover_advance_hole_1", times=CUE_ADVANCES)
 
     def mode_start(self, points):
         self.publish(points=f"{points:,}")

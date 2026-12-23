@@ -26,6 +26,10 @@ class GameOver(Mode):
     is_game = False
     scenes = SCROLLS
 
+    def cue(self, cue):         # vuk me's mode list, and game.cue in specs: shift+o's event
+        cue.start_game()
+        cue.post("start_game_over")
+
     def mode_start(self):
         # waits for the initials only while they're being entered: after the match, they're in,
         # and high_score_complete has been and gone (awards() still counts a grand champion's)

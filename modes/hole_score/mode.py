@@ -99,16 +99,18 @@ class HoleScore(Progress, Mode):
 
         self.score(points, "s_kicker_missile")
         self.post(event, count=count)
-
-        # a big one: the missile flies over, with the callout (the event's name) and
-        # missile_launch, twice for the full 50,000. A small one is just game_sounds'
-        # missile_collect_sfx: the saucer's hit too often to call each one out.
-        if collect_points(count) >= BIG:
-            self.play_sound(event, delay=0.5)
-            self._launch(loops=1 if count >= MAX else 0)
+        self.fly_the_missile(count, event)
 
         self.player.hole_score_count = 0
         self.show_lanes()
+
+    def fly_the_missile(self, count, callout):
+        """A big one: the missile flies over, with the callout (the event's name) and
+        missile_launch, twice for the full 50,000. A small one is just game_sounds'
+        missile_collect_sfx: the saucer's hit too often to call each one out."""
+        if collect_points(count) >= BIG:
+            self.play_sound(callout, delay=0.5)
+            self._launch(loops=1 if count >= MAX else 0)
 
     def pays(self, count):
         """What the saucer pays now for ``count`` advances."""

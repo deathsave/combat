@@ -10,6 +10,7 @@ While it runs, the gun locks the ball for multiball, and still scores base's
 
 from vukery import BallHold, Mode, Score, on
 
+from ..shared.cues import in_play
 from .scenes import SECONDS, bombs_away
 from .shows import laser_sweep
 
@@ -38,9 +39,7 @@ class BombsDropped(Mode):
     }
 
     def cue(self, cue):         # vuk me's mode list, and game.cue in specs
-        cue.start_game()
-        cue.plunge()
-        cue.switch("s_drop_target_reset")      # the bank's reset starts it, as all five down do
+        in_play(cue, "s_drop_target_reset")    # the bank's reset starts it, as all five down do
 
     def mode_start(self):
         self.light("l_special", LIT)

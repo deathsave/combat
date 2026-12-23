@@ -7,6 +7,7 @@ and the spinner is lit.
 
 from vukery import Mode, Score, on
 
+from ..shared.cues import in_play
 from ..shared.shows import bumper_chase
 from .shows import flash_start
 
@@ -26,9 +27,7 @@ class FlashScore(Mode):
     }
 
     def cue(self, cue):
-        cue.start_game()
-        cue.plunge()
-        cue.switch("s_kicker_gun")
+        in_play(cue, "s_kicker_gun")
 
     def mode_start(self):
         self.light("l_spinner")
