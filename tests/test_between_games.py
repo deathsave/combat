@@ -189,7 +189,7 @@ def describe_high_score():  # vukery's built-in, with COMBAT's tables (MPF: high
         game.advance(2)
         for _ in range(3):
             lose_ball(game)
-        game.switch("s_start", times=3)                       # AAA
+        game.switch("s_start", times=4)                       # AAA, then END
         expect(game.screen()).to_equal(["AAA", "55,000", "PUNTEGGIO ELEVATO 4"])
         game.advance(4)
         expect(game.scene()).to_equal("match")                # then the match
@@ -206,7 +206,7 @@ def describe_high_score():  # vukery's built-in, with COMBAT's tables (MPF: high
         game.advance(2)
         for _ in range(6):                                     # three balls each
             lose_ball(game)
-        game.switch("s_start", times=3)                       # AAA, the award (4 s), the match
+        game.switch("s_start", times=4)                       # AAA, END: the award (4 s), the match
         game.advance(4 + 5)
         expect(game.scene()).not_to_be_none()                 # not a black screen
         expect(game).to_have_played("high_score_bgm", times=1)  # game over began
@@ -225,7 +225,7 @@ def describe_high_score():  # vukery's built-in, with COMBAT's tables (MPF: high
         expect(game).not_to_have_played("high_score_bgm")
         expect(game.scene()).not_to_equal("grand_champion")
 
-        game.switch("s_start", times=3)                       # AAA, the award (4 s), the match
+        game.switch("s_start", times=4)                       # AAA, END: the award (4 s), the match
         game.advance(4 + 5)
         expect(game).to_have_played("high_score_bgm", times=1)
         playing = [m["sound"] for m in game.machine.media.playing()]
