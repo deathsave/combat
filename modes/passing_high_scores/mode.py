@@ -8,11 +8,10 @@ table sees a battleship ram through it.
 - Passing several at once (a big bonus, say) shows the best of them. The champion (AMMIRAGLIO) gets
   it all in gold, and the horn twice.
 
-The table is as it was when the game started; each player passes each entry once. A tie doesn't
-pass an entry, as it doesn't beat it at the end. New: COMBAT never had it, and it scores nothing.
+vukery's high score mode says when (`high_score_passed`): the table as it was when the game
+started, each player passing each entry once, and a tie doesn't pass. New: COMBAT never had it, and
+it scores nothing.
 """
-
-from dataclasses import dataclass
 
 from vukery import Mode, on
 
@@ -28,13 +27,6 @@ FLASHES, CHAMPION_FLASHES = 3, 8
 WHITE, GOLD = "white", "ffb000"
 
 
-@dataclass(frozen=True)
-class Entry:
-    label: str
-    name: str
-    value: int
-
-
 class PassingHighScores(Mode):
     priority = 600              # over the end-of-ball bonus (500), under the replay (900)
     start_on = "game_started"
@@ -42,38 +34,29 @@ class PassingHighScores(Mode):
 
     scenes = (high_score_card, high_score_torn, high_score_passed)
 
-    def mode_start(self):
-        high_score = self.machine.modes["high_score"]
-        labels = high_score.categories[TABLE]
-        rows = zip(labels, high_score.tables[TABLE], strict=False)
-        self.table = [Entry(label, name, value) for label, (name, value) in rows]   # best first
-        self.passed = {}        # player number: how many entries they've passed
-
-    @on.event("player_score")
-    def scored(self, value, player_num):
-        beaten = [entry for entry in self.table if value > entry.value]
-
-        if len(beaten) > self.passed.get(player_num, 0):
-            self.passed[player_num] = len(beaten)
-            self.ram(beaten[0], player_num)
-
-    def ram(self, entry, player_num):
-        letters = entry.name.ljust(INITIALS)[:INITIALS]
-
-        self.publish(
-            label=entry.label,
-            value=f"{entry.value:,}",
-            entry=f"{entry.name}  {entry.value:,}",
-            player=f"MARINAIO {player_num}",
-            **{f"letter{number}": letter for number, letter in enumerate(letters, start=1)},
-        )
-        self.champion = entry == self.table[0]
+    @on.event("high_score_passed")
+    def ram(self, category, place, player_num, **entry):
+        """`entry`: the place's label, name and value."""
+        if category != TABLE:
+            return
+        self.publish_entry(player_num, **entry)
+        self.champion = place == 1
 
         self.remove_scene(high_score_torn)
         self.remove_scene(high_score_passed)
         self.show_scene(high_score_card)
         self.play_sound("ship_horn_sfx")
         self.delay("torn", CARD_SECONDS, self._torn)
+
+    def publish_entry(self, player_num, label, name, value):
+        letters = name.ljust(INITIALS)[:INITIALS]
+        self.publish(
+            label=label,
+            value=f"{value:,}",
+            entry=f"{name}  {value:,}",
+            player=f"MARINAIO {player_num}",
+            **{f"letter{number}": letter for number, letter in enumerate(letters, start=1)},
+        )
 
     def _torn(self):
         self.remove_scene(high_score_card)
