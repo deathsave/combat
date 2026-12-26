@@ -12,7 +12,7 @@ give a bonus ball when hit".
 MPF: laser bombs lit both, for the extra ball and base's 1,000.
 """
 
-from vukery import Mode, Score, on
+from vukery import ExtraBall, Mode, Score, on
 
 LIGHTS = {"s_rollover_bonus_ball_1": "l_bonus_ball_1", "s_rollover_bonus_ball_2": "l_bonus_ball_2"}
 LEFT, RIGHT = LIGHTS
@@ -36,7 +36,7 @@ class BonusBall(Mode):
 
     scoring = {outlane: lit_points(outlane) for outlane in LIGHTS}
 
-    player_vars = {"had_bonus_ball": False}      # once a game
+    bonus_ball = ExtraBall()        # once a game
 
     def mode_start(self):
         self.lit = None             # the switch of the outlane that's lit
@@ -49,7 +49,7 @@ class BonusBall(Mode):
 
     @on.event("hole_score_full")
     def light_one(self):
-        if self.lit is None and not self.player.had_bonus_ball:
+        if self.lit is None and self.bonus_ball.can_award():
             self._light(LEFT)
 
     @on.switch("s_slingshot_1", "s_slingshot_2")
@@ -63,5 +63,4 @@ class BonusBall(Mode):
             return
 
         self._light(None)
-        self.player.had_bonus_ball = True
-        self.player.extra_balls += 1        # base calls it out (modes/base/shoot_again.py)
+        self.bonus_ball.award()             # base calls it out (modes/base/shoot_again.py)

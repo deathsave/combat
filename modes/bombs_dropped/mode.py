@@ -8,7 +8,7 @@ While it runs, the gun locks the ball for multiball, and still scores base's
 5,000. When it ends, the drop targets are reset; after multiball, they have to be hit again.
 """
 
-from vukery import BallHold, Mode, Score, on
+from vukery import BallHold, ExtraBall, Mode, Score, on
 
 from ..shared.cues import in_play
 from .scenes import SECONDS, bombs_away
@@ -29,7 +29,7 @@ class BombsDropped(Mode):
 
     scenes = (bombs_away,)
 
-    player_vars = {"special_bonus_ball": False}      # the special's extra ball, once a game
+    special = ExtraBall()           # the special's extra ball, once a game
     # locks the ball that starts multiball, until the second one is plunged and hits a switch
     gun = BallHold("bd_gun", balls=1, name="gun_multi")
 
@@ -68,6 +68,4 @@ class BombsDropped(Mode):
 
     @on.switch("s_stationary_special")
     def torpedo(self):
-        if not self.player.special_bonus_ball:
-            self.player.special_bonus_ball = True
-            self.player.extra_balls += 1   # base calls it out (modes/base/shoot_again.py)
+        self.special.award()               # base calls it out (modes/base/shoot_again.py)
