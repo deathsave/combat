@@ -13,16 +13,23 @@ bonus as the ball ended) and the explosion_multiplier mode.
 - It starts over every ball.
 """
 
-from vukery import Mode, on
+from vukery import Ladder, Mode, on
 
 from ..shared import theme  # the slide's colors (the lights' are in shared/explosions.py)
-from ..shared.explosions import LIGHTS, POINTS, light_explosions
+from ..shared.explosions import BLUE, LIGHTS, POINTS, WHITE
 from ..shared.progress import Progress
 from .scenes import explosion_progress
 
 MOST = len(LIGHTS)  # advances: it stops there
 MULTIPLIER = 10
 RED = "red"
+
+
+class ExplosionLights(Ladder):
+    """A light an advance: the ones behind white, the newest blue."""
+
+    def color_of(self, step, name, ladder):
+        return BLUE if step == ladder.step else WHITE
 
 
 class ExplosionBonus(Progress, Mode):
@@ -34,15 +41,16 @@ class ExplosionBonus(Progress, Mode):
 
     # what the bonus pays: bonus_multiplier is the bonus mode's (vukery's built-in)
     player_vars = {"explosion_bonus": 0}
+    explosions = ExplosionLights(LIGHTS, name="explosion_bonus")    # player.explosion_bonus
 
     def mode_start(self):
-        self.player.explosion_bonus = 0
+        self.explosions.reset()
         self.player.bonus_multiplier = 1    # a tilted ball's bonus never got to put it back
         self.called_out = False
 
     @property
     def advances(self):
-        return self.player.explosion_bonus
+        return self.explosions.step
 
     @property
     def multiplied(self):
@@ -51,16 +59,12 @@ class ExplosionBonus(Progress, Mode):
     @on.switch("s_stationary_advance_bonus")
     @on.event("cluster_a_advance_bonus_hit", "cluster_b_advance_bonus_hit")
     def advance(self):
-        if self.advances >= MOST:
+        if self.explosions.is_complete:
             return
 
-        self.player.explosion_bonus += 1
-        light_explosions(self, self.advances)
+        self.explosions.advance()       # explosion_bonus_complete with the last
         self._show()
-
-        if self.advances == MOST:
-            self.post("explosion_bonus_complete")
-            self._call_out()
+        self._call_out()
 
     @on.switch("s_kicker_gun")
     def light_multiplier(self):

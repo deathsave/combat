@@ -1,5 +1,5 @@
-"""The ten explosion lights, as the explosion bonus lights them: one per advance, the ones behind
-white and the newest blue. The bonus esplosione pays POINTS for each, as the ball ends."""
+"""The ten explosion lights: one per advance, the ones behind white and the newest blue (the
+explosion bonus's ladder, and the bonus esplosione as it counts them out, paying POINTS each)."""
 
 POINTS = 1000      # an advance
 LIGHTS = [f"l_explosion_{number}" for number in range(1, 11)]

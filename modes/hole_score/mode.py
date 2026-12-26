@@ -17,7 +17,7 @@ MPF: the initialize mode's spins and hole_score counters and light_player,
 plus the hole_score mode.
 """
 
-from vukery import BallHold, Mode, on
+from vukery import BallHold, Ladder, Mode, on
 
 from ..shared import theme  # the slide's colors (the lanes' are below)
 from ..shared.progress import Progress
@@ -30,22 +30,22 @@ HOLDS = 1.0               # seconds the saucer keeps a ball
 IN_MULTIBALL_PAYS = 2     # times as much
 BIG = 5_000               # a collect this big launches the missile
 LANES = [f"l_hole_score_lane_{number}" for number in range(1, MAX + 1)]
-GREEN, PINK, YELLOW = "56a20a", "ff69b4", "yellow"
-LANE_COLORS = [GREEN] * 3 + [PINK] * 3 + [YELLOW] * 3 + [theme.LAMP_ORANGE]
-SLIDE_COLORS = [theme.GREEN] * 3 + [theme.PINK] * 3 + [theme.GOLD] * 3 + [theme.ORANGE]
+NONE = 50                 # what the saucer pays with nothing advanced
+TIERS = ["50"] * 3 + ["500"] * 3 + ["5000"] * 3 + ["50000"]   # what it pays, a lane each
+LANE_COLORS = {"50": "56a20a", "500": "ff69b4", "5000": "yellow", "50000": theme.LAMP_ORANGE}
+SLIDE_COLORS = {"50": theme.GREEN, "500": theme.PINK, "5000": theme.GOLD, "50000": theme.ORANGE}
 
 
 def collect_points(count):
     """What the saucer pays for ``count`` advances."""
-    match count:
-        case c if c >= MAX:
-            return 50_000
-        case c if c > 6:
-            return 5_000
-        case c if c > 3:
-            return 500
-        case _:
-            return 50
+    return int(TIERS[min(count, MAX) - 1]) if count > 0 else NONE
+
+
+class MissileLane(Ladder):
+    """The ten lanes, lit up the lane a lane an advance, each in its tier's color."""
+
+    def color_of(self, step, name, ladder):
+        return LANE_COLORS[name]
 
 
 class HoleScore(Progress, Mode):
@@ -54,13 +54,12 @@ class HoleScore(Progress, Mode):
 
     scenes = (missile_progress, missile_away, missile_away_doubled)
 
-    player_vars = {"hole_score_count": 0}
+    lanes = MissileLane(LANES, steps=TIERS, name="hole_score_count")   # player.hole_score_count
     saucer = BallHold("bd_missile", balls=1, name="missile_hold")
 
     def mode_start(self):
         self.spins = 0
-        self.player.hole_score_count = 0
-        self.show_lanes()
+        self.lanes.reset()
 
     @on.switch(
         "s_rollover_advance_hole_1",
@@ -68,16 +67,15 @@ class HoleScore(Progress, Mode):
         "s_stationary_advance_hole_score",
     )
     def advance(self):
-        if self.player.hole_score_count < MAX:
-            self.player.hole_score_count += 1
-            self.show_lanes()
+        if not self.lanes.is_complete:
+            self.lanes.advance()
             self.play_sound("missile_advance_pool")
             self._show()
 
-            if self.player.hole_score_count == MAX - 1:
+            if self.lanes.left == 1:
                 self.post("hole_score_one_to_go", points=self.pays(MAX))   # modes/sonar/
 
-            if self.player.hole_score_count == MAX:
+            if self.lanes.is_complete:
                 self.play_sound("hole_score_full")   # the callout: ready to launch
                 self.post("hole_score_full")         # lights the bonus ball (modes/bonus_ball/)
 
@@ -93,7 +91,7 @@ class HoleScore(Progress, Mode):
     def collect(self):
         self.delay("kick_out", HOLDS, self.saucer.release_one)
 
-        count = self.player.hole_score_count
+        count = self.lanes.step
         points = self.pays(count)
         event = "hole_score_redeem_max" if count >= MAX else "hole_score_redeem"
 
@@ -101,8 +99,7 @@ class HoleScore(Progress, Mode):
         self.post(event, count=count)
         self.fly_the_missile(count, event)
 
-        self.player.hole_score_count = 0
-        self.show_lanes()
+        self.lanes.reset()
 
     def fly_the_missile(self, count, callout):
         """A big one: the missile flies over, with the callout (the event's name) and
@@ -130,19 +127,11 @@ class HoleScore(Progress, Mode):
 
     def _show(self):
         """The progress slide: the lanes lit so far, and what the saucer pays now."""
-        count = self.player.hole_score_count
-        colors = [color if lane <= count else None for lane, color in enumerate(SLIDE_COLORS, 1)]
+        count = self.lanes.step
+        colors = [SLIDE_COLORS[tier] for tier in TIERS[:count]] + [None] * (MAX - count)
         points = self.pays(count)
         caption = f"MISSILE READY: {points:,}" if count >= MAX else f"COLLECT {points:,}"
         if self.is_running("multiball"):
             caption += " X2"
 
         self.show_progress(missile_progress, colors, caption)
-
-    def show_lanes(self):
-        """Light one lane per advance, in its color."""
-        count = self.player.hole_score_count
-
-        self.light(LANES[count:], None)
-        for lane, color in zip(LANES[:count], LANE_COLORS, strict=False):
-            self.light(lane, color)

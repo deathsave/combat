@@ -6,6 +6,8 @@ from ..shared.progress import progress_slide
 from ..shared.score import score
 from ..shared.theme import CREAM
 
+BOMBS = ["B", "O", "M", "B", "S"]       # a drop target each
+
 
 @scene
 def shoot_again():
@@ -21,4 +23,4 @@ def shoot_again():
 @scene
 def bombs_progress():
     """B.O.M.B.S.: a letter for each drop target down (progress.py)."""
-    return progress_slide("base", "B.O.M.B.S.", ["B", "O", "M", "B", "S"])
+    return progress_slide("base", "B.O.M.B.S.", BOMBS)

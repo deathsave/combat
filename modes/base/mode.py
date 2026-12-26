@@ -4,13 +4,13 @@ MPF: the base mode's variable_player, event_player and bombs counter, plus
 the initialize mode's drop target reset at the start of each ball.
 """
 
-from vukery import BallHold, BallSave, Mode, on
+from vukery import BallHold, BallSave, Counter, Mode, on
 
 from ..shared.progress import Progress  # B.O.M.B.S. as it builds up
 from ..shared.score import score
 from ..shared.theme import RED
 from .badges import Badges  # the features running, along the top of the score
-from .scenes import bombs_progress, shoot_again
+from .scenes import BOMBS, bombs_progress, shoot_again
 from .shoot_again import ShootAgain  # its light, and the ball save's screen and callouts
 from .shows import missile_glow
 from .sounds import BaseSounds  # the music and a sound per target, in a file next to this one
@@ -19,7 +19,6 @@ from .sounds import BaseSounds  # the music and a sound per target, in a file ne
 # started half a second later)
 BANK_SETTLES = 0.5
 GUN_HOLDS = 1.0     # seconds the gun keeps a ball
-BOMBS = 5  # one switch (s_drop_target) for all five B.O.M.B.S. drop targets
 
 
 class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
@@ -45,6 +44,7 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
     gun = BallHold("bd_gun", balls=1, name="gun_hold")   # laser bombs has its own
 
     player_vars = {"launch_called_out": False}                   # each player's first (sounds.py)
+    bombs = Counter(BOMBS, is_persistent=False)   # one switch, five targets: bombs_complete
 
     scoring = {                       # MPF: variable_player
         "s_bumper_1": 100,
@@ -90,16 +90,13 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
         if self.bank_settling:
             return
 
-        self.bombs_left -= 1
-        self._show_bombs()
-        if self.bombs_left == 0:
-            self.post("bombs_complete")  # starts bombs_dropped
+        self.bombs.advance()
+        self._show_bombs(self.bombs)
 
-    def _show_bombs(self):
+    def _show_bombs(self, bombs):
         """The progress slide: a red letter for each target down."""
-        down = BOMBS - self.bombs_left
-        colors = [RED if letter <= down else None for letter in range(1, BOMBS + 1)]
-        caption = "LASER-GUIDED BOMBS!" if self.bombs_left == 0 else f"{self.bombs_left} TO GO"
+        colors = [RED if letter <= bombs.step else None for letter in range(1, len(BOMBS) + 1)]
+        caption = "LASER-GUIDED BOMBS!" if bombs.is_complete else f"{bombs.left} TO GO"
 
         self.show_progress(bombs_progress, colors, caption)
 
@@ -112,7 +109,7 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
     @on.event("mode_bombs_dropped_stopped")
     def count_again(self):
         """The bank's just been raised: five to go, once it's still."""
-        self.bombs_left = BOMBS
+        self.bombs.reset()
         self.bank_settling = True
         self.delay("bank_settles", BANK_SETTLES, self._bank_settled)
 
