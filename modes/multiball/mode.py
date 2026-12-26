@@ -24,11 +24,10 @@ def paid(points):
     return (Score(points, will_block=True), Award(multiball_score=points))
 
 
-class MultiballMode(Mode):
+class CombatMultiball(Mode):
     name = "multiball"
     priority = 150
     start_on = "ball_hold_gun_multi_full"
-    stop_on = "multiball_multi_bombs_ball_lost"
 
     player_vars = {"multiball_score": 0}                 # its own high score table
     # no shoot again: you can camp in the shooter lane
