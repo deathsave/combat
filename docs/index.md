@@ -33,6 +33,8 @@ VUK_ENV=production vuk us    # run the real machine
 vuk on                       # on the machine: run it from boot, as a service (vuk off stops it)
 ```
 
+![vuk me mid-game: the modes, switches, backglass, DMD and playfield, with balls on it](https://github.com/deathsave/combat/raw/main/docs/images/vuk-me.webp)
+
 `vuk` runs the vukery in `uv.lock`, and installs it the first time. Install
 `vuk` once with
 `uv tool install "vukery @ git+https://github.com/vukery/vukery"`, or put

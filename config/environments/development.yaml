@@ -3,3 +3,31 @@
 # ejected ball leaves it by itself. Play it with `uv run vuk me`.
 logging:
   level: info        # VUK_LOG=debug overrides this for one run
+
+dashboard:
+  table:
+    devices:
+      bd_trough:
+        mouth: [0.46, 0.03]
+        radius: 0.06
+      bd_shooter_lane:
+        mouth: [0.93, 0.12]
+      bd_gun:
+        mouth: [0.856, 0.655]
+        eject: {angle: 88.0, speed: 0.93}
+      bd_missile:
+        mouth: [0.12, 0.79]
+        eject: {angle: 325, speed: 2.0}
+    banks:
+      s_drop_target: {targets: 5, all_down: s_drop_target_reset, reset_coil: c_drop_target}
+    flippers:
+      left_flipper:
+        pivot: [0.281, 0.147]
+        length: 0.117
+        rest: -32.1
+        up: 14.5
+      right_flipper:
+        pivot: [0.629, 0.146]
+        length: 0.119
+        rest: -148.5
+        up: 166.1
