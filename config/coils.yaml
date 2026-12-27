@@ -4,7 +4,6 @@
 coils:
   c_trough_eject:
     number: pf3208-2
-    default_hold_power: 0.1
     default_pulse_ms: 40
   c_flipper_main_1:
     number: pf3208-6
@@ -22,39 +21,30 @@ coils:
     can_enable: true
   c_bumper_1:
     number: pf0804-3
-    default_hold_power: 0.1
     default_pulse_ms: 40
   c_bumper_2:
     number: pf0804-2
-    default_hold_power: 0.1
     default_pulse_ms: 40
   c_bumper_3:
     number: pf0804-1
-    default_hold_power: 0.1
     default_pulse_ms: 40
   c_slingshot_1:
     number: pf0804-0
-    default_hold_power: 0.1
     default_pulse_ms: 40
   c_slingshot_2:
     number: bb0804-0
-    default_hold_power: 0.1
     default_pulse_ms: 40
   c_kicker_missile:
     number: bb0804-2
-    default_hold_power: 0.1
     default_pulse_ms: 80
   c_kicker_gun:
     number: pf3208-0
-    default_hold_power: 0.1
     default_pulse_ms: 60
   c_knocker:
     number: bb0804-1
-    default_hold_power: 0.1
     default_pulse_ms: 40
   c_drop_target:
     number: pf3208-1
-    default_hold_power: 0.1
     default_pulse_ms: 100
 
 flippers:                       # dual-wound, with EOS: MPF's flippers.yaml, as is
