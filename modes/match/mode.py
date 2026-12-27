@@ -9,10 +9,11 @@ It comes after the high scores, and before game over.
 """
 
 from vukery.modes import Match
+from vukery.shows import sound
 
 from .scenes import match
 
 
 class CombatMatch(Match):
     seconds = 5
-    look = Match.Look(scene=match, sound="gun_explosion_sfx")
+    look = Match.Look(scene=match, show=sound("gun_explosion_sfx"))

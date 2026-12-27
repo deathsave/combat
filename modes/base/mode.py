@@ -5,6 +5,7 @@ the initialize mode's drop target reset at the start of each ball.
 """
 
 from vukery import BallHold, BallSave, Counter, Mode, on
+from vukery.shows import flash
 
 from ..shared.progress import Progress  # B.O.M.B.S. as it builds up
 from ..shared.score import score
@@ -36,9 +37,8 @@ class Base(Badges, Progress, ShootAgain, BaseSounds, Mode):
         # the plunge, and not the first switch hit: the drop targets' switch flickers as the bank's
         # raised, before the ball's even out (seen on the machine, 2026-11-28)
         timer_start_events="s_shooter_lane_inactive",
-        light="l_shoots_again",       # flashes while it runs, twice as fast for its last 2 seconds
-        light_color="ffa500",         # orange
-        light_flash=0.5,
+        # orange, flashing while it runs, twice as fast for its last 2 seconds
+        show=flash("l_shoots_again", "ffa500", every=0.5),
     )
 
     gun = BallHold("bd_gun", balls=1, name="gun_hold")   # laser bombs has its own
