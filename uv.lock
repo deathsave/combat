@@ -127,6 +127,7 @@ dev = [
     { name = "pytest-spec" },
     { name = "pytest-xdist" },
     { name = "ruff" },
+    { name = "vukery-pg" },
 ]
 
 [package.metadata]
@@ -142,6 +143,7 @@ dev = [
     { name = "pytest-spec" },
     { name = "pytest-xdist" },
     { name = "ruff" },
+    { name = "vukery-pg", git = "https://github.com/vukery/vukery-pg?rev=main" },
 ]
 
 [[package]]
@@ -657,13 +659,21 @@ wheels = [
 
 [[package]]
 name = "vukery"
-version = "0.3.2"
-source = { git = "https://github.com/vukery/vukery?rev=main#f2079830a933e7071a894d6537978bb702c0241a" }
+version = "0.4.21"
+source = { git = "https://github.com/vukery/vukery?rev=main#35513233dbd996549a0c89e7a2ccc0bccf060a30" }
 dependencies = [
     { name = "pillow" },
     { name = "pyglet" },
     { name = "pyserial" },
     { name = "pyyaml" },
+]
+
+[[package]]
+name = "vukery-pg"
+version = "0.0.1"
+source = { git = "https://github.com/vukery/vukery-pg?rev=main#110f72332e485871044bbc5f8d013c41ff590865" }
+dependencies = [
+    { name = "vukery" },
 ]
 
 [[package]]

@@ -19,10 +19,14 @@ dev = [
     "pytest-spec",
     "pytest-xdist",
     "ruff",
+    "vukery-pg",
 ]
 
 [tool.uv]
 package = false  # a game folder, not a Python package
+
+[tool.uv.sources]
+vukery-pg = { git = "https://github.com/vukery/vukery-pg", rev = "main" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
